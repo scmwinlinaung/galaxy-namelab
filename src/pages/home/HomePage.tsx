@@ -2,17 +2,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-    FiArrowRight, 
-    FiStar, 
-    FiCheckCircle, 
-    FiXCircle, 
-    FiTrendingUp, 
-    FiUsers, 
-    FiAward, 
-    FiCheck, 
-    FiPlus, 
-    FiActivity 
+import {
+    FiArrowRight,
+    FiCheckCircle,
+    FiXCircle,
+    FiUsers,
+    FiCheck,
+    FiPlus,
+    FiActivity
 } from 'react-icons/fi';
 
 import PageWrapper from '@components/layouts/PageWrapper';
@@ -20,6 +17,8 @@ import Header from '@components/layouts/Header';
 import Section from '@components/ui/Section';
 import { ANIMATION } from '../../constants';
 import { VisitorService } from '@api/index';
+import { useI18n } from '../../i18n/I18nProvider';
+import { fmt, rich } from '../../i18n/format';
 
 // Module-level variable to guarantee the API is only called once per page load
 let hasRecordedVisit = false;
@@ -29,7 +28,7 @@ interface HomePageProps {
     setIsLoginModalOpen: (open: boolean) => void;
 }
 
-// Mini portfolio items for track record section
+// Mini portfolio items for track record section (brand names stay in English)
 const featuredLogos = [
     { fileName: '1.Gems&Jewelry.jpg', title: 'She Shines' },
     { fileName: '2.Lottery Agent.jpg', title: 'Sky Moon' },
@@ -41,8 +40,17 @@ const featuredLogos = [
     { fileName: '10.Audit Firm2.png', title: 'Precision Partners' },
 ];
 
+// The three teaser stories: brand + logo; text comes from translations (same order)
+const teaserBrands = [
+    { name: 'She Shines', logo: '/portfolio/1.Gems&Jewelry.jpg' },
+    { name: 'Iron Gate', logo: '/portfolio/6.Real%20Estate.png' },
+    { name: 'Tech Nova', logo: '/portfolio/9.Computer%20Training.png' },
+];
+
 const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     const [visitorCount, setVisitorCount] = useState<number | null>(null);
+    const { lang, t: allT } = useI18n();
+    const t = allT.home;
 
     useEffect(() => {
         if (!hasRecordedVisit) {
@@ -80,7 +88,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         transition={{ duration: 0.5 }}
                     >
                         <FiActivity className="animate-pulse" />
-                        <span>Galaxy NameLab — Cosmic Naming Science™</span>
+                        <span>{t.hero.badge}</span>
                     </motion.div>
 
                     <motion.h1
@@ -89,9 +97,9 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         initial="hidden"
                         animate="visible"
                     >
-                        Your Name Must Match <br />
+                        {t.hero.titleLine1} <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 via-purple-300 to-amber-300">
-                            Your Birth Geometry.
+                            {t.hero.titleLine2}
                         </span>
                     </motion.h1>
 
@@ -102,9 +110,9 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         animate="visible"
                         custom={0.1}
                     >
-                        The Wrong Name Is Costing You More Than You Think.
+                        {t.hero.subtitle}
                     </motion.h2>
-                    
+
                     <motion.p
                         className="text-base md:text-lg lg:text-xl mb-12 text-primary-100 max-w-4xl mx-auto leading-relaxed font-body font-light"
                         variants={ANIMATION.VARIANTS.FADE_UP}
@@ -112,7 +120,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         animate="visible"
                         custom={0.2}
                     >
-                        Every person is born under unique planetary geometries, including a <span className="font-bold text-amber-300">60° Sextile</span> that shapes your natural flow, opportunities, and momentum. Your name must match that frequency. When it does, everything shifts.
+                        {rich(t.hero.body, { sextile: <span className="font-bold text-amber-300">{t.hero.sextile}</span> })}
                     </motion.p>
 
                     {/* Match & Clash Interactive Dashboard Panel */}
@@ -126,50 +134,30 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         {/* Name Matched Panel */}
                         <div className="bg-emerald-950/10 border border-emerald-500/20 rounded-2xl p-6 text-left space-y-4">
                             <span className="inline-block bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider font-body">
-                                Name Matched
+                                {t.hero.matched}
                             </span>
                             <div className="grid grid-cols-2 gap-3 text-emerald-100 font-display font-bold text-base md:text-lg">
-                                <div className="flex items-center gap-2">
-                                    <FiCheckCircle className="text-emerald-400 flex-shrink-0" />
-                                    <span>Clarity</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FiCheckCircle className="text-emerald-400 flex-shrink-0" />
-                                    <span>Confidence</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FiCheckCircle className="text-emerald-400 flex-shrink-0" />
-                                    <span>Momentum</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FiCheckCircle className="text-emerald-400 flex-shrink-0" />
-                                    <span>Recognition</span>
-                                </div>
+                                {t.hero.matchedItems.map((item) => (
+                                    <div key={item} className="flex items-center gap-2">
+                                        <FiCheckCircle className="text-emerald-400 flex-shrink-0" />
+                                        <span>{item}</span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
 
                         {/* Name Clashes Panel */}
                         <div className="bg-rose-950/10 border border-rose-500/20 rounded-2xl p-6 text-left space-y-4">
                             <span className="inline-block bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider font-body">
-                                Name Clashes
+                                {t.hero.clashes}
                             </span>
                             <div className="grid grid-cols-2 gap-3 text-rose-100 font-display font-bold text-base md:text-lg">
-                                <div className="flex items-center gap-2">
-                                    <FiXCircle className="text-rose-400 flex-shrink-0" />
-                                    <span>Friction</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FiXCircle className="text-rose-400 flex-shrink-0" />
-                                    <span>Confusion</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FiXCircle className="text-rose-400 flex-shrink-0" />
-                                    <span>Setbacks</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <FiXCircle className="text-rose-400 flex-shrink-0" />
-                                    <span>Stagnation</span>
-                                </div>
+                                {t.hero.clashItems.map((item) => (
+                                    <div key={item} className="flex items-center gap-2">
+                                        <FiXCircle className="text-rose-400 flex-shrink-0" />
+                                        <span>{item}</span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </motion.div>
@@ -183,24 +171,24 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         className="space-y-4"
                     >
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Link 
-                                to="/pricing" 
+                            <Link
+                                to="/pricing"
                                 className="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-orange-500 text-primary-950 font-extrabold text-lg py-4 px-10 rounded-full hover:from-amber-300 hover:to-orange-400 transition-all duration-300 shadow-xl shadow-amber-500/10 hover:shadow-amber-500/30 transform hover:-translate-y-1 font-body w-full sm:w-auto"
                             >
-                                Begin Alignment Scan <FiArrowRight className="ml-2 font-extrabold" />
+                                {t.hero.ctaPrimary} <FiArrowRight className="ml-2 font-extrabold" />
                             </Link>
-                            
+
                             <button
                                 onClick={() => {
                                     document.getElementById('why-alignment-matters')?.scrollIntoView({ behavior: 'smooth' });
                                 }}
                                 className="inline-flex items-center justify-center bg-transparent border-2 border-primary-300/40 hover:border-amber-400 hover:text-amber-400 text-primary-200 font-bold text-lg py-4 px-10 rounded-full transition-all duration-300 transform hover:-translate-y-1 font-body w-full sm:w-auto cursor-pointer"
                             >
-                                Learn How It Works
+                                {t.hero.ctaSecondary}
                             </button>
                         </div>
                         <p className="text-xs text-primary-300 tracking-wider font-body block opacity-80">
-                            No credit card required to explore packages — 100% Secure Cosmic Audit.
+                            {t.hero.ctaNote}
                         </p>
                     </motion.div>
                 </div>
@@ -220,18 +208,18 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                             <FiUsers className="text-2xl md:text-3xl" />
                         </div>
                         <h2 className="text-3xl md:text-5xl font-black text-white tabular-nums font-display">
-                            {visitorCount !== null ? visitorCount.toLocaleString() : '...'}
+                            {visitorCount !== null ? visitorCount.toLocaleString(lang) : '...'}
                         </h2>
                     </div>
                     <p className="text-lg md:text-xl text-primary-200 font-medium font-body">
-                        Total individuals whose destinies have been touched by Galaxy NameLab
+                        {t.visitors.caption}
                     </p>
                     <div className="mt-4 flex items-center gap-2">
                         <span className="flex h-3 w-3 relative">
                             <span className="animate-ping absolute inline-flex h-3 w-3 rounded-full bg-green-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
                         </span>
-                        <span className="text-sm text-green-400 font-semibold tracking-wide uppercase font-body">Live Traffic Tracking</span>
+                        <span className="text-sm text-green-400 font-semibold tracking-wide uppercase font-body">{t.visitors.live}</span>
                     </div>
                 </motion.div>
             </Section>
@@ -248,14 +236,14 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         whileInView="visible"
                         viewport={{ once: true }}
                     >
-                        <span className="text-primary-600 text-xs font-bold tracking-widest uppercase mb-3 block font-body">Why Alignment Matters</span>
+                        <span className="text-primary-600 text-xs font-bold tracking-widest uppercase mb-3 block font-body">{t.why.eyebrow}</span>
                         <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-gray-900 leading-tight font-display">
-                            Two people. Same name. <br />
-                            <span className="text-primary-600">Two completely different destinies.</span>
+                            {t.why.titleLine1} <br />
+                            <span className="text-primary-600">{t.why.titleLine2}</span>
                         </h2>
                         <div className="w-24 h-1 bg-primary-500 mx-auto mb-8"></div>
                         <p className="text-base md:text-lg lg:text-xl text-gray-700 leading-relaxed max-w-4xl mx-auto font-body font-light">
-                            Why does one "Jack" build an empire while another "Jack" struggles for decades? It isn't luck. A name carries a frequency — and that frequency must align with the geometry your birth chart encodes. This is the foundation of <span className="font-semibold text-primary-900">Cosmic Naming Science™</span>.
+                            {rich(t.why.body, { science: <span className="font-semibold text-primary-900">{t.why.science}</span> })}
                         </p>
                     </motion.div>
 
@@ -274,25 +262,15 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                                 <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600">
                                     <FiCheck />
                                 </div>
-                                <span>Name + Geometry Aligned</span>
+                                <span>{t.why.alignedTitle}</span>
                             </h3>
                             <ul className="space-y-4 text-emerald-850 font-body font-medium text-sm md:text-base">
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    <span>Life opens naturally</span>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    <span>Doors appear before you knock</span>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    <span>People trust you instinctively</span>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                    <span>Momentum builds without force</span>
-                                </li>
+                                {t.why.alignedItems.map((item) => (
+                                    <li key={item} className="flex items-center gap-3">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
                             </ul>
                         </motion.div>
 
@@ -309,25 +287,15 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                                 <div className="w-8 h-8 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-600">
                                     <FiPlus className="rotate-45" />
                                 </div>
-                                <span>Name + Geometry Misaligned</span>
+                                <span>{t.why.misalignedTitle}</span>
                             </h3>
                             <ul className="space-y-4 text-rose-850 font-body font-medium text-sm md:text-base">
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-                                    <span>Life resists at every turn</span>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-                                    <span>Opportunities arrive then vanish</span>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-                                    <span>Effort multiplies, results don't</span>
-                                </li>
-                                <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-                                    <span>Recurring patterns of stagnation</span>
-                                </li>
+                                {t.why.misalignedItems.map((item) => (
+                                    <li key={item} className="flex items-center gap-3">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
                             </ul>
                         </motion.div>
                     </div>
@@ -344,26 +312,17 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <span className="text-primary-300 text-xs font-bold tracking-widest uppercase mb-3 block font-body">What you receive</span>
-                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white font-display">Your Name Alignment Blueprint</h2>
+                        <span className="text-primary-300 text-xs font-bold tracking-widest uppercase mb-3 block font-body">{t.blueprint.eyebrow}</span>
+                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white font-display">{t.blueprint.title}</h2>
                         <div className="w-24 h-1 bg-primary-400 mx-auto mb-8"></div>
                         <p className="text-base md:text-lg lg:text-xl text-primary-200 max-w-3xl mx-auto leading-relaxed font-body font-light">
-                            Before you choose a name — know exactly what your name must do. No guessing. No trial and error with your identity.
+                            {t.blueprint.body}
                         </p>
                     </motion.div>
 
                     {/* 8 Value Pillars Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {[
-                            "Your birth geometry frequency",
-                            "Your current name frequency",
-                            "Whether they match or clash",
-                            "Personal or business name direction",
-                            "The frequency your new name must carry",
-                            "Soft, strong, neutral, or radiant — the right tone",
-                            "Masculine, feminine, or balanced energy",
-                            "The identity role your name must support"
-                        ].map((pillar, index) => (
+                        {t.blueprint.pillars.map((pillar, index) => (
                             <motion.div
                                 key={index}
                                 className="bg-primary-900/20 border border-primary-800/60 rounded-2xl p-6 flex flex-col justify-between hover:border-primary-500 transition-colors shadow-xl"
@@ -392,23 +351,17 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <span className="text-primary-600 text-xs font-bold tracking-widest uppercase mb-3 block font-body">Who this is for</span>
-                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-gray-900 font-display">We work only with people who are ready.</h2>
+                        <span className="text-primary-600 text-xs font-bold tracking-widest uppercase mb-3 block font-body">{t.whoFor.eyebrow}</span>
+                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-gray-900 font-display">{t.whoFor.title}</h2>
                         <div className="w-24 h-1 bg-primary-500 mx-auto mb-8"></div>
                     </motion.div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
                         {/* Ready list */}
                         <div className="space-y-6">
-                            <h3 className="text-base md:text-lg font-bold text-gray-900 uppercase tracking-wider font-body mb-4">You are ready if...</h3>
+                            <h3 className="text-base md:text-lg font-bold text-gray-900 uppercase tracking-wider font-body mb-4">{t.whoFor.readyTitle}</h3>
                             <ul className="space-y-4">
-                                {[
-                                    "You're launching a business or brand",
-                                    "You need a new personal name",
-                                    "You feel misaligned with your current name",
-                                    "You want clarity before committing to a name",
-                                    "You want power, flow, and recognition built in"
-                                ].map((item, index) => (
+                                {t.whoFor.readyItems.map((item, index) => (
                                     <li key={index} className="flex items-start gap-3 text-gray-700 font-body text-sm md:text-base">
                                         <FiCheckCircle className="text-emerald-500 mt-1 flex-shrink-0" />
                                         <span>{item}</span>
@@ -419,13 +372,9 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
 
                         {/* Not ready list */}
                         <div className="space-y-6 bg-slate-50 border border-gray-100 rounded-3xl p-8">
-                            <h3 className="text-base md:text-lg font-bold text-gray-500 uppercase tracking-wider font-body mb-4">This is not for you if…</h3>
+                            <h3 className="text-base md:text-lg font-bold text-gray-500 uppercase tracking-wider font-body mb-4">{t.whoFor.notTitle}</h3>
                             <ul className="space-y-4">
-                                {[
-                                    "You don’t believe in the connection between name and destiny",
-                                    "You're just exploring out of curiosity",
-                                    "You don't need a name right now"
-                                ].map((item, index) => (
+                                {t.whoFor.notItems.map((item, index) => (
                                     <li key={index} className="flex items-start gap-3 text-gray-500 font-body text-sm md:text-base">
                                         <FiXCircle className="text-rose-400 mt-1 flex-shrink-0" />
                                         <span>{item}</span>
@@ -449,42 +398,36 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <span className="text-primary-300 text-xs font-bold tracking-widest uppercase mb-3 block font-body">Track record</span>
-                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white font-display">28 years. 7,000+ names. Results that speak.</h2>
+                        <span className="text-primary-300 text-xs font-bold tracking-widest uppercase mb-3 block font-body">{t.track.eyebrow}</span>
+                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white font-display">{t.track.title}</h2>
                         <div className="w-24 h-1 bg-primary-400 mx-auto mb-8"></div>
                     </motion.div>
 
                     {/* Stats Dashboard */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16 text-center">
-                        <div className="bg-primary-900/30 border border-primary-800/40 rounded-3xl p-8 backdrop-blur-sm">
-                            <div className="text-5xl lg:text-6xl font-black text-primary-300 mb-2 font-display">28</div>
-                            <p className="text-primary-100 text-base font-medium font-body">Years of practice</p>
-                        </div>
-                        <div className="bg-primary-900/30 border border-primary-800/40 rounded-3xl p-8 backdrop-blur-sm">
-                            <div className="text-5xl lg:text-6xl font-black text-primary-300 mb-2 font-display">7,000+</div>
-                            <p className="text-primary-100 text-base font-medium font-body">Names created</p>
-                        </div>
-                        <div className="bg-primary-900/30 border border-primary-800/40 rounded-3xl p-8 backdrop-blur-sm">
-                            <div className="text-5xl lg:text-6xl font-black text-primary-300 mb-2 font-display">50</div>
-                            <p className="text-primary-100 text-base font-medium font-body">Case studies, Multi-industry</p>
-                        </div>
+                        {t.track.stats.map((stat) => (
+                            <div key={stat.value} className="bg-primary-900/30 border border-primary-800/40 rounded-3xl p-8 backdrop-blur-sm">
+                                <div className="text-4xl md:text-4xl lg:text-6xl font-black text-primary-300 mb-2 font-display whitespace-nowrap">{stat.value}</div>
+                                <p className="text-primary-100 text-base font-medium font-body">{stat.label}</p>
+                            </div>
+                        ))}
                     </div>
 
                     {/* Visual Proof Logo Tiles Grid (Placement Guide - Final Decision Requirement!) */}
                     <div className="space-y-8">
                         <h3 className="text-lg md:text-xl font-extrabold text-white text-center font-display mb-6">
-                            A selection of our professionally aligned logos:
+                            {t.track.logosTitle}
                         </h3>
 
                         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 max-w-6xl mx-auto">
                             {featuredLogos.map((logo) => (
-                                <div 
+                                <div
                                     key={logo.fileName}
                                     className="aspect-square bg-white rounded-2xl p-2 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group hover:scale-105 hover:border-primary-400 transition-all duration-300"
                                 >
-                                    <img 
-                                        src={`/portfolio/${logo.fileName}`} 
-                                        alt={logo.title} 
+                                    <img
+                                        src={`/portfolio/${logo.fileName}`}
+                                        alt={logo.title}
                                         className="max-w-full max-h-full object-contain"
                                         onError={(e) => {
                                             (e.target as HTMLImageElement).src = 'https://via.placeholder.com/150?text=Logo';
@@ -495,11 +438,11 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         </div>
 
                         <div className="text-center pt-4">
-                            <Link 
-                                to="/portfolios" 
+                            <Link
+                                to="/portfolios"
                                 className="inline-flex items-center text-primary-300 hover:text-primary-100 font-bold tracking-wide text-sm uppercase transition-colors font-body"
                             >
-                                <span>View Full 50 Portfolios</span>
+                                <span>{t.track.viewPortfolios}</span>
                                 <FiArrowRight className="ml-2" />
                             </Link>
                         </div>
@@ -517,62 +460,38 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                     >
-                        <span className="text-primary-600 text-xs font-bold tracking-widest uppercase mb-3 block font-body">Proven results</span>
-                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-gray-900 font-display">Three of our most documented transformations:</h2>
+                        <span className="text-primary-600 text-xs font-bold tracking-widest uppercase mb-3 block font-body">{t.proven.eyebrow}</span>
+                        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-gray-900 font-display">{t.proven.title}</h2>
                         <div className="w-24 h-1 bg-primary-500 mx-auto mb-8"></div>
                     </motion.div>
 
                     {/* Top 3 Teasers */}
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-                        {/* Teaser 1: She Shines */}
-                        <div className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:border-primary-400/50 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <span className="text-primary-600 text-[10px] font-bold tracking-widest uppercase block mb-2 font-body">Gems & Jewellery</span>
-                                <h4 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-4 font-display">She Shines</h4>
-                                <p className="text-gray-700 text-sm md:text-base leading-relaxed font-body font-light mb-6">
-                                    From boutique startup overshadowed by corporate giants ➔ <span className="font-bold text-emerald-600">undisputed #1 luxury gem brand in the region</span> with 20+ years of market dominance.
-                                </p>
-                            </div>
-                            <div className="aspect-square w-24 bg-white border border-gray-100 p-2 rounded-xl flex items-center justify-center">
-                                <img src="/portfolio/1.Gems&Jewelry.jpg" alt="She Shines Logo" className="max-w-full max-h-full object-contain" />
-                            </div>
-                        </div>
-
-                        {/* Teaser 2: Iron Gate */}
-                        <div className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:border-primary-400/50 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <span className="text-primary-600 text-[10px] font-bold tracking-widest uppercase block mb-2 font-body">Real Estate</span>
-                                <h4 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-4 font-display">Iron Gate</h4>
-                                <p className="text-gray-700 text-sm md:text-base leading-relaxed font-body font-light mb-6">
-                                    Stagnant first year. After CEO name realignment alongside brand rename ➔ <span className="font-bold text-emerald-600">66% growth in Year 2, 142% surge in Year 3</span>.
-                                </p>
-                            </div>
-                            <div className="aspect-square w-24 bg-white border border-gray-100 p-2 rounded-xl flex items-center justify-center">
-                                <img src="/portfolio/6.Real%20Estate.png" alt="Iron Gate Logo" className="max-w-full max-h-full object-contain" />
-                            </div>
-                        </div>
-
-                        {/* Teaser 3: Tech Nova */}
-                        <div className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:border-primary-400/50 transition-all duration-300 flex flex-col justify-between">
-                            <div>
-                                <span className="text-primary-600 text-[10px] font-bold tracking-widest uppercase block mb-2 font-body">Computer Training</span>
-                                <h4 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-4 font-display">Tech Nova</h4>
-                                <p className="text-gray-700 text-sm md:text-base leading-relaxed font-body font-light mb-6">
-                                    Originally targeted just 1 batch of 20 students per month ➔ post-rename successfully scaled to <span className="font-bold text-emerald-600">4 fully booked batches of 20 students per month</span>, dominating the local sector.
-                                </p>
-                            </div>
-                            <div className="aspect-square w-24 bg-white border border-gray-100 p-2 rounded-xl flex items-center justify-center">
-                                <img src="/portfolio/9.Computer%20Training.png" alt="Tech Nova Logo" className="max-w-full max-h-full object-contain" />
-                            </div>
-                        </div>
+                        {teaserBrands.map((brand, i) => {
+                            const story = t.proven.stories[i];
+                            return (
+                                <div key={brand.name} className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:border-primary-400/50 transition-all duration-300 flex flex-col justify-between">
+                                    <div>
+                                        <span className="text-primary-600 text-[10px] font-bold tracking-widest uppercase block mb-2 font-body">{story.industry}</span>
+                                        <h4 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-4 font-display">{brand.name}</h4>
+                                        <p className="text-gray-700 text-sm md:text-base leading-relaxed font-body font-light mb-6">
+                                            {rich(story.before, { result: <span className="font-bold text-emerald-600">{story.result}</span> })}
+                                        </p>
+                                    </div>
+                                    <div className="aspect-square w-24 bg-white border border-gray-100 p-2 rounded-xl flex items-center justify-center">
+                                        <img src={brand.logo} alt={fmt(t.proven.logoAlt, { name: brand.name })} className="max-w-full max-h-full object-contain" />
+                                    </div>
+                                </div>
+                            );
+                        })}
                     </div>
 
                     <div className="text-center">
-                        <Link 
-                            to="/success-stories" 
+                        <Link
+                            to="/success-stories"
                             className="inline-flex items-center text-primary-600 hover:text-primary-800 font-bold tracking-wide text-sm uppercase transition-colors font-body"
                         >
-                            <span>View All 10 Success Stories</span>
+                            <span>{t.proven.viewAll}</span>
                             <FiArrowRight className="ml-2" />
                         </Link>
                     </div>
@@ -591,28 +510,28 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                     viewport={{ once: true }}
                     className="max-w-4xl mx-auto relative z-10"
                 >
-                    <span className="text-primary-300 text-xs font-bold tracking-widest uppercase mb-3 block font-body">Ready to align?</span>
+                    <span className="text-primary-300 text-xs font-bold tracking-widest uppercase mb-3 block font-body">{t.finalCta.eyebrow}</span>
                     <h2 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-8 text-white font-display leading-tight">
-                        One name. One shift. <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 to-purple-300">Rewrite Your Story. Everything changes.</span>
+                        {t.finalCta.titleLine1} <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 to-purple-300">{t.finalCta.titleLine2}</span>
                     </h2>
-                    
+
                     <p className="text-base md:text-lg lg:text-xl text-primary-100 mb-8 max-w-3xl mx-auto leading-relaxed font-body font-light">
-                        Your name is your identity frequency — the vibration that shapes your path, your confidence, your opportunities, and the way the world responds to you.
+                        {t.finalCta.body}
                     </p>
 
                     <div className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 mb-12 inline-block shadow-2xl backdrop-blur-sm">
                         <p className="text-lg md:text-xl text-primary-200 font-semibold italic font-display">
-                            "We align your name. You bring the destiny."
+                            {t.finalCta.quote}
                         </p>
                     </div>
 
                     <div>
-                        <Link 
-                            to="/pricing" 
+                        <Link
+                            to="/pricing"
                             className="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-orange-500 text-primary-950 font-extrabold text-base md:text-lg py-4 px-10 rounded-full hover:from-amber-300 hover:to-orange-400 transition-all duration-300 shadow-xl shadow-amber-500/10 hover:shadow-amber-500/30 transform hover:-translate-y-1 font-body"
                         >
-                            Begin Alignment Scan <FiArrowRight className="ml-2 font-extrabold" />
+                            {t.finalCta.cta} <FiArrowRight className="ml-2 font-extrabold" />
                         </Link>
                     </div>
                 </motion.div>

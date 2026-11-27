@@ -1,0 +1,41 @@
+import type { Messages } from '../en';
+
+const inquiry: Messages['inquiry'] = {
+  eyebrow: '讓星辰為您指引',
+  title: '聯絡我們的專家',
+  intro: '對我們的方法論有疑問，或需要協助選擇合適的方案？提交諮詢，讓我們的專家團隊為您分析道路。',
+  contactInfo: '聯絡資訊',
+  inboxLabel: '官方諮詢信箱',
+  formTitle: '提交您的諮詢',
+  fullName: '全名 *',
+  fullNamePlaceholder: '例如 Gabriel Faith',
+  email: '電子郵件 *',
+  emailPlaceholder: '例如 contact@example.com',
+  phone: '電話號碼（選填）',
+  phonePlaceholder: '例如 +886 912 345 678',
+  topic: '諮詢主題 *',
+  topics: {
+    placeholder: '請選擇主題……',
+    general: '一般諮詢',
+    business: '企業與商業命名',
+    individual: '個人財運命名',
+    audit: '星盤分析',
+    support: '訂單問題與技術支援',
+  },
+  message: '留言 / 詳情 *',
+  messagePlaceholder: '請填寫您的諮詢詳情……',
+  sending: '正在傳送……',
+  submit: '提交諮詢',
+  submitFailed: '諮詢提交至伺服器失敗。',
+  unexpected: '處理您的諮詢時發生非預期的錯誤。',
+  successTitle: '諮詢已送出！',
+  successBody: '您的諮詢已直接寄送至我們團隊的信箱 {email}。',
+  nextTitle: '接下來會怎樣？',
+  next1: '1. 包含您諮詢內容的確認回條已寄送至您的電子郵件。',
+  next2: '2. 我們的命名專家團隊將詳細分析您的需求。',
+  next3: '3. 我們將在 {hours} 內將詳細回覆寄送至您的信箱。',
+  hours: '24 - 48 個工作小時',
+  sendAnother: '再傳送一則訊息',
+};
+
+export default inquiry;

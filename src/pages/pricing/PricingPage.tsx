@@ -1,7 +1,7 @@
 // src/pages/pricing/PricingPage.tsx
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiStar, FiCheck, FiX, FiPackage, FiZap, FiGift, FiShield, FiTrendingUp, FiAward } from 'react-icons/fi';
+import { FiStar, FiCheck, FiPackage, FiZap, FiGift, FiShield, FiTrendingUp, FiAward, FiAlertTriangle } from 'react-icons/fi';
 import { MdWorkspacePremium } from 'react-icons/md';
 
 import PageWrapper from '@components/layouts/PageWrapper';
@@ -10,6 +10,26 @@ import Button from '@components/ui/Button';
 import CheckoutModal from '@components/payment/CheckoutModal';
 import { PricingService } from '@api/services/pricingService';
 import { Package } from '@api/types/pricing';
+import { useI18n } from '../../i18n/I18nProvider';
+import { fmt, rich } from '../../i18n/format';
+import { localizePackage } from '../../i18n/localizePackage';
+
+// Client requirement: a clearly visible note, right under the pricing cards,
+// that every name (Nicknames and Business Names) is delivered in English only.
+const EnglishOnlyNote: React.FC<{ label: string; headline: string; body: string }> = ({ label, headline, body }) => (
+    <div
+        role="note"
+        className="max-w-6xl mx-auto mt-2 flex items-start gap-4 text-left bg-amber-500/10 border-2 border-amber-400/70 rounded-2xl p-5 md:p-6 shadow-lg shadow-amber-900/20"
+    >
+        <FiAlertTriangle className="text-amber-400 flex-shrink-0 mt-0.5" size={26} aria-hidden="true" />
+        <div>
+            <p className="text-amber-300 font-bold text-lg md:text-xl">
+                {label} – {headline}
+            </p>
+            <p className="text-white/90 text-sm md:text-base leading-relaxed mt-2">{body}</p>
+        </div>
+    </div>
+);
 
 const fadeUp = {
     hidden: { opacity: 0, y: 20 },
@@ -31,6 +51,8 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
     const [error, setError] = useState<string | null>(null);
     const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
     const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
+    const { lang, t } = useI18n();
+    const tp = t.pricing;
 
 
     useEffect(() => {
@@ -41,10 +63,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                 if (response.success && response.data) {
                     setPackages(response.data);
                 } else {
-                    setError(response.error || 'Failed to load packages');
+                    setError(response.error || tp.loadFailed);
                 }
             } catch (err) {
-                setError('An unexpected error occurred');
+                setError(tp.unexpectedError);
             } finally {
                 setLoading(false);
             }
@@ -66,18 +88,21 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
     // Sort packages by displayOrder
     const sortedPackages = [...packages].sort((a, b) => a.displayOrder - b.displayOrder);
 
-    // Group packages by categoryCode only
-    const packagesByCategory = sortedPackages.reduce((acc, pkg) => {
-        const category = pkg.categoryName || 'Other';
-        if (!acc[category]) {
-            acc[category] = [];
+    // Group by categoryCode (stable across languages); the heading shows the
+    // translated categoryName. `original` is kept for checkout/analytics.
+    const packagesByCategory = sortedPackages.reduce((acc, original) => {
+        const code = original.categoryCode || 'OTHER';
+        if (!acc[code]) {
+            acc[code] = { name: '', items: [] };
         }
-        acc[category].push(pkg);
+        const pkg = localizePackage(original, lang);
+        acc[code].name = acc[code].name || pkg.categoryName || code;
+        acc[code].items.push({ pkg, original });
         return acc;
-    }, {} as Record<string, Package[]>);
+    }, {} as Record<string, { name: string; items: { pkg: Package; original: Package }[] }>);
 
-    // Category display order: Personal & Nickname Solutions above, Business Naming Solutions below
-    const categoryDisplayOrder = ['Personal Naming Solutions', 'Business Naming Solutions'];
+    // Category display order: Personal above, Business below
+    const categoryDisplayOrder = ['PERSONAL', 'BUSINESS'];
     const sortedCategoryEntries = Object.entries(packagesByCategory).sort(([a], [b]) => {
         const indexA = categoryDisplayOrder.indexOf(a);
         const indexB = categoryDisplayOrder.indexOf(b);
@@ -114,13 +139,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     className="w-full max-w-5xl mb-12 mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-8 border border-primary-800 shadow-2xl"
                 >
                     <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 font-display">
-                        Our Pricing
+                        {tp.title}
                     </h1>
                     <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-white font-display">
-                        Invest in Your Legacy
+                        {tp.subtitle}
                     </h2>
                     <p className="text-base md:text-lg lg:text-xl text-white leading-relaxed max-w-4xl mx-auto font-body">
-                        Choose the path that aligns with your vision. Whether you want us to craft the perfect name or validate your own creative ideas, we ensure your brand resonates with Stellar Fortune energy.
+                        {tp.intro}
                     </p>
                 </motion.div>
 
@@ -129,14 +154,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     {/* Loading State */}
                     {loading && (
                         <div className="text-center py-12">
-                            <div className="text-2xl text-primary-300 font-medium animate-pulse">Loading cosmic packages...</div>
+                            <div className="text-2xl text-primary-300 font-medium animate-pulse">{tp.loading}</div>
                         </div>
                     )}
 
                     {/* Error State */}
                     {error && (
                         <div className="text-center py-12">
-                            <div className="text-2xl text-red-400 font-medium bg-red-900/20 backdrop-blur-sm rounded-2xl p-6 border border-red-800 max-w-2xl mx-auto">Error: {error}</div>
+                            <div className="text-2xl text-red-400 font-medium bg-red-900/20 backdrop-blur-sm rounded-2xl p-6 border border-red-800 max-w-2xl mx-auto">{fmt(tp.error, { message: error || '' })}</div>
                         </div>
                     )}
 
@@ -144,7 +169,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     {!loading && !error && packages.length > 0 && (
                         <>
                             {/* Dynamic Category Rendering */}
-                            {sortedCategoryEntries.map(([category, categoryPackages], categoryIndex) => (
+                            {sortedCategoryEntries.map(([category, { name: categoryName, items: categoryPackages }], categoryIndex) => (
                                 <motion.div
                                     key={category}
                                     variants={fadeUp}
@@ -155,21 +180,21 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                 >
                                     <div className="text-center mb-12">
                                         <h3 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-amber-600 mb-10">
-                                            {category}
+                                            {categoryName}
                                         </h3>
                                         <p className="text-xl text-white max-w-4xl mx-auto leading-relaxed font-light">
-                                            {category === 'Business Naming Solutions'
-                                                ? 'Professional naming services tailored to your business needs'
-                                                : category === 'Personal Naming Solutions'
-                                                    ? 'Unlock your personal charisma. These hybrid packages combine our expert suggestions with a validation of your own ideas.'
-                                                    : 'Premium solutions designed to meet your unique requirements'
+                                            {category === 'BUSINESS'
+                                                ? tp.categoryIntro.BUSINESS
+                                                : category === 'PERSONAL'
+                                                    ? tp.categoryIntro.PERSONAL
+                                                    : tp.categoryIntro.OTHER
                                             }
                                         </p>
                                     </div>
 
                                     {/* Package Grid */}
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-                                        {categoryPackages.map((pkg, pkgIndex) => (
+                                        {categoryPackages.map(({ pkg, original }, pkgIndex) => (
                                             <motion.div
                                                 // @ts-ignore
                                                 key={pkg._id || pkg.id}
@@ -183,7 +208,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                 {pkg.plan?.isPopular && (
                                                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
                                                         <span className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg animate-pulse">
-                                                            MOST POPULAR
+                                                            {tp.mostPopular}
                                                         </span>
                                                     </div>
                                                 )}
@@ -206,7 +231,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                 <MdWorkspacePremium className="text-amber-600 text-3xl animate-pulse drop-shadow-lg" />
                                                             </div>
                                                         )}
-                                                        <h5 className="font-bold text-primary-50 mb-3 text-2xl">{pkg.plan?.name || 'Package'}</h5>
+                                                        <h5 className="font-bold text-primary-50 mb-3 text-2xl">{pkg.plan?.name || tp.packageFallback}</h5>
                                                         <div className={`font-semibold text-white mb-3 text-lg opacity-80`}>
                                                             {pkg.plan?.code || 'PREMIUM'}
                                                         </div>
@@ -221,7 +246,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                     ${pkg.price.originalAmount}
                                                                 </span>
                                                                 <span className="bg-red-500/90 text-white text-xs font-bold px-2 py-0.5 rounded-full">
-                                                                    {pkg.price.discountPercentage}% OFF
+                                                                    {fmt(tp.off, { percent: pkg.price.discountPercentage ?? 0 })}
                                                                 </span>
                                                             </div>
                                                         )}
@@ -238,11 +263,11 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         <div className="relative bg-green-900/30 backdrop-blur-sm rounded-2xl p-4 mb-6 border border-green-700/50">
                                                             <div className="flex items-center justify-center gap-2 mb-2">
                                                                 <FiStar className="text-green-400" />
-                                                                <span className="text-green-400 font-semibold text-base">Generated Names</span>
+                                                                <span className="text-green-400 font-semibold text-base">{tp.generatedNames}</span>
                                                             </div>
                                                             <div className="text-center">
                                                                 <span className="text-2xl font-bold text-white">{pkg.deliverables.generatedNames}</span>
-                                                                <span className="text-green-300 font-medium ml-2">expert-crafted names</span>
+                                                                <span className="text-green-300 font-medium ml-2">{tp.expertCraftedNamesUnit}</span>
                                                             </div>
                                                         </div>
                                                     )}
@@ -255,46 +280,46 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                             <div className="relative bg-purple-900/30 backdrop-blur-sm rounded-2xl p-4 mb-6 border border-purple-700/50">
                                                                 <div className="flex items-center justify-center gap-2 mb-2">
                                                                     <FiPackage className="text-amber-400" />
-                                                                    <span className="text-amber-400 font-semibold text-base">Submission Details</span>
+                                                                    <span className="text-amber-400 font-semibold text-base">{tp.submissionDetails}</span>
                                                                 </div>
                                                                 <div className="space-y-2">
                                                                     {/* Total Submissions */}
                                                                     {pkg.submissionPolicy.totalSubmissions !== undefined && pkg.submissionPolicy.totalSubmissions !== 0 && (
-                                                                        <div className="flex items-center justify-center text-white text-base">
-                                                                            <span className="font-medium text-white">Submissions:</span>
-                                                                            <span className={`ml-2 px-3 py-1 rounded-full font-semibold text-base ${pkg.submissionPolicy.totalSubmissions === 'UNLIMITED'
+                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
+                                                                            <span className="font-medium text-white">{tp.submissions}</span>
+                                                                            <span className={`ml-2 px-3 py-1 rounded-full font-semibold text-base whitespace-nowrap ${pkg.submissionPolicy.totalSubmissions === 'UNLIMITED'
                                                                                 ? 'bg-green-800/50 text-green-300'
                                                                                 : 'bg-blue-800/50 text-blue-300'
                                                                                 }`}>
                                                                                 {pkg.submissionPolicy.totalSubmissions === 'UNLIMITED'
-                                                                                    ? 'Unlimited submissions'
-                                                                                    : `${pkg.submissionPolicy.totalSubmissions} submission${parseInt(pkg.submissionPolicy.totalSubmissions.toString()) > 1 ? 's' : ''}`
+                                                                                    ? tp.unlimitedSubmissions
+                                                                                    : fmt(parseInt(pkg.submissionPolicy.totalSubmissions.toString()) > 1 ? tp.submissionMany : tp.submissionOne, { count: pkg.submissionPolicy.totalSubmissions })
                                                                                 }
                                                                             </span>
                                                                         </div>
                                                                     )}
                                                                     {/* Max Names Per Submission */}
                                                                     {pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission !== 0 && pkg.submissionPolicy.maxNamesPerSubmission !== 'UNLIMITED' && (
-                                                                        <div className="flex items-center justify-center text-white text-base">
-                                                                            <span className="font-medium text-white">Limit:</span>
-                                                                            <span className="ml-2 px-3 py-1 bg-amber-800/50 rounded-full text-amber-300 font-semibold text-base">
-                                                                                {pkg.submissionPolicy.maxNamesPerSubmission} names
+                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
+                                                                            <span className="font-medium text-white">{tp.limit}</span>
+                                                                            <span className="ml-2 px-3 py-1 bg-amber-800/50 rounded-full whitespace-nowrap text-amber-300 font-semibold text-base">
+                                                                                {fmt(tp.namesCount, { count: pkg.submissionPolicy.maxNamesPerSubmission })}
                                                                             </span>
                                                                         </div>
                                                                     )}
                                                                     {pkg.submissionPolicy.maxNamesPerSubmission === 'UNLIMITED' && (
-                                                                        <div className="flex items-center justify-center text-white text-base">
-                                                                            <span className="font-medium text-white">Limit:</span>
-                                                                            <span className="ml-2 px-3 py-1 bg-green-800/50 rounded-full text-green-300 font-semibold text-base">
-                                                                                Unlimited names
+                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
+                                                                            <span className="font-medium text-white">{tp.limit}</span>
+                                                                            <span className="ml-2 px-3 py-1 bg-green-800/50 rounded-full whitespace-nowrap text-green-300 font-semibold text-base">
+                                                                                {tp.unlimitedNames}
                                                                             </span>
                                                                         </div>
                                                                     )}
-                                                                    {pkg.submissionPolicy.submissionWindowDays && pkg.submissionPolicy.submissionWindowDays > 0 && (
-                                                                        <div className="flex items-center justify-center text-white text-base">
-                                                                            <span className="font-medium text-white">Duration:</span>
-                                                                            <span className="ml-2 px-3 py-1 bg-purple-800/50 rounded-full text-white text-base">
-                                                                                {pkg.submissionPolicy.submissionWindowDays} days
+                                                                    {(pkg.submissionPolicy.submissionWindowDays ?? 0) > 0 && (
+                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
+                                                                            <span className="font-medium text-white">{tp.duration}</span>
+                                                                            <span className="ml-2 px-3 py-1 bg-purple-800/50 rounded-full whitespace-nowrap text-white text-base">
+                                                                                {fmt(tp.days, { count: pkg.submissionPolicy.submissionWindowDays ?? 0 })}
                                                                             </span>
                                                                         </div>
                                                                     )}
@@ -317,7 +342,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     {/* Enhanced Package Features with beautiful styling */}
                                                     <div className="space-y-4 flex-grow">
                                                         {/* Business Naming Solutions Features */}
-                                                        {category === 'Business Naming Solutions' && (
+                                                        {category === 'BUSINESS' && (
                                                             <div className="space-y-3">
                                                                 {/* Generated Names Display */}
                                                                 {pkg.deliverables?.generatedNames > 0 && (
@@ -327,9 +352,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiStar className="text-green-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">Expert-Crafted Names</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.expertCraftedNames}</span>
                                                                                 <p className="text-white text-sm mt-1">
-                                                                                    Receive <span className="text-green-400 font-semibold">{pkg.deliverables.generatedNames}</span> professionally curated names
+                                                                                    {rich(tp.receiveCurated, { count: <span className="text-green-400 font-semibold">{pkg.deliverables.generatedNames}</span> })}
                                                                                 </p>
                                                                             </div>
                                                                         </div>
@@ -344,7 +369,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiAward className="text-purple-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">Service Type</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.serviceType}</span>
                                                                                 <p className="text-white text-sm mt-1">
                                                                                     {pkg.path.description}
                                                                                 </p>
@@ -361,9 +386,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiPackage className="text-blue-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">Your Creative Input</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.yourCreativeInput}</span>
                                                                                 <p className="text-white text-sm mt-1">
-                                                                                    Submit up to <span className="text-purple-400 font-semibold">{pkg.submissionPolicy.maxNamesPerSubmission}</span> names for our expert validation
+                                                                                    {rich(tp.submitUpTo, { count: <span className="text-purple-400 font-semibold">{pkg.submissionPolicy.maxNamesPerSubmission}</span> })}
                                                                                 </p>
                                                                             </div>
                                                                         </div>
@@ -376,9 +401,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiPackage className="text-blue-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">Your Creative Input</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.yourCreativeInput}</span>
                                                                                 <p className="text-white text-sm mt-1">
-                                                                                    Submit <span className="text-green-400 font-semibold">unlimited</span> names for our expert validation
+                                                                                    {rich(tp.submitUnlimited, { unlimited: <span className="text-green-400 font-semibold">{tp.unlimitedWord}</span> })}
                                                                                 </p>
                                                                             </div>
                                                                         </div>
@@ -393,7 +418,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiTrendingUp className="text-green-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">Expected Results</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.expectedResults}</span>
                                                                                 <p className="text-white text-sm mt-1">
                                                                                     {pkg.expectedOutcome}
                                                                                 </p>
@@ -409,7 +434,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                         <div>
 
                                                                             <p className="text-white text-sm mt-1">
-                                                                                Every name is validated using Stellar Fortune principles
+                                                                                {tp.validatedPrinciples}
                                                                             </p>
                                                                         </div>
                                                                     </div>
@@ -420,7 +445,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         )}
 
                                                         {/* Enhanced Personal & Nickname Solutions Features */}
-                                                        {category === 'Personal Naming Solutions' && (
+                                                        {category === 'PERSONAL' && (
                                                             <div className="space-y-3">
                                                                 {/* Expert-Crafted Names */}
                                                                 {pkg.deliverables?.generatedNames > 0 && (
@@ -430,9 +455,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiGift className="text-purple-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">From Galaxy NameLab</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.fromGalaxy}</span>
                                                                                 <p className="text-white text-sm mt-1">
-                                                                                    Receive <span className="text-purple-400 font-semibold">{pkg.deliverables.generatedNames}</span> expert-crafted names
+                                                                                    {rich(tp.receiveExpertCrafted, { count: <span className="text-purple-400 font-semibold">{pkg.deliverables.generatedNames}</span> })}
                                                                                 </p>
                                                                             </div>
                                                                         </div>
@@ -447,7 +472,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                                 <FiAward className="text-indigo-400" />
                                                                             </div>
                                                                             <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">Service Type</span>
+                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.serviceType}</span>
                                                                                 <p className="text-white text-sm mt-1">
                                                                                     {pkg.path.description}
                                                                                 </p>
@@ -462,13 +487,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                             <FiPackage className="text-blue-400" />
                                                                         </div>
                                                                         <div>
-                                                                            <span className="text-primary-50 font-semibold text-sm">From You</span>
+                                                                            <span className="text-primary-50 font-semibold text-sm">{tp.fromYou}</span>
                                                                             <p className="text-white text-sm mt-1">
                                                                                 {pkg.submissionPolicy && pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission !== 'UNLIMITED' && typeof pkg.submissionPolicy.maxNamesPerSubmission === 'number' && pkg.submissionPolicy.maxNamesPerSubmission > 0
-                                                                                    ? `Submit ${pkg.submissionPolicy.maxNamesPerSubmission} ideas for validation`
-                                                                                    : 'Submit unlimited ideas for validation'
+                                                                                    ? fmt(tp.submitIdeas, { count: pkg.submissionPolicy.maxNamesPerSubmission })
+                                                                                    : tp.submitUnlimitedIdeas
                                                                                 }
-                                                                                {pkg.expectedOutcome && <span className="block text-amber-400 font-medium mt-1">Expected: {pkg.expectedOutcome}</span>}
+                                                                                {pkg.expectedOutcome && <span className="block text-amber-400 font-medium mt-1">{fmt(tp.expected, { outcome: pkg.expectedOutcome })}</span>}
                                                                             </p>
                                                                         </div>
                                                                     </div>
@@ -480,8 +505,8 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                             <FiStar className="text-amber-400" />
                                                                         </div>
                                                                         <div>
-                                                                            <span className="text-primary-50 font-semibold text-sm">Total Result</span>
-                                                                            <p className="text-white text-sm mt-1">{pkg.expectedOutcome || 'Complete analysis and validation'}</p>
+                                                                            <span className="text-primary-50 font-semibold text-sm">{tp.totalResult}</span>
+                                                                            <p className="text-white text-sm mt-1">{pkg.expectedOutcome || tp.completeAnalysis}</p>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -489,7 +514,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         )}
 
                                                         {/* Default Features for other categories */}
-                                                        {category !== 'Business Naming Solutions' && category !== 'Personal Naming Solutions' && (
+                                                        {category !== 'BUSINESS' && category !== 'PERSONAL' && (
                                                             <>
                                                                 {pkg.expectedOutcome && (
                                                                     <div className="flex items-center text-primary-50">
@@ -508,9 +533,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                                 ? 'bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-900 font-bold shadow-lg hover:shadow-amber-400/50 text-lg py-4'
                                                                 : 'bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-400 hover:to-purple-500 text-white font-semibold shadow-lg hover:shadow-purple-500/50 text-base py-3'
                                                                 } font-semibold px-6 rounded-full transition-all duration-500 transform hover:scale-105 hover:-translate-y-1`}
-                                                            onClick={() => handleGetStarted(pkg)}
+                                                            onClick={() => handleGetStarted(original)}
                                                         >
-                                                            <span className="relative z-10">Get Started</span>
+                                                            <span className="relative z-10">{tp.getStarted}</span>
                                                             <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                                                             {pkg.plan?.isPopular && (
                                                                 <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
@@ -523,6 +548,12 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             </motion.div>
                                         ))}
                                     </div>
+
+                                    <EnglishOnlyNote
+                                        label={tp.englishNote.label}
+                                        headline={tp.englishNote.headline}
+                                        body={tp.englishNote.body}
+                                    />
                                 </motion.div>
                             ))}
 
@@ -536,7 +567,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     className="mb-8"
                                 >
                                     <h3 className="text-4xl font-bold text-primary-50 mb-8 bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 bg-clip-text text-transparent">
-                                        How It Works
+                                        {tp.howItWorks.title}
                                     </h3>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                         {/* Step 1 */}
@@ -549,10 +580,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         >
                                             <div className="text-5xl font-bold text-amber-600 mb-4">01</div>
                                             <h4 className="text-xl font-bold text-primary-50 mb-4 group-hover:text-amber-400 transition-colors">
-                                                Stellar Analysis
+                                                {tp.howItWorks.steps[0].title}
                                             </h4>
                                             <p className="text-white text-base leading-relaxed">
-                                                We analyze your chart and provide your "Stellar Key Letters" (e.g., starts with A, B, C...)
+                                                {tp.howItWorks.steps[0].text}
                                             </p>
                                         </motion.div>
 
@@ -566,10 +597,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         >
                                             <div className="text-5xl font-bold text-amber-600 mb-4">02</div>
                                             <h4 className="text-xl font-bold text-primary-50 mb-4 group-hover:text-amber-400 transition-colors">
-                                                Creative Generation
+                                                {tp.howItWorks.steps[1].title}
                                             </h4>
                                             <p className="text-white text-base leading-relaxed">
-                                                You generate a list of names using these letters
+                                                {tp.howItWorks.steps[1].text}
                                             </p>
                                         </motion.div>
 
@@ -583,10 +614,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         >
                                             <div className="text-5xl font-bold text-amber-600 mb-4">03</div>
                                             <h4 className="text-xl font-bold text-primary-50 mb-4 group-hover:text-amber-400 transition-colors">
-                                                Fortune Audit
+                                                {tp.howItWorks.steps[2].title}
                                             </h4>
                                             <p className="text-white text-base leading-relaxed">
-                                                We audit your list and identify the ones that are True Stellar Fortune Names
+                                                {tp.howItWorks.steps[2].text}
                                             </p>
                                         </motion.div>
                                     </div>

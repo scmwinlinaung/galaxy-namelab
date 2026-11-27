@@ -4,6 +4,11 @@ import { motion } from 'framer-motion';
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
 import { FiStar, FiSearch, FiInfo } from 'react-icons/fi';
+import { useT } from '../../i18n/I18nProvider';
+import { emph } from '../../i18n/format';
+import type { Messages } from '../../i18n/locales/en';
+
+type CategoryKey = keyof Messages['portfolios']['categories'];
 
 interface PortfoliosPageProps {
     isLoginModalOpen: boolean;
@@ -70,22 +75,11 @@ const portfolioItems: PortfolioItem[] = [
     { fileName: 'Walking Shose Brand.jpg', title: 'Stride Shoes', category: 'Fashion & Retail', categoryKey: 'fashion-retail' }
 ];
 
-interface CategoryFilter {
-    key: string;
-    label: string;
-}
-
-const categories: CategoryFilter[] = [
-    { key: 'all', label: 'All' },
-    { key: 'gems-jewellery', label: 'Gems & Jewellery' },
-    { key: 'food-beverage', label: 'Food & Beverage' },
-    { key: 'beauty-wellness', label: 'Beauty & Wellness' },
-    { key: 'fashion-retail', label: 'Fashion & Retail' },
-    { key: 'education-entertainment', label: 'Education & Entertainment' },
-    { key: 'real-estate-construction', label: 'Real Estate & Construction' },
-    { key: 'home-electronics', label: 'Home & Electronics' },
-    { key: 'logistics-delivery', label: 'Logistics & Delivery' },
-    { key: 'professional-services', label: 'Professional Services' }
+// Filter order; labels come from translations
+const categoryKeys: CategoryKey[] = [
+    'all', 'gems-jewellery', 'food-beverage', 'beauty-wellness', 'fashion-retail',
+    'education-entertainment', 'real-estate-construction', 'home-electronics',
+    'logistics-delivery', 'professional-services',
 ];
 
 interface PortfolioCardProps {
@@ -95,6 +89,8 @@ interface PortfolioCardProps {
 
 const PortfolioCard: React.FC<PortfolioCardProps> = ({ item, cardVariants }) => {
     const [hasError, setHasError] = useState(false);
+    const t = useT().portfolios;
+    const categoryLabel = t.categories[item.categoryKey as CategoryKey] || item.category;
 
     return (
         <motion.div 
@@ -105,7 +101,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ item, cardVariants }) => 
                 {!hasError ? (
                     <img 
                         src={`/portfolio/${item.fileName}`} 
-                        alt={`${item.title} - ${item.category}`} 
+                        alt={`${item.title} - ${categoryLabel}`} 
                         className="max-w-full max-h-full object-contain transform group-hover:scale-105 transition-transform duration-500"
                         onError={() => setHasError(true)}
                     />
@@ -120,7 +116,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ item, cardVariants }) => 
             </div>
             <div className="w-full">
                 <p className="text-[10px] md:text-xs font-bold tracking-widest text-primary-300 uppercase mb-1.5 line-clamp-1 font-body">
-                    {item.category}
+                    {categoryLabel}
                 </p>
                 <h3 className="text-sm md:text-base font-extrabold text-white group-hover:text-primary-300 transition-colors line-clamp-1 font-display">
                     {item.title}
@@ -133,13 +129,15 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ item, cardVariants }) => 
 const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
     const [searchQuery, setSearchQuery] = useState<string>('');
+    const t = useT().portfolios;
 
     const filteredItems = portfolioItems.filter(item => {
         const matchesCategory = selectedCategory === 'all' || item.categoryKey === selectedCategory;
         const query = searchQuery.trim().toLowerCase();
         const matchesSearch = !query || 
                               item.title.toLowerCase().includes(query) ||
-                              item.category.toLowerCase().includes(query);
+                              item.category.toLowerCase().includes(query) ||
+                              (t.categories[item.categoryKey as CategoryKey] || '').toLowerCase().includes(query);
         return matchesCategory && matchesSearch;
     });
 
@@ -178,11 +176,11 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                         transition={{ duration: 0.6 }}
                     >
                         <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary-50 mb-4 drop-shadow-lg font-display">
-                            Our Trusted <span className="text-primary-300">Portfolios</span>
+                            {emph(t.title, 'text-primary-300')}
                         </h1>
                         <div className="w-24 h-1 bg-primary-400 mx-auto mb-6"></div>
                         <p className="text-base md:text-lg lg:text-xl text-primary-200 max-w-3xl mx-auto leading-relaxed font-body">
-                            A curated selection of our most successful naming projects, scientifically designed to resonate with market dominance and energetic alignment.
+                            {t.intro}
                         </p>
                     </motion.div>
 
@@ -197,9 +195,9 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                             <FiInfo className="text-2xl" />
                         </div>
                         <div>
-                            <h3 className="text-base md:text-lg font-bold text-primary-200 mb-1 font-display">Privacy Notice</h3>
+                            <h3 className="text-base md:text-lg font-bold text-primary-200 mb-1 font-display">{t.privacyTitle}</h3>
                             <p className="text-primary-100 text-sm leading-relaxed font-body">
-                                Over the past <span className="font-semibold text-primary-300">28 years</span>, Galaxy NameLab has crafted more than <span className="font-semibold text-primary-300">300,000 personal names</span> and over <span className="font-semibold text-primary-300">7,000 business names</span>. Out of respect for privacy and identity protection, personal name projects are not displayed here.
+                                {emph(t.privacyBody, 'font-semibold text-primary-300')}
                             </p>
                         </div>
                     </motion.div>
@@ -210,7 +208,7 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                         <div className="max-w-md mx-auto relative font-body">
                             <input 
                                 type="text"
-                                placeholder="Search by brand name or category..."
+                                placeholder={t.searchPlaceholder}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="w-full bg-primary-900/60 border border-primary-700 rounded-full py-3 pl-12 pr-6 text-primary-50 placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all shadow-md text-sm md:text-base"
@@ -220,18 +218,18 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
 
                         {/* Category Buttons */}
                         <div className="flex flex-wrap justify-center gap-2 max-w-5xl mx-auto font-body">
-                            {categories.map((category) => (
+                            {categoryKeys.map((key) => (
                                 <button
                                     type="button"
-                                    key={category.key}
-                                    onClick={() => setSelectedCategory(category.key)}
+                                    key={key}
+                                    onClick={() => setSelectedCategory(key)}
                                     className={`px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                                        selectedCategory === category.key 
+                                        selectedCategory === key 
                                             ? 'bg-primary-400 text-primary-950 font-bold shadow-lg shadow-primary-500/20 scale-105' 
                                             : 'bg-primary-900/40 border border-primary-800 text-primary-200 hover:bg-primary-900/80 hover:text-white'
                                     }`}
                                 >
-                                    {category.label}
+                                    {t.categories[key]}
                                 </button>
                             ))}
                         </div>
@@ -260,13 +258,13 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                         >
-                            <p className="text-sm md:text-base text-primary-300">No projects found matching your criteria.</p>
+                            <p className="text-sm md:text-base text-primary-300">{t.noResults}</p>
                             <button 
                                 type="button"
                                 onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
                                 className="mt-4 px-6 py-2 bg-primary-400 text-primary-950 font-bold rounded-full hover:bg-primary-300 transition-colors text-xs md:text-sm"
                             >
-                                Reset Filters
+                                {t.resetFilters}
                             </button>
                         </motion.div>
                     )}
@@ -280,17 +278,17 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                     >
                         <div className="inline-flex items-center space-x-2 mb-4 font-display">
                             <FiStar className="text-2xl text-primary-300" />
-                            <h2 className="text-xl md:text-2xl font-bold text-primary-100">Ready to Align Your Brand?</h2>
+                            <h2 className="text-xl md:text-2xl font-bold text-primary-100">{t.ctaTitle}</h2>
                             <FiStar className="text-2xl text-primary-300" />
                         </div>
                         <p className="text-sm md:text-base text-primary-200 mb-8 max-w-2xl mx-auto font-body leading-relaxed">
-                            Join the ranks of these successful, harmonically balanced enterprises. Let our 28-year esoteric wisdom structure your market dominance.
+                            {t.ctaBody}
                         </p>
                         <a 
                             href="/pricing"
                             className="inline-flex items-center justify-center bg-primary-400 text-primary-950 font-bold text-sm md:text-base py-3 px-8 rounded-full hover:bg-primary-300 transition-all shadow-lg hover:shadow-primary-500/20 transform hover:-translate-y-0.5 duration-300 font-body"
                         >
-                            Select Your Naming Package
+                            {t.ctaButton}
                         </a>
                     </motion.div>
                 </div>

@@ -1,3 +1,4 @@
+import type { PackageTranslation } from './pricing';
 // Order Type Definitions
 
 // Business Info
@@ -25,10 +26,13 @@ export interface PackageInfo {
   _id: string;
   plan: {
     name: string;
+    code?: string;
   };
   price: {
     amount: number;
   };
+  // Per-language package text (see Package.translations)
+  translations?: Record<string, PackageTranslation>;
 }
 
 // Order Model

@@ -15,6 +15,8 @@ import {
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
 import { EmailService } from '@api/services/emailService';
+import { useT } from '../../i18n/I18nProvider';
+import { rich } from '../../i18n/format';
 
 interface InquiryPageProps {
     isLoginModalOpen: boolean;
@@ -48,6 +50,7 @@ const fadeUp = {
 
 const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     const [formData, setFormData] = useState<InquiryFormData>(initialFormData);
+    const t = useT().inquiry;
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -63,84 +66,24 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
         setSubmitting(true);
 
         try {
-            // 1. Prepare and send email to the Galaxy NameLab team (consult@galaxynamelab.com)
-            const emailSubject = `[Inquiry] ${formData.topic || 'New Submission'} from ${formData.fullName}`;
-            const emailText = `
-=== New Contact/Inquiry Submission ===
-
-Personal Details:
-------------------------------------------
-Full Name: ${formData.fullName}
-Email Address: ${formData.email}
-Phone Number: ${formData.phone || 'Not provided'}
-
-Inquiry Specifications:
-------------------------------------------
-Inquiry Topic: ${formData.topic || 'General Inquiry'}
-
-Message:
-${formData.message}
-
-------------------------------------------
-Submitted via Galaxy NameLab Inquiry Portal.
-`;
-
-            const adminEmailPayload = {
-                to: 'consult@galaxynamelab.com',
-                subject: emailSubject,
-                text: emailText
-            };
-
-            const response = await EmailService.sendEmail(adminEmailPayload);
+            // The server sends the inquiry to the Galaxy NameLab team and a
+            // confirmation receipt to the visitor, built from these fields.
+            const response = await EmailService.sendInquiry({
+                fullName: formData.fullName,
+                email: formData.email,
+                phone: formData.phone,
+                topic: formData.topic,
+                message: formData.message,
+            });
 
             if (!response.success) {
-                throw new Error(response.error || 'Failed to submit inquiry to our servers.');
-            }
-
-            // 2. Prepare and send confirmation email receipt to the user's email
-            const receiptSubject = `We have received your Inquiry - Galaxy NameLab`;
-            const receiptText = `
-Dear ${formData.fullName},
-
-Thank you for contacting Galaxy NameLab. We have successfully received your inquiry and our team of experts is already reviewing your details.
-
-Here is a copy of your submission:
-------------------------------------------
-Inquiry Topic: ${formData.topic || 'General Inquiry'}
-Message:
-${formData.message}
-------------------------------------------
-
-Our team will evaluate your inquiry and get back to you within 24 to 48 business hours.
-
-In the meantime, feel free to explore our public portfolios and success stories to see how our Stellar Fortune Naming System has changed thousands of destinies:
-- Portfolios: https://galaxynamelab.com/portfolios
-- Success Stories: https://galaxynamelab.com/success-stories
-
-May the stars guide you towards stellar success and cosmic harmony!
-
-Warmest regards,
-
-The Stellar Fortune Name Team
-(Galaxy NameLab, LLC)
-`;
-
-            // We attempt to send a copy to the user, but don't crash if their email delivery fails
-            try {
-                const userEmailPayload = {
-                    to: formData.email,
-                    subject: receiptSubject,
-                    text: receiptText
-                };
-                await EmailService.sendEmail(userEmailPayload);
-            } catch (receiptErr) {
-                console.warn('Unable to send confirmation receipt copy to client email:', receiptErr);
+                throw new Error(response.error || t.submitFailed);
             }
 
             setSuccess(true);
             setFormData(initialFormData);
         } catch (err) {
-            const errorMessage = err instanceof Error ? err.message : 'An unexpected error occurred while processing your inquiry.';
+            const errorMessage = err instanceof Error ? err.message : t.unexpected;
             setError(errorMessage);
         } finally {
             setSubmitting(false);
@@ -173,12 +116,12 @@ The Stellar Fortune Name Team
                         animate="visible"
                         className="text-center bg-primary-900/40 backdrop-blur-md rounded-3xl p-8 border border-primary-800 shadow-2xl max-w-4xl mx-auto"
                     >
-                        <span className="text-amber-400 font-semibold tracking-wider uppercase text-sm mb-2 block font-display">Let the Stars Align</span>
+                        <span className="text-amber-400 font-semibold tracking-wider uppercase text-sm mb-2 block font-display">{t.eyebrow}</span>
                         <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
-                            Connect with Our Experts
+                            {t.title}
                         </h1>
                         <p className="text-base md:text-lg text-primary-200 font-body leading-relaxed max-w-2xl mx-auto">
-                            Do you have questions about our methodology or need guidance choosing the right package? Submit an inquiry and let our expert team analyze your path.
+                            {t.intro}
                         </p>
                     </motion.div>
 
@@ -196,7 +139,7 @@ The Stellar Fortune Name Team
                             {/* Contact Details Card */}
                             <div className="bg-primary-900/30 backdrop-blur-md border border-primary-800/60 p-8 rounded-3xl shadow-xl space-y-6">
                                 <h3 className="text-2xl font-bold font-display text-white border-b border-primary-800 pb-3 flex items-center gap-3">
-                                    <FiCompass className="text-amber-400" /> Contact Info
+                                    <FiCompass className="text-amber-400" /> {t.contactInfo}
                                 </h3>
                                 
                                 <div className="space-y-6">
@@ -205,7 +148,7 @@ The Stellar Fortune Name Team
                                             <FiMail className="w-6 h-6" />
                                         </div>
                                         <div>
-                                            <p className="text-xs text-primary-400 uppercase tracking-wider font-display font-medium">Official Inquiry Inbox</p>
+                                            <p className="text-xs text-primary-400 uppercase tracking-wider font-display font-medium">{t.inboxLabel}</p>
                                             <p className="text-lg text-white font-semibold font-body break-all">consult@galaxynamelab.com</p>
                                         </div>
                                     </div>
@@ -232,7 +175,7 @@ The Stellar Fortune Name Team
                                         exit={{ opacity: 0 }}
                                     >
                                         <h3 className="text-2xl font-bold font-display text-white mb-6 border-b border-primary-800 pb-3">
-                                            Submit Your Inquiry
+                                            {t.formTitle}
                                         </h3>
 
                                         {error && (
@@ -246,14 +189,14 @@ The Stellar Fortune Name Team
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div>
                                                 <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
-                                                    <FiUser className="text-purple-400" /> Full Name *
+                                                    <FiUser className="text-purple-400" /> {t.fullName}
                                                 </label>
                                                 <input
                                                     type="text"
                                                     name="fullName"
                                                     value={formData.fullName}
                                                     onChange={handleInputChange}
-                                                    placeholder="e.g. Gabriel Faith"
+                                                    placeholder={t.fullNamePlaceholder}
                                                     required
                                                     disabled={submitting}
                                                     className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base"
@@ -262,14 +205,14 @@ The Stellar Fortune Name Team
 
                                             <div>
                                                 <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
-                                                    <FiMail className="text-purple-400" /> Email Address *
+                                                    <FiMail className="text-purple-400" /> {t.email}
                                                 </label>
                                                 <input
                                                     type="email"
                                                     name="email"
                                                     value={formData.email}
                                                     onChange={handleInputChange}
-                                                    placeholder="e.g. contact@example.com"
+                                                    placeholder={t.emailPlaceholder}
                                                     required
                                                     disabled={submitting}
                                                     className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base"
@@ -281,14 +224,14 @@ The Stellar Fortune Name Team
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div>
                                                 <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
-                                                    <FiPhone className="text-purple-400" /> Phone Number (Optional)
+                                                    <FiPhone className="text-purple-400" /> {t.phone}
                                                 </label>
                                                 <input
                                                     type="tel"
                                                     name="phone"
                                                     value={formData.phone}
                                                     onChange={handleInputChange}
-                                                    placeholder="e.g. +1 (555) 019-9000"
+                                                    placeholder={t.phonePlaceholder}
                                                     disabled={submitting}
                                                     className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base"
                                                 />
@@ -296,7 +239,7 @@ The Stellar Fortune Name Team
 
                                             <div>
                                                 <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
-                                                    Inquiry Topic *
+                                                    {t.topic}
                                                 </label>
                                                 <select
                                                     name="topic"
@@ -306,12 +249,12 @@ The Stellar Fortune Name Team
                                                     disabled={submitting}
                                                     className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base cursor-pointer"
                                                 >
-                                                    <option value="" className="bg-primary-950 text-white">Select a topic...</option>
-                                                    <option value="General Question" className="bg-primary-950 text-white">General Inquiry</option>
-                                                    <option value="Business Naming Consultation" className="bg-primary-950 text-white">Corporate & Business Naming</option>
-                                                    <option value="Individual Fortune Naming" className="bg-primary-950 text-white">Individual Fortune Naming</option>
-                                                    <option value="Astrological Audit Service" className="bg-primary-950 text-white">Astrological Chart Analysis</option>
-                                                    <option value="Billing & Support" className="bg-primary-950 text-white">Order Issues & Technical Support</option>
+                                                    <option value="" className="bg-primary-950 text-white">{t.topics.placeholder}</option>
+                                                    <option value="General Question" className="bg-primary-950 text-white">{t.topics.general}</option>
+                                                    <option value="Business Naming Consultation" className="bg-primary-950 text-white">{t.topics.business}</option>
+                                                    <option value="Individual Fortune Naming" className="bg-primary-950 text-white">{t.topics.individual}</option>
+                                                    <option value="Astrological Audit Service" className="bg-primary-950 text-white">{t.topics.audit}</option>
+                                                    <option value="Billing & Support" className="bg-primary-950 text-white">{t.topics.support}</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -319,14 +262,14 @@ The Stellar Fortune Name Team
                                         {/* Message Textarea */}
                                         <div>
                                             <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
-                                                <FiMessageSquare className="text-purple-400" /> Message / Details *
+                                                <FiMessageSquare className="text-purple-400" /> {t.message}
                                             </label>
                                             <textarea
                                                 name="message"
                                                 value={formData.message}
                                                 onChange={handleInputChange}
                                                 rows={6}
-                                                placeholder="Please write the details of your inquiry..."
+                                                placeholder={t.messagePlaceholder}
                                                 required
                                                 disabled={submitting}
                                                 className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base resize-y"
@@ -342,12 +285,12 @@ The Stellar Fortune Name Team
                                             {submitting ? (
                                                 <>
                                                     <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-white mr-2" />
-                                                    Sending Inquiry...
+                                                    {t.sending}
                                                 </>
                                             ) : (
                                                 <>
                                                     <FiSend className="w-5 h-5" />
-                                                    Submit Inquiry Request
+                                                    {t.submit}
                                                 </>
                                             )}
                                         </button>
@@ -371,18 +314,18 @@ The Stellar Fortune Name Team
                                         </motion.div>
 
                                         <h3 className="text-3xl font-extrabold font-display text-white">
-                                            Inquiry Transmitted!
+                                            {t.successTitle}
                                         </h3>
                                         
                                         <p className="text-primary-100 font-body text-base max-w-lg mx-auto leading-relaxed">
-                                            Your inquiry has been broadcasted and sent directly to our team at <span className="text-amber-400 font-semibold">consult@galaxynamelab.com</span>.
+                                            {rich(t.successBody, { email: <span className="text-amber-400 font-semibold">consult@galaxynamelab.com</span> })}
                                         </p>
 
                                         <div className="p-5 bg-primary-950/60 border border-primary-800 rounded-2xl max-w-md mx-auto text-sm text-left font-body space-y-2 text-primary-200">
-                                            <p className="font-semibold text-amber-400 border-b border-primary-800 pb-1.5 mb-2">What Happens Next?</p>
-                                            <p>1. A confirmation receipt has been dispatched to your email address with the contents of your inquiry.</p>
-                                            <p>2. Our team of naming experts will analyze your request in details.</p>
-                                            <p>3. A detailed response will be delivered directly to your inbox within <span className="text-white font-medium">24 - 48 business hours</span>.</p>
+                                            <p className="font-semibold text-amber-400 border-b border-primary-800 pb-1.5 mb-2">{t.nextTitle}</p>
+                                            <p>{t.next1}</p>
+                                            <p>{t.next2}</p>
+                                            <p>{rich(t.next3, { hours: <span className="text-white font-medium">{t.hours}</span> })}</p>
                                         </div>
 
                                         <div className="pt-4">
@@ -390,7 +333,7 @@ The Stellar Fortune Name Team
                                                 onClick={() => setSuccess(false)}
                                                 className="px-6 py-3 bg-primary-800/60 hover:bg-primary-700/60 border border-primary-700 text-white rounded-xl font-display font-semibold transition-colors duration-200 cursor-pointer"
                                             >
-                                                Send Another Message
+                                                {t.sendAnother}
                                             </button>
                                         </div>
                                     </motion.div>

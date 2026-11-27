@@ -12,29 +12,26 @@ import { finalizeOrder, savePendingOrder, PendingOrderPayload } from '@api/utils
 import { stripePromise, isStripeTestMode } from '@api/utils/stripeClient';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@constants/navigation';
+import { useI18n, useT } from '../../i18n/I18nProvider';
+import { fmt, rich } from '../../i18n/format';
+import { localizePackage } from '../../i18n/localizePackage';
+import type { LanguageCode } from '../../i18n/languages';
+import type { Messages } from '../../i18n/locales/en';
+import type { StripeElementLocale } from '@stripe/stripe-js';
+
+// Stripe's own locale codes for the payment form.
+const STRIPE_LOCALE: Record<LanguageCode, StripeElementLocale> = {
+  en: 'en', th: 'th', 'zh-CN': 'zh', 'zh-TW': 'zh-TW', vi: 'vi', ko: 'ko', ja: 'ja',
+};
 
 // Helper function to get user-friendly error messages from Stripe errors
-const getStripeErrorMessage = (error: any): string => {
-  const errorCode = error.code;
-
-  switch (errorCode) {
-    case 'card_declined':
-      return 'Your card was declined. Please try a different payment method.';
-    case 'insufficient_funds':
-      return 'Insufficient funds. Please check your balance or use a different card.';
-    case 'expired_card':
-      return 'Your card has expired. Please use a different card.';
-    case 'incorrect_cvc':
-      return 'The CVC code is incorrect. Please check and try again.';
-    case 'incorrect_number':
-      return 'The card number is incorrect. Please check and try again.';
-    case 'processing_error':
-      return 'An error occurred while processing your card. Please try again.';
-    case 'card_not_supported':
-      return 'Your card does not support this type of payment.';
-    default:
-      return error.message || 'Payment failed. Please try again.';
+const getStripeErrorMessage = (error: any, messages: Messages['checkout']['stripeErrors']): string => {
+  const errorCode = error.code as string;
+  if (errorCode && errorCode in messages && errorCode !== 'generic') {
+    return messages[errorCode as keyof typeof messages];
   }
+  // Stripe already localizes its own messages via the Elements `locale` option.
+  return error.message || messages.generic;
 };
 
 interface CheckoutModalProps {
@@ -57,6 +54,11 @@ const CheckoutFormFields: React.FC<{
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
+  const { lang, t: allT } = useI18n();
+  const t = allT.checkout;
+  const displayPackage = localizePackage(selectedPackage, lang);
+  // Shows the "Login Now" button next to the error (email already registered).
+  const [errorNeedsLogin, setErrorNeedsLogin] = useState(false);
   const [guestEmail, setGuestEmail] = useState('');
   const [isAutoCreatedAccount, setIsAutoCreatedAccount] = useState(false);
   const [checkoutState, setCheckoutState] = useState<CheckoutState>({
@@ -78,6 +80,12 @@ const CheckoutFormFields: React.FC<{
   const [orderType] = useState<OrderType>(selectedPackage.categoryCode as OrderType);
   const [isElementsReady, setIsElementsReady] = useState(false);
   const isMountedRef = useRef(true);
+
+  // Keep Stripe's payment form in the visitor's language without remounting
+  // (remounting would wipe what they already typed).
+  useEffect(() => {
+    elements?.update({ locale: STRIPE_LOCALE[lang] });
+  }, [elements, lang]);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -124,7 +132,7 @@ const CheckoutFormFields: React.FC<{
           packageId: selectedPackage._id,
           clientSecret: null,
           paymentIntentId: confirmedPaymentIntentId,
-          error: result.error || 'Failed to create order',
+          error: result.error || t.errors.createOrderFailed,
           loading: false,
         });
       }
@@ -136,7 +144,7 @@ const CheckoutFormFields: React.FC<{
           packageId: selectedPackage._id,
           clientSecret: null,
           paymentIntentId: confirmedPaymentIntentId,
-          error: err?.message || 'Payment confirmed but failed to register the order. Please contact support.',
+          error: err?.message || t.errors.orderRegisterFailed,
           loading: false,
         });
       }
@@ -150,7 +158,7 @@ const CheckoutFormFields: React.FC<{
     if (!stripe || !elements) {
       setCheckoutState((prev) => ({
         ...prev,
-        error: 'Payment system not ready. Please try again.',
+        error: t.errors.notReady,
       }));
       return;
     }
@@ -160,33 +168,31 @@ const CheckoutFormFields: React.FC<{
     if (!localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN) && !guestEmail.trim()) {
       setCheckoutState((prev) => ({
         ...prev,
-        error: 'Please enter your contact email.',
+        error: t.errors.emailRequired,
       }));
       return;
     }
 
     if (isMountedRef.current) {
+      setErrorNeedsLogin(false);
       setCheckoutState((prev) => ({ ...prev, loading: true, error: null }));
     }
 
     try {
       let authToken = localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN) || '';
       let userEmail = localStorage.getItem(STORAGE_KEYS.USER_EMAIL) || '';
-      let password = localStorage.getItem(STORAGE_KEYS.USER_PASSWORD) || '';
       let isAutoCreated = false;
-      let autoGeneratedPassword = '';
 
       const effectiveEmail = authToken ? userEmail : guestEmail.trim();
 
       // Ensure account is registered and logged in BEFORE capturing payment details!
       if (!authToken) {
-        autoGeneratedPassword = 'Galaxy_' + Math.random().toString(36).slice(-8) + '!';
-
         try {
-          const registerResponse = await AuthService.register({
+          // The server creates the account, generates a temporary password and
+          // emails it to the customer. The password never reaches the browser.
+          const registerResponse = await AuthService.guestRegister({
             name: businessInfo.fullName,
             email: effectiveEmail,
-            password: autoGeneratedPassword
           });
 
           if (registerResponse.success && registerResponse.data) {
@@ -197,11 +203,9 @@ const CheckoutFormFields: React.FC<{
             localStorage.setItem(STORAGE_KEYS.USER_EMAIL, effectiveEmail);
             localStorage.setItem(STORAGE_KEYS.USER_NAME, businessInfo.fullName);
             localStorage.setItem(STORAGE_KEYS.USER_ID, userId);
-            localStorage.setItem(STORAGE_KEYS.USER_PASSWORD, autoGeneratedPassword);
 
             authToken = token;
             userEmail = effectiveEmail;
-            password = autoGeneratedPassword;
             isAutoCreated = true;
             setIsAutoCreatedAccount(true);
 
@@ -214,8 +218,9 @@ const CheckoutFormFields: React.FC<{
                                  backendMsg.toLowerCase().includes('exist');
 
             const userFriendlyError = isEmailExists
-              ? 'This email address is already registered in our system. Please click the "Login" button to sign in first, then proceed with your checkout!'
-              : backendMsg || 'This email is already registered. Please login to your account at the top right before checking out, or use a different email.';
+              ? t.errors.emailExists
+              : backendMsg || t.errors.emailExistsFallback;
+            setErrorNeedsLogin(isEmailExists || !backendMsg);
 
             setCheckoutState((prev) => ({
               ...prev,
@@ -228,7 +233,7 @@ const CheckoutFormFields: React.FC<{
           console.error('Pre-checkout registration error:', regError);
           setCheckoutState((prev) => ({
             ...prev,
-            error: 'Failed to create your account. This email might already be registered. Please use another email or login first.',
+            error: t.errors.accountCreateFailed,
             loading: false,
           }));
           return;
@@ -241,7 +246,6 @@ const CheckoutFormFields: React.FC<{
         packageId: selectedPackage._id,
         businessInfo,
         email: userEmail,
-        password: password || '',
         isAutoCreated,
         pixel: {
           value: selectedPackage.price?.amount || 0,
@@ -275,7 +279,7 @@ const CheckoutFormFields: React.FC<{
       if (error) {
         setCheckoutState((prev) => ({
           ...prev,
-          error: getStripeErrorMessage(error),
+          error: getStripeErrorMessage(error, t.stripeErrors),
           loading: false,
         }));
         return;
@@ -289,7 +293,7 @@ const CheckoutFormFields: React.FC<{
         setCheckoutState((prev) => ({
           ...prev,
           loading: false,
-          error: 'Your payment is still being processed. Please wait a moment and check your email — we will confirm your order as soon as it settles.',
+          error: t.errors.stillProcessing,
         }));
       }
       // Otherwise (no error, no paymentIntent) the browser is mid-redirect to a
@@ -299,7 +303,7 @@ const CheckoutFormFields: React.FC<{
       if (isMountedRef.current) {
         setCheckoutState((prev) => ({
           ...prev,
-          error: 'An unexpected error occurred. Please try again.',
+          error: t.errors.unexpected,
           loading: false,
         }));
       }
@@ -310,6 +314,7 @@ const CheckoutFormFields: React.FC<{
     const { name, value } = e.target;
     setBusinessInfo((prev) => ({ ...prev, [name]: value }));
     if (checkoutState.error) {
+      setErrorNeedsLogin(false);
       setCheckoutState((prev) => ({ ...prev, error: null }));
     }
   };
@@ -347,24 +352,24 @@ const CheckoutFormFields: React.FC<{
         >
           <FiCheckCircle className="text-green-400 text-7xl" />
         </motion.div>
-        <h3 className="text-3xl font-extrabold text-white mb-4 font-display">Payment Successful!</h3>
+        <h3 className="text-3xl font-extrabold text-white mb-4 font-display">{t.success.title}</h3>
 
         {isAutoCreatedAccount ? (
           <div className="space-y-4 mb-4 bg-primary-900/50 border border-primary-700/50 rounded-2xl p-6 shadow-xl text-left">
             <p className="text-emerald-400 font-bold text-lg font-display flex items-center gap-2">
               <FiCheckCircle />
-              <span>Account Automatically Created!</span>
+              <span>{t.success.accountCreated}</span>
             </p>
             <p className="text-primary-100 text-sm md:text-base leading-relaxed font-body">
-              Your order is confirmed! We have auto-created a secure Galaxy NameLab account for you and sent your **temporary login password** to <span className="font-semibold text-white underline">{localStorage.getItem(STORAGE_KEYS.USER_EMAIL)}</span>.
+              {rich(t.success.accountCreatedBody, { email: <span className="font-semibold text-white underline">{localStorage.getItem(STORAGE_KEYS.USER_EMAIL)}</span> })}
             </p>
             <p className="text-xs text-primary-300 font-body opacity-90 leading-normal border-t border-primary-850 pt-3 mt-3">
-              Please check your inbox (including Spam/Junk folder). You are already logged in now! Redirecting you to your orders dashboard in 5 seconds...
+              {t.success.checkInbox}
             </p>
           </div>
         ) : (
           <p className="text-primary-200 text-base md:text-lg mb-8 font-body leading-relaxed">
-            Your order has been created successfully. Redirecting you to your orders dashboard...
+            {t.success.orderCreated}
           </p>
         )}
       </div>
@@ -375,7 +380,7 @@ const CheckoutFormFields: React.FC<{
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <FiAlertCircle className="text-red-400 text-6xl mb-6" />
-        <h3 className="text-2xl font-bold text-white mb-4">Payment Failed</h3>
+        <h3 className="text-2xl font-bold text-white mb-4">{t.failed}</h3>
         <p className="text-red-300 text-center mb-8 font-body">{checkoutState.error}</p>
         <div className="flex gap-4">
           <button
@@ -383,14 +388,14 @@ const CheckoutFormFields: React.FC<{
             onClick={onCancel}
             className="px-6 py-3 bg-primary-700 hover:bg-primary-600 text-white rounded-full font-semibold transition-all cursor-pointer"
           >
-            Close
+            {t.close}
           </button>
           <button
             type="button"
             onClick={() => window.location.reload()}
             className="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-full font-semibold transition-all cursor-pointer"
           >
-            Try Again
+            {t.tryAgain}
           </button>
         </div>
       </div>
@@ -407,13 +412,13 @@ const CheckoutFormFields: React.FC<{
       <div className="space-y-4">
         <h4 className="text-lg font-semibold text-white flex items-center gap-2 font-display">
           <FiUser className="text-purple-400" />
-          Information Required at Time of Payment
+          {t.infoTitle}
         </h4>
 
         {/* Contact Email Field */}
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
-            1. Contact Email *
+            {t.fields.email}
           </label>
           {localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN) ? (
             <input
@@ -432,6 +437,7 @@ const CheckoutFormFields: React.FC<{
                 onChange={(e) => {
                   setGuestEmail(e.value.email);
                   if (checkoutState.error) {
+                    setErrorNeedsLogin(false);
                     setCheckoutState(prev => ({ ...prev, error: null }));
                   }
                 }}
@@ -443,14 +449,14 @@ const CheckoutFormFields: React.FC<{
         {/* Full Name */}
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
-            2. Your Full Name *
+            {t.fields.fullName}
           </label>
           <input
             type="text"
             name="fullName"
             value={businessInfo.fullName}
             onChange={handleBusinessInfoChange}
-            placeholder="Enter your full name"
+            placeholder={t.fields.fullNamePlaceholder}
             disabled={checkoutState.loading}
             required
             className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all font-body text-sm md:text-base"
@@ -460,7 +466,7 @@ const CheckoutFormFields: React.FC<{
         {/* Date of Birth */}
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
-            3. Date of Birth (dd/mm/yyyy) *
+            {t.fields.dob}
           </label>
           <input
             type="date"
@@ -476,7 +482,7 @@ const CheckoutFormFields: React.FC<{
         {/* Birth Time */}
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
-            4. Birth Time (Hour/Minute) - As accurate as possible *
+            {t.fields.birthTime}
           </label>
           <input
             type="time"
@@ -492,14 +498,14 @@ const CheckoutFormFields: React.FC<{
         {/* Birth Place */}
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
-            5. Birth Place (Country/City) e.g. New York, USA *
+            {t.fields.birthPlace}
           </label>
           <input
             type="text"
             name="birthPlace"
             value={businessInfo.birthPlace}
             onChange={handleBusinessInfoChange}
-            placeholder="e.g. New York, USA"
+            placeholder={t.fields.birthPlacePlaceholder}
             disabled={checkoutState.loading}
             required
             className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all font-body text-sm md:text-base"
@@ -510,16 +516,16 @@ const CheckoutFormFields: React.FC<{
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
             {orderType === 'BUSINESS'
-              ? '6. Business Type Name / Company Name (Describe in detail) *'
-              : '6. Nickname Usage Area (For Social, Entrepreneurs, Content Creators, Gamers, etc.) *'}
+              ? t.fields.detailsBusiness
+              : t.fields.detailsPersonal}
           </label>
           <textarea
             name="details"
             value={businessInfo.details}
             onChange={handleBusinessInfoChange}
             placeholder={orderType === 'BUSINESS'
-              ? 'Company (or) Brand Name... (Describe in detail)'
-              : 'For Social, Entrepreneurs & Business Owners, Content Creators, Gamers, etc.'}
+              ? t.fields.detailsBusinessPlaceholder
+              : t.fields.detailsPersonalPlaceholder}
             disabled={checkoutState.loading}
             required
             rows={3}
@@ -531,9 +537,9 @@ const CheckoutFormFields: React.FC<{
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
             {orderType === 'BUSINESS'
-              ? '7. Preferred Name Length (Syllables) - Select at least 2'
-              : '7. Preferred Nickname Length (Syllables) - Select at least 2'}
-            {orderType === 'PERSONAL' && <span className="text-amber-400 ml-2">(Note: Longer nicknames may reduce success rate)</span>}
+              ? t.fields.syllablesBusiness
+              : t.fields.syllablesPersonal}
+            {orderType === 'PERSONAL' && <span className="text-amber-400 ml-2">{t.fields.syllablesPersonalNote}</span>}
           </label>
           <div className="flex flex-wrap gap-3">
             {[1, 2, 3, 4, 5].map((syllable) => (
@@ -553,7 +559,7 @@ const CheckoutFormFields: React.FC<{
           </div>
           {businessInfo.preferredSyllables.length > 0 && (
             <p className="text-xs text-primary-400 mt-2 font-body">
-              Selected: {businessInfo.preferredSyllables.sort((a, b) => a - b).join(', ')} syllable(s)
+              {fmt(t.fields.selectedSyllables, { list: [...businessInfo.preferredSyllables].sort((a, b) => a - b).join(', ') })}
             </p>
           )}
         </div>
@@ -561,7 +567,7 @@ const CheckoutFormFields: React.FC<{
         {/* Note */}
         <div className="bg-primary-800/30 border border-primary-700 rounded-xl p-4">
           <p className="text-xs text-primary-300 leading-relaxed font-body">
-            <strong className="text-purple-400">Note:</strong> You are not required to submit your own name suggestions at this time. Once we (Galaxy NameLab) provide our initial recommendations, we will also send you the specific "Guiding Letters" to assist with your brainstorming. At that stage, you may submit your chosen names for our review. We will then identify the most auspicious selections — the true gems among your suggestions — and send the final, perfected results back to you.
+            <strong className="text-purple-400">{t.noteLabel}</strong> {t.noteBody}
           </p>
         </div>
       </div>
@@ -571,15 +577,15 @@ const CheckoutFormFields: React.FC<{
       <div className="space-y-4">
         <h4 className="text-lg font-semibold text-white flex items-center gap-2 font-display">
           <FiCreditCard className="text-purple-400" />
-          Payment Details
+          {t.paymentDetails}
           {!isElementsReady && (
             <span className="ml-2 text-[10px] bg-amber-600/30 text-amber-300 px-2 py-1 rounded-full animate-pulse">
-              Loading...
+              {t.loading}
             </span>
           )}
           {isElementsReady && (
             <span className="ml-2 text-[10px] bg-green-600/30 text-green-300 px-2 py-1 rounded-full">
-              Ready
+              {t.ready}
             </span>
           )}
         </h4>
@@ -593,29 +599,35 @@ const CheckoutFormFields: React.FC<{
 
         <div className="flex items-center gap-2 text-primary-400 text-xs font-body">
           <FiLock className="text-green-400" />
-          <span>Secured by Stripe SSL encryption</span>
+          <span>{t.securedByStripe}</span>
         </div>
       </div>
 
       {/* Order Summary */}
       <div className="bg-purple-900/30 border border-purple-700/50 rounded-xl p-6 space-y-3 font-body">
-        <h5 className="text-lg font-bold text-white font-display">Order Summary</h5>
+        <h5 className="text-lg font-bold text-white font-display">{t.orderSummary}</h5>
         <div className="flex justify-between text-primary-300 text-sm">
-          <span>Package:</span>
-          <span className="text-white font-medium">{selectedPackage.plan?.name}</span>
+          <span>{t.package}</span>
+          <span className="text-white font-medium">{displayPackage.plan?.name}</span>
         </div>
         <div className="flex justify-between text-primary-300 text-sm">
-          <span>Service:</span>
-          <span className="text-white font-medium">{selectedPackage.path?.name}</span>
+          <span>{t.service}</span>
+          <span className="text-white font-medium">{displayPackage.path?.name}</span>
         </div>
         <div className="border-t border-purple-700/50 pt-3 mt-3">
           <div className="flex justify-between items-center">
-            <span className="text-xl font-bold text-white font-display">Total:</span>
+            <span className="text-xl font-bold text-white font-display">{t.total}</span>
             <span className="text-xl md:text-2xl font-black text-amber-400 font-display">
               ${selectedPackage.price?.amount || 0} {selectedPackage.price?.currency || 'USD'}
             </span>
           </div>
         </div>
+      </div>
+
+      {/* Client requirement: names are delivered in English only */}
+      <div role="note" className="flex items-start gap-3 bg-amber-500/10 border-2 border-amber-400/70 rounded-xl p-4">
+        <FiAlertCircle className="text-amber-400 flex-shrink-0 mt-0.5" size={20} aria-hidden="true" />
+        <p className="text-amber-200 text-sm font-semibold font-body leading-relaxed">{allT.pricing.englishNote.short}</p>
       </div>
 
       {/* Action Buttons */}
@@ -626,7 +638,7 @@ const CheckoutFormFields: React.FC<{
           disabled={checkoutState.loading}
           className="flex-1 px-6 py-3 bg-primary-700 hover:bg-primary-600 text-white rounded-full font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-sm md:text-base"
         >
-          Cancel
+          {t.cancel}
         </button>
         <button
           type="submit"
@@ -636,12 +648,12 @@ const CheckoutFormFields: React.FC<{
           {checkoutState.loading ? (
             <>
               <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
-              Processing...
+              {t.processing}
             </>
           ) : (
             <>
               <FiLock className="text-lg" />
-              Pay ${selectedPackage.price?.amount || 0}
+              {fmt(t.pay, { amount: selectedPackage.price?.amount || 0 })}
             </>
           )}
         </button>
@@ -653,20 +665,20 @@ const CheckoutFormFields: React.FC<{
             <FiAlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-400" />
             <span className="leading-relaxed">{checkoutState.error}</span>
           </div>
-          {checkoutState.error.includes('already registered') && (
+          {errorNeedsLogin && (
             <button
               type="button"
               onClick={onUnauthorized}
               className="px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 hover:scale-105 text-white font-bold rounded-lg transition-all text-xs flex-shrink-0 font-display shadow-md cursor-pointer"
             >
-              Login Now
+              {t.loginNow}
             </button>
           )}
         </div>
       )}
 
       <p className="text-primary-300 text-xs font-body leading-normal text-center opacity-85">
-        After your payment is confirmed, a confirmation email will be sent to you. If you do not see it in your inbox, please check your Spam or Junk folder.
+        {t.confirmationEmailNote}
       </p>
     </form>
   );
@@ -681,6 +693,8 @@ const CheckoutForm: React.FC<{
   onCancel: () => void;
   onUnauthorized: () => void;
 }> = ({ selectedPackage, onComplete, onCancel, onUnauthorized }) => {
+  const { lang, t: allT } = useI18n();
+  const t = allT.checkout;
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
   const [initError, setInitError] = useState<string | null>(null);
@@ -714,11 +728,11 @@ const CheckoutForm: React.FC<{
             setPaymentIntentId(response.data.paymentIntentId);
           }
         } else if (isMounted) {
-          setInitError(response.error || 'Failed to initialize payment');
+          setInitError(response.error || t.errors.initFailed);
         }
       } catch (error) {
         if (isMounted) {
-          setInitError('Failed to connect to payment server');
+          setInitError(t.errors.connectFailed);
         }
       }
     };
@@ -735,7 +749,7 @@ const CheckoutForm: React.FC<{
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <FiAlertCircle className="text-red-400 text-6xl mb-6" />
-        <h3 className="text-2xl font-bold text-white mb-4">Payment Failed</h3>
+        <h3 className="text-2xl font-bold text-white mb-4">{t.failed}</h3>
         <p className="text-red-300 text-center mb-8 font-body">{initError}</p>
         <div className="flex gap-4">
           <button
@@ -743,14 +757,14 @@ const CheckoutForm: React.FC<{
             onClick={onCancel}
             className="px-6 py-3 bg-primary-700 hover:bg-primary-600 text-white rounded-full font-semibold transition-all cursor-pointer"
           >
-            Close
+            {t.close}
           </button>
           <button
             type="button"
             onClick={() => window.location.reload()}
             className="px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-full font-semibold transition-all cursor-pointer"
           >
-            Try Again
+            {t.tryAgain}
           </button>
         </div>
       </div>
@@ -761,7 +775,7 @@ const CheckoutForm: React.FC<{
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-purple-500 mb-6"></div>
-        <p className="text-white text-lg">Initializing secure payment...</p>
+        <p className="text-white text-lg">{t.initializing}</p>
       </div>
     );
   }
@@ -771,6 +785,7 @@ const CheckoutForm: React.FC<{
       stripe={stripePromise}
       options={{
         clientSecret,
+        locale: STRIPE_LOCALE[lang],
         appearance: {
           theme: 'night',
           variables: {
@@ -801,8 +816,11 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   selectedPackage,
 }) => {
-  const [isComplete, setIsComplete] = useState(false);
+  const [, setIsComplete] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const { lang } = useI18n();
+  const t = useT().checkout;
+  const displayPackage = selectedPackage ? localizePackage(selectedPackage, lang) : null;
 
   const handleComplete = () => {
     setIsComplete(true);
@@ -834,20 +852,21 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="bg-amber-500/20 border-b border-amber-500/50 px-6 py-3 flex items-center justify-center gap-2">
                   <FiAlertCircle className="text-amber-400" />
                   <span className="text-amber-200 text-sm font-medium font-body">
-                    Test Mode - No real charges will be made
+                    {t.testMode}
                   </span>
                 </div>
               )}
 
               <div className="sticky top-0 bg-primary-900/90 backdrop-blur-md border-b border-primary-700 px-6 py-5 flex items-center justify-between z-10">
                 <div>
-                  <h2 className="text-xl md:text-2xl font-bold text-white font-display">Secure Checkout</h2>
+                  <h2 className="text-xl md:text-2xl font-bold text-white font-display">{t.secureCheckout}</h2>
                   <p className="text-xs md:text-sm text-primary-300 mt-1 font-body">
-                    {selectedPackage?.plan?.name} — {selectedPackage?.path?.name}
+                    {displayPackage?.plan?.name} — {displayPackage?.path?.name}
                   </p>
                 </div>
                 <button
                   onClick={onClose}
+                  aria-label={t.closeLabel}
                   className="p-2 hover:bg-primary-800 rounded-full transition-all text-primary-300 hover:text-white cursor-pointer"
                 >
                   <FiX className="text-2xl" />
@@ -867,11 +886,11 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="flex items-center justify-center gap-6 text-xs md:text-sm text-primary-400 font-body">
                   <div className="flex items-center gap-2">
                     <FiLock className="text-green-400" />
-                    <span>Secure Payment</span>
+                    <span>{t.securePayment}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <FiCheckCircle className="text-purple-400" />
-                    <span>SSL Encrypted</span>
+                    <span>{t.sslEncrypted}</span>
                   </div>
                 </div>
               </div>

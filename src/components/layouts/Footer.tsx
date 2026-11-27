@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useT } from '../../i18n/I18nProvider';
+import { fmt } from '../../i18n/format';
 
 const fadeUp = {
     hidden: { opacity: 0, y: 20 },
@@ -11,6 +13,7 @@ const fadeUp = {
 };
 
 const Footer: React.FC = () => {
+    const t = useT();
     return (
         <motion.footer
             variants={fadeUp}
@@ -28,10 +31,10 @@ const Footer: React.FC = () => {
             >
                 <div className="text-primary-300 text-sm text-center space-y-2">
                     <p className="flex items-center justify-center gap-2">
-                        <span>&copy; {new Date().getFullYear()} Galaxy NameLab. All Rights Reserved.</span>
+                        <span>{fmt(t.common.footer.rights, { year: new Date().getFullYear() })}</span>
                         <span className="text-yellow-400">✨</span>
                     </p>
-                    <p className="text-primary-400">Crafted with cosmic energy and guided by the stars</p>
+                    <p className="text-primary-400">{t.common.footer.tagline}</p>
                 </div>
             </motion.div>
         </motion.footer>

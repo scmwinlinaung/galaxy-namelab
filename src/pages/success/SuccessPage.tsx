@@ -5,6 +5,7 @@ import { FiTrendingUp, FiStar, FiAward } from 'react-icons/fi';
 
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
+import { useT } from '../../i18n/I18nProvider';
 
 const fadeUp = {
     hidden: { opacity: 0, y: 20 },
@@ -183,7 +184,12 @@ const ImageWithErrorHandling: React.FC<{ src: string; alt: string }> = ({ src, a
 };
 
 
+// Layout of the 9 sections (unchanged from the original page)
+const SECTION_DARK = [false, true, false, true, false, true, false, true, true];
+const IMAGE_LEFT = [true, false, true, false, true, false, true, false, false];
+
 const SuccessPage: React.FC<SuccessPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
+    const t = useT().success;
     // Reusable component for the alternating content sections (matching HomePage)
     const ContentBlock = ({
         imageSrc,
@@ -249,184 +255,46 @@ const SuccessPage: React.FC<SuccessPageProps> = ({ isLoginModalOpen, setIsLoginM
                         <div className="flex items-center justify-center gap-4 mb-6">
                             <FiTrendingUp className="text-5xl text-yellow-400" />
                             <h1 className="text-4xl md:text-6xl font-extrabold text-primary-100">
-                                Success Stories
+                                {t.title}
                             </h1>
                             <FiAward className="text-5xl text-yellow-400" />
                         </div>
                         <p className="text-lg text-primary-200 leading-relaxed max-w-3xl mx-auto">
-                            Meet the world's most successful individuals who have achieved extraordinary success.
-                            Discover how numerology and astrology insights align with their achievements and life paths.
+                            {t.intro}
                         </p>
                     </motion.div>
                 </div>
             </section>
 
-            {/* Content Section - Light background */}
-            <section className="bg-gray-50 text-gray-800 py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[0].photo}
-                        imageAlt={richestPeople[0].name}
-                        title="Elon Musk: The Cosmic Visionary"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Elon Musk exemplifies the power of cosmic alignment with his Life Path 11 numerology and Aries astrology. As a natural-born pioneer, his bold vision and innovative spirit have revolutionized multiple industries. His numerological path as a master number 11 grants him heightened intuition and the ability to see possibilities others miss, while his Aries Sun sign provides the courage and determination to turn visions into reality."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={true}
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[1].photo}
-                        imageAlt={richestPeople[1].name}
-                        title="Oprah Winfrey: The Humanitarian Leader"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Oprah Winfrey's journey showcases the perfect blend of Life Path 8 numerology and Aquarius astrology. Her numerological path 8 signifies natural leadership abilities and immense potential for business success, while her Aquarian nature provides the visionary, humanitarian perspective that has made her a global influencer. Together, these cosmic energies have guided her to build an empire centered on empowerment, education, and positive change."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={false}
-                        theme="dark"
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Light background */}
-            <section className="bg-gray-50 text-gray-800 py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[2].photo}
-                        imageAlt={richestPeople[2].name}
-                        title="Jeff Bezos: The Strategic Builder"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Jeff Bezos demonstrates the cosmic combination of Life Path 7 numerology and Capricorn astrology. His analytical and strategic numerological path, combined with the ambitious and disciplined nature of Capricorn, has enabled him to build Amazon from a simple online bookstore into a global empire. His cosmic blueprint reveals a personality driven by methodical planning, relentless ambition, and the ability to see long-term patterns others miss."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={true}
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[3].photo}
-                        imageAlt={richestPeople[3].name}
-                        title="Bill Gates: The Disciplined Innovator"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Bill Gates embodies the cosmic alignment of Life Path 4 numerology and Scorpio astrology. His practical and disciplined numerological path, enhanced by the focused and determined nature of Scorpio, has guided him to revolutionize the technology industry. This cosmic combination provides the foundation for methodical innovation, strategic thinking, and the intense focus required to create lasting global impact through technology and philanthropy."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={false}
-                        theme="dark"
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Light background */}
-            <section className="bg-gray-50 text-gray-800 py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[4].photo}
-                        imageAlt={richestPeople[4].name}
-                        title="Mark Zuckerberg: The Social Connector"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Mark Zuckerberg demonstrates the cosmic alignment of Life Path 7 numerology and Taurus astrology. His analytical and strategic numerological path, combined with the persistent and practical nature of Taurus, has enabled him to build the world's largest social network. This cosmic blueprint reveals a personality driven by methodical planning, relentless determination, and the ability to create platforms that fundamentally change how people connect and communicate globally."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={true}
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[5].photo}
-                        imageAlt={richestPeople[5].name}
-                        title="Warren Buffett: The Wise Investor"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Warren Buffett exemplifies the cosmic combination of Life Path 6 numerology and Virgo astrology. His nurturing and responsible numerological path, enhanced by the analytical and reliable nature of Virgo, has established him as one of the world's most successful investors. This cosmic alignment provides the foundation for patient, disciplined investing strategies and the wisdom to build lasting value through principled decision-making and long-term vision."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={false}
-                        theme="dark"
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Light background */}
-            <section className="bg-gray-50 text-gray-800 py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[6].photo}
-                        imageAlt={richestPeople[6].name}
-                        title="Larry Page: The Search Pioneer"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Larry Page showcases the cosmic synergy of Life Path 3 numerology and Aries astrology. His creative and innovative numerological path, combined with the bold and pioneering nature of Aries, has enabled him to revolutionize how the world accesses information. This cosmic blueprint reveals a personality driven by curiosity, breakthrough thinking, and the courage to pursue ambitious ideas that transform global communication and knowledge sharing."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={true}
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[7].photo}
-                        imageAlt={richestPeople[7].name}
-                        title="Larry Ellison: The Tech Titan"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Larry Ellison embodies the cosmic power of Life Path 8 numerology and Leo astrology. His numerological path 8 signifies natural leadership abilities and immense potential for business success, while his Leo nature provides the charisma and ambition needed to build a global empire. This cosmic combination has guided him to establish Oracle as a dominant force in enterprise software, demonstrating the perfect blend of strategic thinking, bold vision, and the magnetic leadership that inspires teams to achieve extraordinary technological breakthroughs."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={false}
-                        theme="dark"
-                    />
-                </div>
-            </section>
-
-            {/* Content Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto space-y-24">
-                    <ContentBlock
-                        imageSrc={richestPeople[8].photo}
-                        imageAlt={richestPeople[8].name}
-                        title="Steve Jobs: The Visionary Designer"
-                        date="NOV 09, 2025"
-                        category="SUCCESS STORY"
-                        author="GALAXY NAMELAB"
-                        excerpt="Steve Jobs exemplifies the perfect fusion of Life Path 11 numerology and Pisces astrology. As a master number 11, his visionary and innovative numerological path grants him extraordinary insight and the ability to see beyond conventional boundaries. His Piscean nature adds layers of creativity and intuition, enabling him to merge technology with artistry. This cosmic alignment has guided him to create products that not only function beautifully but also transform how people interact with technology on a profound level."
-                        buttonText=""
-                        onButtonClick={() => { }}
-                        imageLeft={false}
-                        theme="dark"
-                    />
-                </div>
-            </section>
+            {/* Alternating person sections; text comes from translations (same order as richestPeople) */}
+            {richestPeople.map((person, i) => {
+                const dark = SECTION_DARK[i];
+                const text = t.people[i];
+                return (
+                    <section
+                        key={person.name}
+                        className={dark
+                            ? 'bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8'
+                            : 'bg-gray-50 text-gray-800 py-20 px-4 md:px-8'}
+                    >
+                        <div className="max-w-6xl mx-auto space-y-24">
+                            <ContentBlock
+                                imageSrc={person.photo}
+                                imageAlt={person.name}
+                                title={text?.title || person.name}
+                                date="NOV 09, 2025"
+                                category="SUCCESS STORY"
+                                author="GALAXY NAMELAB"
+                                excerpt={text?.excerpt || ''}
+                                buttonText=""
+                                onButtonClick={() => { }}
+                                imageLeft={IMAGE_LEFT[i]}
+                                theme={dark ? 'dark' : 'light'}
+                            />
+                        </div>
+                    </section>
+                );
+            })}
 
           </PageWrapper>
     );

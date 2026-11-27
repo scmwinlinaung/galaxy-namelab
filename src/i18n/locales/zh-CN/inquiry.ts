@@ -1,0 +1,41 @@
+import type { Messages } from '../en';
+
+const inquiry: Messages['inquiry'] = {
+  eyebrow: '让星辰为您指引',
+  title: '联系我们的专家',
+  intro: '对我们的方法论有疑问，或需要帮助选择合适的套餐？提交咨询，让我们的专家团队为您分析道路。',
+  contactInfo: '联系方式',
+  inboxLabel: '官方咨询邮箱',
+  formTitle: '提交您的咨询',
+  fullName: '全名 *',
+  fullNamePlaceholder: '例如 Gabriel Faith',
+  email: '电子邮箱 *',
+  emailPlaceholder: '例如 contact@example.com',
+  phone: '电话号码（选填）',
+  phonePlaceholder: '例如 +86 138 0000 0000',
+  topic: '咨询主题 *',
+  topics: {
+    placeholder: '请选择主题……',
+    general: '一般咨询',
+    business: '企业与商业命名',
+    individual: '个人财运命名',
+    audit: '星盘分析',
+    support: '订单问题与技术支持',
+  },
+  message: '留言 / 详情 *',
+  messagePlaceholder: '请填写您的咨询详情……',
+  sending: '正在发送……',
+  submit: '提交咨询',
+  submitFailed: '咨询提交到服务器失败。',
+  unexpected: '处理您的咨询时发生意外错误。',
+  successTitle: '咨询已发送！',
+  successBody: '您的咨询已直接发送至我们团队的邮箱 {email}。',
+  nextTitle: '接下来会怎样？',
+  next1: '1. 包含您咨询内容的确认回执已发送至您的邮箱。',
+  next2: '2. 我们的命名专家团队将详细分析您的请求。',
+  next3: '3. 我们将在 {hours} 内将详细答复发送至您的邮箱。',
+  hours: '24 - 48 个工作小时',
+  sendAnother: '再发送一条消息',
+};
+
+export default inquiry;

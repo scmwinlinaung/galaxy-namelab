@@ -29,11 +29,22 @@ export interface Package {
   };
   expectedOutcome: string;
   description: string;
+  // Optional per-language text, keyed by language code (th, zh-CN, zh-TW, vi, ko, ja).
+  // Any field missing for a language falls back to the English value above.
+  translations?: Record<string, PackageTranslation>;
   displayOrder: number;
   active: boolean;
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+export interface PackageTranslation {
+  categoryName?: string;
+  path?: { name?: string; description?: string };
+  plan?: { name?: string };
+  expectedOutcome?: string;
+  description?: string;
 }
 
 export enum PackageCategory {

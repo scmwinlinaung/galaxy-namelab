@@ -13,6 +13,12 @@ export class AuthService {
     return httpClient.post<AuthResponse>('/auth/register', userData);
   }
 
+  // Guest account at checkout: the server generates the temporary password and
+  // emails it to the customer — it is never sent to or stored in the browser.
+  static async guestRegister(data: { name: string; email: string }): Promise<ApiResponse<AuthResponse>> {
+    return httpClient.post<AuthResponse>('/auth/guest-register', data);
+  }
+
   // Refresh access token
   static async refreshToken(refreshToken: string): Promise<ApiResponse<{ token: string }>> {
     return httpClient.post<{ token: string }>('/auth/refresh', { refreshToken });

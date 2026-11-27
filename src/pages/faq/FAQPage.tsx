@@ -1,10 +1,11 @@
 // src/pages/faq/FAQPage.tsx
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiChevronDown, FiChevronUp, FiStar, FiShield, FiTrendingUp, FiUsers, FiPackage, FiClock, FiCheckCircle, FiAlertCircle, FiInfo, FiArrowRight, FiPercent } from 'react-icons/fi';
+import { FiChevronDown, FiChevronUp, FiStar, FiShield, FiTrendingUp, FiUsers, FiPackage, FiClock, FiCheckCircle, FiInfo } from 'react-icons/fi';
 
 import PageWrapper from '../../components/layouts/PageWrapper';
 import Header from '../../components/layouts/Header';
+import { useT } from '../../i18n/I18nProvider';
 
 const fadeUp = {
     hidden: { opacity: 0, y: 20 },
@@ -32,143 +33,76 @@ interface FAQCategory {
     items: FAQItem[];
 }
 
-// Enhanced Answer Content Component
-const AnswerContent: React.FC<{ content: string }> = ({ content }) => {
-    // Parse content for special formatting
-    const parseContent = (text: string) => {
-        // Handle bullet points (•)
-        const bulletPointRegex = /^•\s+(.+)$/gm;
-        const hasBulletPoints = bulletPointRegex.test(text);
-
-        // Handle percentages and numbers
-        const percentageRegex = /\b(\d+)%\b/g;
-        const timeRegex = /(\d+)\s*(?:hours?|days?|minutes?)/g;
-
-        // Handle key phrases
-        const keyPhrases = [
-            'Law of Cosmic Resonance',
-            '3rd + 11th Sextile Alignment',
-            'Stellar Fortune Naming System',
-            'Galaxy Naming Package',
-            'Self-Naming',
-            'Cosmic Validator',
-            'Stellar Key Letters'
-        ];
-
-        return text
-            .split('\n')
-            .map((line, index) => {
-                if (line.trim() === '') return null;
-
-                // Check for bullet points
-                const bulletMatch = line.match(/^•\s+(.+)$/);
-                if (bulletMatch) {
-                    return (
-                        <div key={index} className="flex items-start gap-3 mb-3 group">
-                            <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-r from-purple-500 to-amber-500 flex items-center justify-center mt-0.5 group-hover:scale-110 transition-transform">
-                                <div className="w-2 h-2 bg-white rounded-full"></div>
-                            </div>
-                            <span className="text-primary-100 leading-relaxed flex-1">
-                                {highlightKeyPhrases(bulletMatch[1])}
-                            </span>
-                        </div>
-                    );
-                }
-
-                // Check for note/limit sections
-                if (line.toLowerCase().includes('note:') || line.toLowerCase().includes('limit:')) {
-                    return (
-                        <div key={index} className="mt-4 p-4 bg-amber-900/20 border border-amber-700/30 rounded-xl">
-                            <div className="flex items-start gap-2">
-                                {line.toLowerCase().includes('note:') ? (
-                                    <FiInfo className="text-amber-400 mt-1 flex-shrink-0" />
-                                ) : (
-                                    <FiAlertCircle className="text-amber-400 mt-1 flex-shrink-0" />
-                                )}
-                                <span className="text-amber-100 text-sm leading-relaxed">
-                                    {highlightSpecialTerms(line)}
-                                </span>
-                            </div>
-                        </div>
-                    );
-                }
-
-                // Regular paragraph
-                return (
-                    <p key={index} className="text-primary-100 leading-relaxed mb-4 last:mb-0">
-                        {highlightSpecialTerms(line)}
-                    </p>
-                );
-            })
-            .filter(Boolean);
-    };
-
-    // Highlight key phrases with gradient text
-    const highlightKeyPhrases = (text: string) => {
-        const phrases = [
-            'Law of Cosmic Resonance',
-            '3rd + 11th Sextile Alignment',
-            'Stellar Fortune Naming System',
-            'Galaxy Naming Package',
-            'Galaxy Naming',
-            'Hybrid Packages',
-            'Ultimate Hybrid Packages',
-            'Self-Naming',
-            'Cosmic Validator',
-            'Stellar Key Letters',
-            'Stellar Fortune Nickname',
-            'Stellar Key Letters',
-            'Stellar Fortune Naming System',
-            'unlimited name audits',
-            'guaranteed result'
-        ];
-
-        let highlightedText = text;
-        phrases.forEach(phrase => {
-            const regex = new RegExp(`(${phrase})`, 'g');
-            highlightedText = highlightedText.replace(
-                regex,
-                '<span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 font-semibold">$1</span>'
-            );
-        });
-
-        return <span dangerouslySetInnerHTML={{ __html: highlightedText }} />;
-    };
-
-    // Highlight percentages, time periods, and numbers
-    const highlightSpecialTerms = (text: string) => {
-        let processedText = text;
-
-        // Highlight percentages
-        processedText = processedText.replace(
-            /(\d+)%/g,
-            '<span class="text-amber-400 font-bold">$1%</span>'
-        );
-
-        // Highlight time periods
-        processedText = processedText.replace(
-            /(\d+)\s*(hours?|days?|minutes?)/gi,
-            '<span class="text-blue-400 font-semibold">$1 $2</span>'
-        );
-
-        // Highlight key success metrics
-        processedText = processedText.replace(
-            /(80% success rate|30%|20%|27 years)/g,
-            '<span class="text-green-400 font-bold">$1</span>'
-        );
-
-        return <span dangerouslySetInnerHTML={{ __html: processedText }} />;
-    };
-
-    return (
-        <div className="space-y-2">
-            {parseContent(content)}
-        </div>
+// Inline formatting for a translated answer line: **phrase** gets the gradient
+// highlight, numbers with % get the amber highlight. No HTML injection.
+const renderInline = (text: string): React.ReactNode =>
+    text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+        i % 2 === 1 ? (
+            <span key={i} className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 font-semibold">{part}</span>
+        ) : (
+            <React.Fragment key={i}>
+                {part.split(/(\d+(?:[.,]\d+)?\s?%)/g).map((seg, j) =>
+                    j % 2 === 1 ? <span key={j} className="text-amber-400 font-bold">{seg}</span> : seg
+                )}
+            </React.Fragment>
+        )
     );
-};
+
+// Answer formatting (see locales/en/faq.ts): "• " bullet, "> " note box, otherwise paragraph.
+const AnswerContent: React.FC<{ content: string }> = ({ content }) => (
+    <div className="space-y-2">
+        {content.split('\n').map((line, index) => {
+            if (line.trim() === '') return null;
+            if (line.startsWith('• ')) {
+                return (
+                    <div key={index} className="flex items-start gap-3 mb-3 group">
+                        <div className="flex-shrink-0 w-5 h-5 rounded-full bg-gradient-to-r from-purple-500 to-amber-500 flex items-center justify-center mt-0.5 group-hover:scale-110 transition-transform">
+                            <div className="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                        <span className="text-primary-100 leading-relaxed flex-1">{renderInline(line.slice(2))}</span>
+                    </div>
+                );
+            }
+            if (line.startsWith('> ')) {
+                return (
+                    <div key={index} className="mt-4 p-4 bg-amber-900/20 border border-amber-700/30 rounded-xl">
+                        <div className="flex items-start gap-2">
+                            <FiInfo className="text-amber-400 mt-1 flex-shrink-0" />
+                            <span className="text-amber-100 text-sm leading-relaxed">{renderInline(line.slice(2))}</span>
+                        </div>
+                    </div>
+                );
+            }
+            return (
+                <p key={index} className="text-primary-100 leading-relaxed mb-4 last:mb-0">{renderInline(line)}</p>
+            );
+        })}
+    </div>
+);
+
+// Icons by position (category, then item) — text comes from translations.
+const CATEGORY_ICONS = [
+    <FiStar className="text-purple-400" />,
+    <FiUsers className="text-purple-400" />,
+    <FiTrendingUp className="text-purple-400" />,
+    <FiPackage className="text-purple-400" />,
+    <FiShield className="text-purple-400" />,
+    <FiTrendingUp className="text-purple-400" />,
+    <FiCheckCircle className="text-purple-400" />,
+];
+const ITEM_ICONS = [
+    [<FiStar className="text-amber-400" />, <FiClock className="text-blue-400" />, <FiTrendingUp className="text-green-400" />],
+    [<FiCheckCircle className="text-amber-400" />, <FiClock className="text-blue-400" />],
+    [<FiTrendingUp className="text-green-400" />, <FiShield className="text-amber-400" />, <FiStar className="text-red-400" />],
+    [<FiPackage className="text-blue-400" />, <FiUsers className="text-green-400" />, <FiClock className="text-amber-400" />],
+    [<FiShield className="text-amber-400" />],
+    [<FiStar className="text-purple-400" />],
+    [<FiCheckCircle className="text-green-400" />],
+];
 
 const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
+    const t = useT().faq;
 
     const toggleItem = (categoryTitle: string, itemIndex: number) => {
         const key = `${categoryTitle}-${itemIndex}`;
@@ -178,120 +112,11 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
         }));
     };
 
-    const faqCategories: FAQCategory[] = [
-        {
-            title: "General & Methodology",
-            icon: <FiStar className="text-purple-400" />,
-            items: [
-                {
-                    question: "Is this system based on Numerology or standard Astrology?",
-                    answer: "No. The Stellar Fortune Naming System is a proprietary evolution of guarded esoteric traditions from Eastern Wisdom. It is not Numerology, nor is it standard Western or Eastern Astrology. It is an advanced system that uses planetary geometry to align the 3rd House (Effort) and 11th House (Gains).",
-                    icon: <FiStar className="text-amber-400" />
-                },
-                {
-                    question: "Why do I need to provide my exact birth time down to the minute?",
-                    answer: "Because this system relies on precise planetary geometry. A difference of even a few minutes can shift the house positions, making the Stellar Fortune calculation mathematically impossible or inaccurate.",
-                    icon: <FiClock className="text-blue-400" />
-                },
-                {
-                    question: "Does this system work for all languages and cultures?",
-                    answer: "Yes. Mathematics knows no language. We have reverse-engineered and verified this system against hundreds of global billionaires from the USA to China. The 3rd + 11th Sextile Alignment remains the gold standard for success across the globe.",
-                    icon: <FiTrendingUp className="text-green-400" />
-                }
-            ]
-        },
-        {
-            title: "Personal & Nicknames",
-            icon: <FiUsers className="text-purple-400" />,
-            items: [
-                {
-                    question: "Do I have to legally change my name for this to work?",
-                    answer: "Not necessarily. According to the Law of Cosmic Resonance, the universe responds to the sound that is most frequently used. If you use a Stellar Fortune Nickname and it is used by others 10 times more frequently than your legal name, your destiny vibration will shift to align with that new nickname.",
-                    icon: <FiCheckCircle className="text-amber-400" />
-                },
-                {
-                    question: "I am over 40. Is it too late to get a Stellar Nickname?",
-                    answer: "It is never too late to improve your vibration, but our research shows that results are most potent and rapid for individuals under the age of 40. After 40, karmic patterns become more rigid, though positive shifts are still very much possible.",
-                    icon: <FiClock className="text-blue-400" />
-                }
-            ]
-        },
-        {
-            title: "Business & Results",
-            icon: <FiTrendingUp className="text-purple-400" />,
-            items: [
-                {
-                    question: "What is the success rate of businesses using Stellar Fortune Names?",
-                    answer: "Based on 27 years of data, businesses using our system show an 80% success rate for achieving stability and profit. Approximately 30% of those businesses achieve explosive, market-dominating success.",
-                    icon: <FiTrendingUp className="text-green-400" />
-                },
-                {
-                    question: "Can a good business name overcome a bad personal name?",
-                    answer: "A powerful business name like \"Apple\" can create immense wealth, as seen in the case of Steve Jobs. However, if your personal name is dissonant, it can act as a \"bottleneck\" to your health or personal enjoyment of that success. For ultimate results, we recommend aligning both.",
-                    icon: <FiShield className="text-amber-400" />
-                },
-                {
-                    question: "Are there any cases where a Stellar Fortune Name might fail?",
-                    answer: "Yes, in approximately 20% of cases. Failures usually occur if the business industry fundamentally contradicts the owner's birth chart, or if the business was launched during a prohibited astrological period of the owner's life. We advise checking these factors before finalize your brand.",
-                    icon: <FiStar className="text-red-400" />
-                }
-            ]
-        },
-        {
-            title: "Service & Delivery",
-            icon: <FiPackage className="text-purple-400" />,
-            items: [
-                {
-                    question: "What is the difference between the \"Galaxy Naming\" and \"Self-Naming\" ?",
-                    answer: "Both methods are now combined into our Hybrid Packages to give you the best of both worlds:\n\n• Galaxy Naming: Our experts perform deep astrological calculations to provide you with a curated list of ready-to-use, high-resonance names.\n\n• Self-Naming: We provide you with your specific Stellar Key Letters based on your birth data. You can then suggest names you personally love, and we will audit them using our Stellar Fortune Naming System to ensure they align perfectly with your destiny.",
-                    icon: <FiPackage className="text-blue-400" />
-                },
-                {
-                    question: "How do I introduce my new Stellar Nickname to people?",
-                    answer: "You can introduce it through social media, or even host a small party to announce your new nickname to friends and family. The goal is to make the new vibration the dominant sound people associate with you.",
-                    icon: <FiUsers className="text-green-400" />
-                },
-                {
-                    question: "How long will it take to receive my names after payment?",
-                    answer: "We prioritize precision and quality. You will receive your customized Stellar Fortune Name Report (PDF) within 48 to 72 hours (2 to 3 days) after your payment is confirmed.\n\nNote: For Self-Naming packages, the 48-72 hour window begins once you submit your list of selected names to our experts for auditing.",
-                    icon: <FiClock className="text-amber-400" />
-                }
-            ]
-        },
-        {
-            title: "Customer Experience",
-            icon: <FiShield className="text-purple-400" />,
-            items: [
-                {
-                    question: "What if I don't like the names suggested by Galaxy NameLab?",
-                    answer: "Your satisfaction is our priority.\n\n• If the names provided by our experts do not fully resonate with you, you can use the Self-Naming portion of your package. Simply propose your own name ideas based on the Stellar Key Letters we provide, and we will audit and certify them according to the Stellar Fortune Naming System standards.\n\n• For those who desire absolute perfection and ultimate choice, we highly recommend our Ultimate Hybrid Packages. This VIP service offers unlimited name audits over a 3-month period, ensuring a guaranteed result where you will find the one name you truly love and cherish.",
-                    icon: <FiShield className="text-amber-400" />
-                }
-            ]
-        },
-        {
-            title: "Impact & Applications",
-            icon: <FiTrendingUp className="text-purple-400" />,
-            items: [
-                {
-                    question: "Are Stellar Nicknames only for social interactions?",
-                    answer: "Absolutely not. While they improve your social charisma, their primary function in our system is to boost your financial vibration and career growth. This service is highly effective for:\n• Entrepreneurs & Business Owners\n• Content Creators & Social Media Influencers\n• Gamers & Public Personalities\n• Anyone looking to generate high-income results through their personal brand.",
-                    icon: <FiStar className="text-purple-400" />
-                }
-            ]
-        },
-        {
-            title: "The Discovery Tool",
-            icon: <FiCheckCircle className="text-purple-400" />,
-            items: [
-                {
-                    question: "Can I check if my current name or business name is already a Stellar Fortune Name?",
-                    answer: "Yes, we offer this service for FREE! We understand that some individuals are naturally aligned with cosmic success.\n\nHow to Check: Simply Log In to our website and send your current name and birth details through our Chat Box. Our experts will provide a preliminary audit at no cost.\n\nLimit: This free audit is limited to one current name per person. Discover today if you are already vibrating at a billionaire frequency!",
-                    icon: <FiCheckCircle className="text-green-400" />
-                }
-            ]
-        }
-    ];
+    const faqCategories: FAQCategory[] = t.categories.map((cat, ci) => ({
+        title: cat.title,
+        icon: CATEGORY_ICONS[ci] || <FiStar className="text-purple-400" />,
+        items: cat.items.map((item, ii) => ({ question: item.q, answer: item.a, icon: ITEM_ICONS[ci]?.[ii] })),
+    }));
 
     return (
         <PageWrapper>
@@ -320,13 +145,13 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                     className="w-full max-w-5xl mb-12 mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-8 border border-primary-800 shadow-2xl"
                 >
                     <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 font-display">
-                        Frequently Asked Questions
+                        {t.title}
                     </h1>
                     <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-white font-display">
-                        Everything You Need to Know
+                        {t.subtitle}
                     </h2>
                     <p className="text-base md:text-lg lg:text-xl text-white leading-relaxed max-w-4xl mx-auto font-body">
-                        Find answers to common questions about our Stellar Fortune Naming System, services, and the cosmic principles behind our work.
+                        {t.intro}
                     </p>
                 </motion.div>
 
@@ -334,19 +159,19 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                 <div className="w-full max-w-6xl mx-auto space-y-8">
                     {faqCategories.map((category, categoryIndex) => (
                         <motion.div
-                            key={category.title}
+                            key={categoryIndex}
                             variants={fadeUp}
                             initial="hidden"
                             animate="visible"
                             custom={0.2 + categoryIndex * 0.1}
-                            className="bg-primary-900/30 backdrop-blur-md rounded-3xl p-8 border border-primary-700/50 shadow-xl"
+                            className="bg-primary-900/30 backdrop-blur-md rounded-3xl p-4 sm:p-8 border border-primary-700/50 shadow-xl"
                         >
                             {/* Category Header */}
-                            <div className="flex items-center gap-3 mb-6">
+                            <div className="flex items-center gap-3 mb-4 sm:mb-6">
                                 <div className="p-3 bg-purple-900/50 rounded-2xl border border-purple-700/50">
                                     {category.icon}
                                 </div>
-                                <h3 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400">
+                                <h3 className="text-2xl sm:text-3xl font-bold text-left text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400">
                                     {category.title}
                                 </h3>
                             </div>
@@ -354,7 +179,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                             {/* FAQ Items */}
                             <div className="space-y-4">
                                 {category.items.map((item, itemIndex) => {
-                                    const itemKey = `${category.title}-${itemIndex}`;
+                                    const itemKey = `${categoryIndex}-${itemIndex}`;
                                     const isOpen = openItems[itemKey] || false;
 
                                     return (
@@ -368,14 +193,14 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                                             transition={{ duration: 0.3 }}
                                         >
                                             <button
-                                                onClick={() => toggleItem(category.title, itemIndex)}
-                                                className="w-full p-6 flex items-start gap-4 text-left hover:bg-primary-800/50 transition-colors duration-300"
+                                                onClick={() => toggleItem(String(categoryIndex), itemIndex)}
+                                                className="w-full p-4 sm:p-6 flex items-start gap-3 sm:gap-4 text-left hover:bg-primary-800/50 transition-colors duration-300"
                                             >
                                                 <div className="flex-shrink-0 mt-1">
                                                     {item.icon || <FiStar className="text-purple-400" />}
                                                 </div>
                                                 <div className="flex-grow">
-                                                    <h4 className="text-xl font-semibold text-white mb-2">
+                                                    <h4 className="text-base sm:text-xl font-semibold text-white sm:mb-2 leading-snug">
                                                         {item.question}
                                                     </h4>
                                                 </div>
@@ -397,7 +222,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                                                         transition={{ duration: 0.3, ease: "easeInOut" }}
                                                         className="overflow-hidden"
                                                     >
-                                                        <div className="px-6 pb-6 pl-[4.5rem]">
+                                                        <div className="px-4 pb-5 sm:px-6 sm:pb-6 sm:pl-[4.5rem] text-left">
                                                             <AnswerContent content={item.answer} />
                                                         </div>
                                                     </motion.div>
@@ -421,12 +246,12 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                 >
                     <div className="bg-gradient-to-r from-purple-900/50 to-amber-900/50 backdrop-blur-md rounded-3xl p-8 border border-purple-700/50 shadow-xl text-center">
                         <h3 className="text-3xl font-bold text-white mb-4">
-                            Still Have Questions?
+                            {t.ctaTitle}
                         </h3>
                         <p className="text-xl text-primary-200 mb-6">
-                            Our cosmic experts are here to help guide you on your journey to stellar success.
+                            {t.ctaBody}
                         </p>
-                        <p className="text-xl text-primary-200 mb-6 text-white font-bold">
+                        <p className="text-base sm:text-xl text-primary-200 mb-6 text-white font-bold break-all">
                             consult@galaxynamelab.com
                         </p>
                     </div>

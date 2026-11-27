@@ -4,6 +4,8 @@ import { FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
 import { stripePromise } from '@api/utils/stripeClient';
 import { finalizeOrder, loadPendingOrder } from '@api/utils/orderFinalization';
 import { ROUTES } from '@constants/navigation';
+import { useT } from '../../i18n/I18nProvider';
+import { fmt } from '../../i18n/format';
 
 /**
  * Return URL landing page for Stripe payment methods that redirect the
@@ -18,8 +20,12 @@ type PageStatus = 'checking' | 'success' | 'processing' | 'failed' | 'unclear';
 
 const PaymentCompletePage: React.FC = () => {
   const navigate = useNavigate();
+  const t = useT().account.paymentComplete;
+  // The effect runs once; read the latest translations through a ref.
+  const tRef = useRef(t);
+  tRef.current = t;
   const [status, setStatus] = useState<PageStatus>('checking');
-  const [message, setMessage] = useState('Confirming your payment...');
+  const [message, setMessage] = useState('');
   const hasRunRef = useRef(false);
 
   useEffect(() => {
@@ -27,13 +33,14 @@ const PaymentCompletePage: React.FC = () => {
     hasRunRef.current = true;
 
     const run = async () => {
+      const t = tRef.current;
       const stripe = await stripePromise;
       const params = new URLSearchParams(window.location.search);
       const clientSecret = params.get('payment_intent_client_secret');
 
       if (!stripe || !clientSecret) {
         setStatus('failed');
-        setMessage('We could not verify your payment. If you were charged, please contact support.');
+        setMessage(t.cannotVerify);
         return;
       }
 
@@ -41,13 +48,13 @@ const PaymentCompletePage: React.FC = () => {
 
       if (paymentIntent?.status === 'processing') {
         setStatus('processing');
-        setMessage('Your payment is still processing. We will email you as soon as it is confirmed.');
+        setMessage(t.processing);
         return;
       }
 
       if (paymentIntent?.status !== 'succeeded') {
         setStatus('failed');
-        setMessage('Your payment was not completed. Please return to pricing and try again.');
+        setMessage(t.notCompleted);
         return;
       }
 
@@ -60,7 +67,7 @@ const PaymentCompletePage: React.FC = () => {
         // endpoint, so don't alarm the user with a hard failure message.
         setStatus('unclear');
         setMessage(
-          `Your payment succeeded (ref: ${paymentIntent.id}). If you've already seen a confirmation for this order, no action is needed. Otherwise, please contact support with this reference.`
+          fmt(t.unclear, { ref: paymentIntent.id })
         );
         return;
       }
@@ -71,16 +78,16 @@ const PaymentCompletePage: React.FC = () => {
         setStatus('success');
         setMessage(
           pending.isAutoCreated
-            ? `Payment successful! We've created your Galaxy NameLab account and emailed your temporary password to ${pending.email}. Redirecting you to your orders dashboard...`
-            : 'Payment successful! Redirecting you to your orders dashboard...'
+            ? fmt(t.successAccount, { email: pending.email })
+            : t.success
         );
         setTimeout(() => navigate(ROUTES.ORDERS, { replace: true }), 4000);
       } else if (result.unauthorized) {
         setStatus('failed');
-        setMessage('Payment succeeded, but your session expired. Please log in, then check your Orders page.');
+        setMessage(t.sessionExpired);
       } else {
         setStatus('failed');
-        setMessage(result.error || 'Payment succeeded but we could not register your order. Please contact support.');
+        setMessage(result.error || t.registerFailed);
       }
     };
 
@@ -97,7 +104,7 @@ const PaymentCompletePage: React.FC = () => {
         {(status === 'failed' || status === 'processing' || status === 'unclear') && (
           <FiAlertCircle className="text-amber-400 text-6xl mx-auto mb-6" />
         )}
-        <p className="text-white text-lg font-body">{message}</p>
+        <p className="text-white text-lg font-body">{message || t.confirming}</p>
 
         {(status === 'failed' || status === 'unclear') && (
           <button
@@ -105,7 +112,7 @@ const PaymentCompletePage: React.FC = () => {
             onClick={() => navigate(ROUTES.ORDERS)}
             className="mt-8 px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-full font-semibold transition-all cursor-pointer"
           >
-            Check My Orders
+            {t.checkMyOrders}
           </button>
         )}
       </div>

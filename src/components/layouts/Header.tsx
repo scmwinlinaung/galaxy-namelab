@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { FiMenu, FiX, FiChevronDown, FiUser, FiLogOut, FiMail, FiSmile } from 'react-icons/fi';
 import { NAVIGATION, ANIMATION } from '../../constants';
 import { STORAGE_KEYS } from '../../constants/api';
+import { useT } from '../../i18n/I18nProvider';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface HeaderProps {
     isLoginModalOpen: boolean;
@@ -18,6 +20,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
     const [userEmail, setUserEmail] = useState('');
     const userMenuRef = useRef<HTMLDivElement>(null);
     const navigate = useNavigate();
+    const t = useT();
 
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -126,15 +129,17 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                             key={link.to}
                             to={link.to}
                             className={({ isActive }) =>
-                                `transition-colors duration-300 ${isActive
+                                `whitespace-nowrap transition-colors duration-300 ${isActive
                                     ? 'text-white'
                                     : 'text-gray-300 hover:text-white'
                                 }`
                             }
                         >
-                            {link.label}
+                            {t.common.nav[link.key]}
                         </NavLink>
                     ))}
+
+                    <LanguageSwitcher />
 
                     {isAuthenticated ? (
                         <div className="relative ml-6" ref={userMenuRef}>
@@ -161,8 +166,8 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                                 <FiUser className="w-6 h-6 text-white" />
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-xs text-primary-300 font-medium tracking-wide uppercase mb-1">Signed in as</p>
-                                                <p className="text-sm text-white font-semibold truncate">{userName || 'User'}</p>
+                                                <p className="text-xs text-primary-300 font-medium tracking-wide uppercase mb-1">{t.common.header.signedInAs}</p>
+                                                <p className="text-sm text-white font-semibold truncate">{userName || t.common.header.user}</p>
                                                 <p className="text-xs text-gray-400 truncate mt-0.5">{userEmail}</p>
                                             </div>
                                         </div>
@@ -175,8 +180,8 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                                 <FiSmile className="w-4 h-4 text-primary-300" />
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-xs text-gray-400 font-medium">Name</p>
-                                                <p className="text-sm text-white font-medium truncate">{userName || 'Not set'}</p>
+                                                <p className="text-xs text-gray-400 font-medium">{t.common.header.name}</p>
+                                                <p className="text-sm text-white font-medium truncate">{userName || t.common.header.notSet}</p>
                                             </div>
                                         </div>
                                         <div className="flex items-start space-x-3 p-3 rounded-xl bg-primary-800/40 border border-primary-700/30">
@@ -184,7 +189,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                                 <FiMail className="w-4 h-4 text-primary-300" />
                                             </div>
                                             <div className="flex-1 min-w-0">
-                                                <p className="text-xs text-gray-400 font-medium">Email</p>
+                                                <p className="text-xs text-gray-400 font-medium">{t.common.header.email}</p>
                                                 <p className="text-sm text-white font-medium truncate">{userEmail}</p>
                                             </div>
                                         </div>
@@ -197,7 +202,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                             className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-gradient-to-r from-red-600/20 to-red-700/20 border border-red-500/30 text-red-400 hover:from-red-600/30 hover:to-red-700/30 hover:border-red-500/50 hover:shadow-lg hover:shadow-red-900/20 transition-all duration-300 font-medium group"
                                         >
                                             <FiLogOut className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300" />
-                                            <span>{NAVIGATION.LOGOUT_BUTTON}</span>
+                                            <span>{t.common.nav.logout}</span>
                                         </button>
                                     </div>
                                 </motion.div>
@@ -206,9 +211,9 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                     ) : (
                         <button
                             onClick={handleLoginClick}
-                            className="ml-6 border border-primary-400 text-primary-400 px-4 py-1.5 rounded-full hover:bg-primary-400 hover:text-white transition-all duration-300 font-semibold"
+                            className="ml-6 whitespace-nowrap border border-primary-400 text-primary-400 px-4 py-1.5 rounded-full hover:bg-primary-400 hover:text-white transition-all duration-300 font-semibold"
                         >
-                            {NAVIGATION.LOGIN_BUTTON}
+                            {t.common.nav.login}
                         </button>
                     )}
                 </div>
@@ -217,7 +222,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                 <button
                     onClick={toggleMenu}
                     className="xl:hidden text-white hover:text-primary-300 transition-colors duration-300"
-                    aria-label={NAVIGATION.MENU_TOGGLE_ARIA_LABEL}
+                    aria-label={t.common.nav.toggleMenu}
                 >
                     {isMenuOpen ? (
                         <FiX className="w-8 h-8" />
@@ -249,7 +254,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                     }`
                                 }
                             >
-                                {link.label}
+                                {t.common.nav[link.key]}
                             </NavLink>
                         ))}
 
@@ -278,8 +283,8 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                                     <FiUser className="w-5 h-5 text-white" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-xs text-primary-300 font-medium tracking-wide uppercase">Signed in as</p>
-                                                    <p className="text-sm text-white font-semibold truncate">{userName || 'User'}</p>
+                                                    <p className="text-xs text-primary-300 font-medium tracking-wide uppercase">{t.common.header.signedInAs}</p>
+                                                    <p className="text-sm text-white font-semibold truncate">{userName || t.common.header.user}</p>
                                                     <p className="text-xs text-gray-400 truncate">{userEmail}</p>
                                                 </div>
                                             </div>
@@ -292,8 +297,8 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                                     <FiSmile className="w-4 h-4 text-primary-300" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-xs text-gray-400 font-medium">Name</p>
-                                                    <p className="text-sm text-white font-medium truncate">{userName || 'Not set'}</p>
+                                                    <p className="text-xs text-gray-400 font-medium">{t.common.header.name}</p>
+                                                    <p className="text-sm text-white font-medium truncate">{userName || t.common.header.notSet}</p>
                                                 </div>
                                             </div>
                                             <div className="flex items-start space-x-3 p-3 rounded-xl bg-primary-800/40 border border-primary-700/30">
@@ -301,7 +306,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                                     <FiMail className="w-4 h-4 text-primary-300" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-xs text-gray-400 font-medium">Email</p>
+                                                    <p className="text-xs text-gray-400 font-medium">{t.common.header.email}</p>
                                                     <p className="text-sm text-white font-medium truncate">{userEmail}</p>
                                                 </div>
                                             </div>
@@ -313,7 +318,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                             className="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-gradient-to-r from-red-600/20 to-red-700/20 border border-red-500/30 text-red-400 hover:from-red-600/30 hover:to-red-700/30 hover:border-red-500/50 transition-all duration-300 font-medium group"
                                         >
                                             <FiLogOut className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300" />
-                                            <span>{NAVIGATION.LOGOUT_BUTTON}</span>
+                                            <span>{t.common.nav.logout}</span>
                                         </button>
                                     </motion.div>
                                 )}
@@ -323,9 +328,11 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                 onClick={handleLoginClick}
                                 className="transition-colors duration-300 px-4 py-2 rounded-lg text-white hover:text-primary-300 hover:bg-primary-800/30 text-left font-semibold"
                             >
-                                {NAVIGATION.LOGIN_BUTTON}
+                                {t.common.nav.login}
                             </button>
                         )}
+
+                        <LanguageSwitcher variant="mobile" onSelect={() => setIsMenuOpen(false)} />
                     </nav>
                 </motion.div>
             )}

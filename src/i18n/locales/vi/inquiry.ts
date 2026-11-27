@@ -1,0 +1,41 @@
+import type { Messages } from '../en';
+
+const inquiry: Messages['inquiry'] = {
+  eyebrow: 'Để các vì sao dẫn lối',
+  title: 'Kết nối với chuyên gia của chúng tôi',
+  intro: 'Bạn có câu hỏi về phương pháp của chúng tôi hoặc cần tư vấn chọn gói phù hợp? Hãy gửi yêu cầu và để đội ngũ chuyên gia phân tích con đường của bạn.',
+  contactInfo: 'Thông tin liên hệ',
+  inboxLabel: 'Hộp thư tư vấn chính thức',
+  formTitle: 'Gửi yêu cầu của bạn',
+  fullName: 'Họ và tên *',
+  fullNamePlaceholder: 'ví dụ Gabriel Faith',
+  email: 'Địa chỉ email *',
+  emailPlaceholder: 'ví dụ contact@example.com',
+  phone: 'Số điện thoại (Không bắt buộc)',
+  phonePlaceholder: 'ví dụ +84 912 345 678',
+  topic: 'Chủ đề yêu cầu *',
+  topics: {
+    placeholder: 'Chọn một chủ đề...',
+    general: 'Câu hỏi chung',
+    business: 'Đặt tên công ty & doanh nghiệp',
+    individual: 'Đặt tên may mắn cho cá nhân',
+    audit: 'Phân tích lá số chiêm tinh',
+    support: 'Vấn đề đơn hàng & Hỗ trợ kỹ thuật',
+  },
+  message: 'Nội dung / Chi tiết *',
+  messagePlaceholder: 'Vui lòng ghi rõ chi tiết yêu cầu của bạn...',
+  sending: 'Đang gửi yêu cầu...',
+  submit: 'Gửi yêu cầu',
+  submitFailed: 'Không gửi được yêu cầu đến máy chủ của chúng tôi.',
+  unexpected: 'Đã xảy ra lỗi không mong muốn khi xử lý yêu cầu của bạn.',
+  successTitle: 'Đã gửi yêu cầu!',
+  successBody: 'Yêu cầu của bạn đã được gửi trực tiếp đến đội ngũ của chúng tôi tại {email}.',
+  nextTitle: 'Tiếp theo sẽ thế nào?',
+  next1: '1. Email xác nhận kèm nội dung yêu cầu đã được gửi đến địa chỉ email của bạn.',
+  next2: '2. Đội ngũ chuyên gia đặt tên sẽ phân tích chi tiết yêu cầu của bạn.',
+  next3: '3. Phản hồi chi tiết sẽ được gửi thẳng vào hộp thư của bạn trong vòng {hours}.',
+  hours: '24 - 48 giờ làm việc',
+  sendAnother: 'Gửi tin nhắn khác',
+};
+
+export default inquiry;

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { completeOAuthLogin } from '../../utils/oauthCallback';
+import { useT } from '../../i18n/I18nProvider';
 
 /**
  * Facebook OAuth Callback Handler
@@ -12,6 +13,7 @@ import { completeOAuthLogin } from '../../utils/oauthCallback';
  */
 const FacebookCallbackPage: React.FC = () => {
   const navigate = useNavigate();
+  const t = useT().account.oauth;
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
@@ -35,7 +37,7 @@ const FacebookCallbackPage: React.FC = () => {
     <div className="min-h-screen flex items-center justify-center bg-primary-950">
       <div className="text-center">
         <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-purple-500 mx-auto mb-6"></div>
-        <p className="text-white text-lg">Completing Facebook sign-in...</p>
+        <p className="text-white text-lg">{t.facebook}</p>
       </div>
     </div>
   );

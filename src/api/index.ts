@@ -20,4 +20,4 @@ export type {
 } from './types';
 
 export type { Package } from './types/pricing';
-export type { SendEmailRequest, SendEmailResponse } from './types/email';
+export type { SendInquiryRequest, SendEmailResponse } from './types/email';

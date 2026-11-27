@@ -1,0 +1,41 @@
+import type { Messages } from '../en';
+
+const inquiry: Messages['inquiry'] = {
+  eyebrow: '별이 길을 비추도록',
+  title: '전문가와 상담하세요',
+  intro: '저희 방법론에 대해 궁금하시거나 알맞은 패키지 선택에 도움이 필요하신가요? 문의를 남겨 주시면 전문가 팀이 당신의 길을 분석해 드립니다.',
+  contactInfo: '연락처',
+  inboxLabel: '공식 문의 이메일',
+  formTitle: '문의하기',
+  fullName: '성명 *',
+  fullNamePlaceholder: '예: Gabriel Faith',
+  email: '이메일 주소 *',
+  emailPlaceholder: '예: contact@example.com',
+  phone: '전화번호 (선택)',
+  phonePlaceholder: '예: +82 10-1234-5678',
+  topic: '문의 주제 *',
+  topics: {
+    placeholder: '주제를 선택하세요...',
+    general: '일반 문의',
+    business: '기업 및 비즈니스 네이밍',
+    individual: '개인 행운 네이밍',
+    audit: '점성 차트 분석',
+    support: '주문 문제 및 기술 지원',
+  },
+  message: '메시지 / 상세 내용 *',
+  messagePlaceholder: '문의 내용을 자세히 적어 주세요...',
+  sending: '문의를 보내는 중...',
+  submit: '문의 보내기',
+  submitFailed: '문의를 서버로 보내지 못했습니다.',
+  unexpected: '문의를 처리하는 중 예기치 않은 오류가 발생했습니다.',
+  successTitle: '문의가 전송되었습니다!',
+  successBody: '문의 내용이 저희 팀({email})에게 바로 전달되었습니다.',
+  nextTitle: '다음 단계는?',
+  next1: '1. 문의 내용이 담긴 확인 메일이 고객님의 이메일로 발송되었습니다.',
+  next2: '2. 네이밍 전문가 팀이 요청 사항을 자세히 분석합니다.',
+  next3: '3. {hours} 이내에 상세한 답변을 이메일로 보내 드립니다.',
+  hours: '영업시간 기준 24 - 48시간',
+  sendAnother: '다른 메시지 보내기',
+};
+
+export default inquiry;

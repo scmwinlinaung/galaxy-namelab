@@ -1,5 +1,4 @@
 import { PaymentService } from '../services/paymentService';
-import { EmailService } from '../services/emailService';
 import { STORAGE_KEYS } from '../../constants/api';
 import { BusinessInfoForm } from '../types/payment';
 
@@ -11,7 +10,6 @@ export interface PendingOrderPayload {
   packageId: string;
   businessInfo: BusinessInfoForm;
   email: string;
-  password: string;
   isAutoCreated: boolean;
   pixel: {
     value: number;
@@ -45,8 +43,8 @@ export interface FinalizeOrderResult {
   error?: string;
 }
 
-// Creates the order in the backend, fires the Meta Pixel purchase event, and
-// sends the confirmation email. Shared by the in-modal (non-redirect) checkout
+// Creates the order in the backend (which also sends the confirmation email)
+// and fires the Meta Pixel purchase event. Shared by the in-modal (non-redirect) checkout
 // path and the /payment-complete redirect-return page so both finish the same way.
 export const finalizeOrder = async (
   paymentIntentId: string,
@@ -59,7 +57,8 @@ export const finalizeOrder = async (
     businessInfo: pending.businessInfo,
     name: pending.email?.split('@')[0] || '',
     email: pending.email,
-    password: pending.password || '',
+    // The server sends the order confirmation email itself.
+    sendConfirmationEmail: true,
   };
 
   const response = await PaymentService.createOrder(orderData);
@@ -79,74 +78,6 @@ export const finalizeOrder = async (
       content_name: pending.pixel?.contentName,
       content_category: pending.pixel?.contentCategory,
     });
-  }
-
-  let emailText = '';
-  let emailSubject = '';
-
-  if (pending.isAutoCreated) {
-    emailSubject = `Your order is confirmed - Galaxy NameLab account created ✨`;
-    emailText = `
-Your order is confirmed. ✨
-
-We've created your Galaxy NameLab account for you so you can easily track and manage your orders.
-
-Your Login Credentials:
-• Email: ${pending.email}
-• Temp Password: ${pending.password}
-
-Click here to view your order and download your report when ready:
-https://galaxynamelab.com/orders
-
-(We highly recommend changing your password under your profile after logging in.)
-
-Thank you for choosing Stellar Fortune Name! Our senior consultant is now carefully reviewing your astrological data.
-
-Best regards,
-The Stellar Fortune Name Team
-(Galaxy NameLab, LLC)
-      `;
-  } else {
-    emailSubject = `We've Received Your Naming Request - Stellar Fortune Name`;
-    emailText = `
-Thank you for choosing **Stellar Fortune Name** for your naming needs. ✨
-
-We have successfully received your information and payment.
-
-Our senior consultant, with **over 28 years of expertise**, is now carefully reviewing your astrological data to find the most auspicious and meaningful names for you.
-
-**WHAT HAPPENS NEXT?**
-
-• **REVIEW PERIOD**
-  We will perform detailed calculations based on your provided data.
-
-• **DELIVERY**
-  You will receive your personalized Naming Report via email within **3 business days**.
-  If we need any further information, we will reach out to you directly.
-
-Thank you for trusting us with this important milestone.
-
-Best regards,
-
-**The Stellar Fortune Name Team**
-(Galaxy NameLab, LLC)
-      `;
-  }
-
-  // Send email inside an isolated try-catch. If delivery fails (connection
-  // timeouts, mail server issues) we must NOT fail the checkout since the
-  // order was already persisted in the database!
-  try {
-    const emailResponse = await EmailService.sendEmail({
-      to: pending.email,
-      subject: emailSubject,
-      text: emailText,
-    });
-    if (emailResponse?.statusCode === 401) {
-      return { success: true, unauthorized: true };
-    }
-  } catch (emailErr) {
-    console.error('Non-blocking confirmation email delivery failure:', emailErr);
   }
 
   clearPendingOrder();

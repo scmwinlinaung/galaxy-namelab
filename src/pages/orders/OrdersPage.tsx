@@ -15,6 +15,7 @@ import {
   FiArrowRight,
 } from 'react-icons/fi';
 
+import { useI18n } from '../../i18n/I18nProvider';
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
 import { OrderService } from '@api/services/orderService';
@@ -36,6 +37,8 @@ interface OrdersPageProps {
 }
 
 const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
+  const { lang, t: allT } = useI18n();
+  const t = allT.account.orders;
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +77,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
         setOrders(response.data);
         setError(null);
       } else {
-        setError(response.error || 'Failed to load orders');
+        setError(response.error || t.loadFailed);
       }
     } catch (err: any) {
       // Handle 401 error in catch block - clear invalid token and show login modal
@@ -85,7 +88,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
         setIsLoginModalOpen(true);
         return; // Don't set error - the "Not Authenticated" message will show
       }
-      setError('An unexpected error occurred');
+      setError(t.unexpected);
     } finally {
       setLoading(false);
     }
@@ -135,10 +138,10 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
         const filename = `order-report-${orderId}-${Date.now()}.pdf`;
         OrderService.downloadBlob(response.blob, filename);
       } else {
-        alert(response.error || 'Failed to download PDF');
+        alert(response.error || t.downloadFailed);
       }
     } catch (err) {
-      alert('An unexpected error occurred while downloading');
+      alert(t.downloadUnexpected);
     } finally {
       setDownloadingOrderId(null);
     }
@@ -151,19 +154,19 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
         return {
           color: 'bg-green-900/30 text-green-400 border-green-700/50',
           icon: <FiCheckCircle className="text-green-400" />,
-          text: 'Confirmed',
+          text: t.status.confirmed,
         };
       case 'pending':
         return {
           color: 'bg-amber-900/30 text-amber-400 border-amber-700/50',
           icon: <FiClock className="text-amber-400" />,
-          text: 'Pending',
+          text: t.status.pending,
         };
       case 'cancelled':
         return {
           color: 'bg-red-900/30 text-red-400 border-red-700/50',
           icon: <FiXCircle className="text-red-400" />,
-          text: 'Cancelled',
+          text: t.status.cancelled,
         };
       default:
         return {
@@ -175,7 +178,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(dateString).toLocaleDateString(lang, {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -228,11 +231,11 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                   <FiPackage className="text-purple-400 text-5xl drop-shadow-lg" />
                 </motion.div>
                 <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 drop-shadow-2xl font-display">
-                  My Orders
+                  {t.title}
                 </h1>
               </div>
               <p className="text-base md:text-lg lg:text-xl text-primary-200 leading-relaxed font-light font-body">
-                View and manage your orders. Download your reports once they're ready.
+                {t.subtitle}
               </p>
             </div>
           </div>
@@ -262,16 +265,16 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                     <FiLock className="text-6xl text-purple-400" />
                   </div>
                 </motion.div>
-                <h3 className="text-3xl font-bold text-white mb-4">Login Required</h3>
+                <h3 className="text-3xl font-bold text-white mb-4">{t.loginRequired}</h3>
                 <p className="text-lg text-primary-200 mb-8 max-w-md mx-auto">
-                  Please log in to view your orders.
+                  {t.loginPrompt}
                 </p>
                 <button
                   onClick={() => setIsLoginModalOpen(true)}
                   className="group px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-amber-600 hover:from-purple-500 hover:via-purple-400 hover:to-amber-500 text-white rounded-full font-bold shadow-lg shadow-purple-900/50 hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 active:scale-95"
                 >
                   <span className="flex items-center gap-2">
-                    Login to Continue
+                    {t.loginToContinue}
                     <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </button>
@@ -289,7 +292,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
               >
                 <FiRefreshCw className="text-4xl text-purple-400" />
               </motion.div>
-              <div className="text-2xl text-primary-200 font-medium">Loading your orders...</div>
+              <div className="text-2xl text-primary-200 font-medium">{t.loading}</div>
             </div>
           )}
 
@@ -336,16 +339,16 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                     <FiPackage className="text-6xl text-purple-400" />
                   </div>
                 </motion.div>
-                <h3 className="text-3xl font-bold text-white mb-4">No Orders Yet</h3>
+                <h3 className="text-3xl font-bold text-white mb-4">{t.noOrders}</h3>
                 <p className="text-lg text-primary-200 mb-8 max-w-md mx-auto">
-                  You haven't placed any orders yet. Visit our pricing page to get started!
+                  {t.noOrdersBody}
                 </p>
                 <button
                   onClick={() => window.location.href = '/pricing'}
                   className="group px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-amber-600 hover:from-purple-500 hover:via-purple-400 hover:to-amber-500 text-white rounded-full font-bold shadow-lg shadow-purple-900/50 hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 active:scale-95"
                 >
                   <span className="flex items-center gap-2">
-                    Browse Packages
+                    {t.browsePackages}
                     <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </button>
@@ -384,7 +387,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                             <FiPackage className="text-2xl text-purple-400" />
                           </div>
                           <div className="text-left">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">Order ID</p>
+                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">{t.orderId}</p>
                             <p className="text-lg font-bold text-white tracking-wide">{order._id}</p>
                           </div>
                         </div>
@@ -403,14 +406,14 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                         {/* Package & Business Info */}
                         <div className="space-y-4">
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-2">Package</p>
-                            <p className="text-white font-bold text-lg mb-1">{order.package.plan.name}</p>
+                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-2">{t.package}</p>
+                            <p className="text-white font-bold text-lg mb-1">{order.package.translations?.[lang]?.plan?.name || order.package.plan.name}</p>
                             <p className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 bg-clip-text text-transparent">
                               ${order.package.price.amount}
                             </p>
                           </div>
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">Business Name</p>
+                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">{t.businessName}</p>
                             <p className="text-white font-medium">{order.businessInfo.fullName}</p>
                           </div>
                         </div>
@@ -418,16 +421,16 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                         {/* Payment Info */}
                         <div className="space-y-4">
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50 h-full">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-3">Payment Details</p>
+                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-3">{t.paymentDetails}</p>
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="text-sm text-primary-400">Gateway</span>
+                                <span className="text-sm text-primary-400">{t.gateway}</span>
                                 <span className="text-white font-semibold capitalize">{order.payment.gateway}</span>
                               </div>
                               <div className="flex items-center justify-between">
-                                <span className="text-sm text-primary-400">Status</span>
+                                <span className="text-sm text-primary-400">{t.paymentStatus}</span>
                                 <span className={`text-sm font-bold ${order.payment.status === 'completed' ? 'text-green-400' : 'text-amber-400'}`}>
-                                  {order.payment.status}
+                                  {t.paymentStatusValues[order.payment.status as keyof typeof t.paymentStatusValues] || order.payment.status}
                                 </span>
                               </div>
                             </div>
@@ -439,10 +442,10 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                           <div className="bg-gradient-to-br from-primary-800/50 to-primary-900/50 rounded-xl p-4 border border-primary-700/50 h-full flex flex-col justify-center">
                             <div className="flex items-center justify-center gap-2 mb-3">
                               <FiFileText className="text-2xl text-primary-400" />
-                              <p className="text-sm font-semibold text-primary-300">Report Status</p>
+                              <p className="text-sm font-semibold text-primary-300">{t.reportStatus}</p>
                             </div>
                             <div className="px-4 py-3 bg-primary-900/60 rounded-lg text-center">
-                              <p className="text-sm text-primary-400">Report will be available once confirmed</p>
+                              <p className="text-sm text-primary-400">{t.reportPending}</p>
                             </div>
                           </div>
                         </div>

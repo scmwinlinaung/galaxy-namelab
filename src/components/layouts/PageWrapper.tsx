@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUp } from 'react-icons/fi';
 import Footer from './Footer';
+import { useT } from '../../i18n/I18nProvider';
 
 interface PageWrapperProps {
     children: ReactNode;
@@ -10,6 +11,7 @@ interface PageWrapperProps {
 
 const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
     const { pathname } = useLocation();
+    const t = useT();
     const [isVisible, setIsVisible] = useState(false);
 
     // Scroll back to top instantly whenever the route/pathname changes
@@ -39,7 +41,7 @@ const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
     };
 
     return (
-        <div className="antialiased text-slate-700 relative min-h-screen">
+        <div className="antialiased text-slate-700 relative min-h-screen overflow-x-clip">
             {children}
             <Footer />
 
@@ -55,7 +57,7 @@ const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
                         whileHover={{ scale: 1.1, translateY: -4 }}
                         whileTap={{ scale: 0.9 }}
                         className="fixed bottom-8 right-8 z-50 p-4 bg-gradient-to-r from-primary-500 to-purple-600 hover:from-primary-400 hover:to-purple-500 text-white rounded-full shadow-2xl border border-primary-400/40 hover:shadow-primary-500/30 transition-all duration-300 cursor-pointer flex items-center justify-center group"
-                        aria-label="Scroll to top"
+                        aria-label={t.common.scrollToTop}
                     >
                         <FiArrowUp className="w-5 h-5 group-hover:animate-bounce" />
                     </motion.button>

@@ -4,7 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiUser, FiMail, FiLock, FiEye, FiEyeOff, FiCalendar, FiStar, FiMoon, FiSun, FiX } from 'react-icons/fi';
 
 import Button from '@components/ui/Button';
-import { ANIMATION, VALIDATION, FORM_TEXT, MODAL_TEXT, STORAGE_KEYS } from '../../constants';
+import { ANIMATION, STORAGE_KEYS } from '../../constants';
+import { useT } from '../../i18n/I18nProvider';
 import { API_HOST } from '@api/config/host';
 import { hashPassword } from '@api/utils/crypto';
 import { AuthService } from '@api/services/authService';
@@ -16,6 +17,7 @@ interface LoginModalProps {
 
 const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
     const [isLogin, setIsLogin] = useState(true);
+    const t = useT().account.login;
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
@@ -33,23 +35,23 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
         const newErrors: Record<string, string> = {};
 
         if (!formData.email) {
-            newErrors.email = VALIDATION.MESSAGES.EMAIL.REQUIRED;
+            newErrors.email = t.errors.emailRequired;
         } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-            newErrors.email = VALIDATION.MESSAGES.EMAIL.INVALID;
+            newErrors.email = t.errors.emailInvalid;
         }
 
         if (!formData.password) {
-            newErrors.password = VALIDATION.MESSAGES.PASSWORD.REQUIRED;
+            newErrors.password = t.errors.passwordRequired;
         } else if (formData.password.length < 8) {
-            newErrors.password = VALIDATION.MESSAGES.PASSWORD.MIN_LENGTH;
+            newErrors.password = t.errors.passwordMin;
         }
 
         if (!isLogin) {
             if (!formData.name) {
-                newErrors.name = VALIDATION.MESSAGES.NAME.REQUIRED;
+                newErrors.name = t.errors.nameRequired;
             }
             if (!formData.birthdate) {
-                newErrors.birthdate = VALIDATION.MESSAGES.BIRTHDATE.REQUIRED;
+                newErrors.birthdate = t.errors.birthdateRequired;
             }
         }
 
@@ -88,7 +90,6 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                     localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, data.token);
                     localStorage.setItem(STORAGE_KEYS.USER_ROLE, data.role);
                     localStorage.setItem(STORAGE_KEYS.USER_EMAIL, formData.email);
-                    localStorage.setItem(STORAGE_KEYS.USER_PASSWORD, hashedPassword);
                     localStorage.setItem(STORAGE_KEYS.USER_ID, data.userId || data.user?._id || data.userId);
 
                     // Fetch user data and save name and email
@@ -111,11 +112,11 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                     onClose();
                 } else {
                     // Handle error response
-                    setApiError(data.message || 'Invalid credentials. Please try again.');
+                    setApiError(data.message || t.errors.invalidCredentials);
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                setApiError('An error occurred. Please try again later.');
+                setApiError(t.errors.generic);
             } finally {
                 setIsLoading(false);
             }
@@ -144,7 +145,6 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                     localStorage.setItem(STORAGE_KEYS.USER_ID, data.userId || data.user?._id || data.userId);
                     localStorage.setItem(STORAGE_KEYS.USER_EMAIL, formData.email);
                     localStorage.setItem(STORAGE_KEYS.USER_NAME, formData.name);
-                    localStorage.setItem(STORAGE_KEYS.USER_PASSWORD, hashedPassword);
 
                     // Fetch user data and save name and email
                     if (data.userId || data.user?._id) {
@@ -166,14 +166,14 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                 } else {
                     // Handle error response
                     if (response.status === 400) {
-                        setApiError(data.message || 'User already exists. Please try logging in.');
+                        setApiError(data.message || t.errors.userExists);
                     } else {
-                        setApiError(data.message || 'Registration failed. Please try again.');
+                        setApiError(data.message || t.errors.registrationFailed);
                     }
                 }
             } catch (error) {
                 console.error('Registration error:', error);
-                setApiError('An error occurred. Please try again later.');
+                setApiError(t.errors.generic);
             } finally {
                 setIsLoading(false);
             }
@@ -247,34 +247,34 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             <button
                                 onClick={onClose}
                                 className="absolute top-4 right-4 text-primary-300 hover:text-white transition-colors duration-300"
-                                aria-label="Close modal"
+                                aria-label={t.closeModal}
                             >
                                 <FiX className="w-8 h-8" />
                             </button>
 
                             {/* Cosmic Icons */}
-                            <div className="flex items-center justify-center gap-4 mb-6">
+                            <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6">
                                 <motion.div
                                     animate={{ rotate: 360 }}
                                     transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
                                 >
-                                    <FiSun className="text-5xl text-yellow-400" />
+                                    <FiSun className="text-3xl sm:text-5xl text-yellow-400" />
                                 </motion.div>
-                                <h1 className="text-3xl font-bold text-primary-100">
-                                    {isLogin ? MODAL_TEXT.WELCOME.LOGIN : MODAL_TEXT.WELCOME.REGISTER}
+                                <h1 className="text-2xl sm:text-3xl font-bold text-primary-100 leading-tight">
+                                    {isLogin ? t.welcomeLogin : t.welcomeRegister}
                                 </h1>
                                 <motion.div
                                     animate={{ rotate: -360 }}
                                     transition={{ repeat: Infinity, duration: ANIMATION.DURATIONS.SLOW, ease: "linear" }}
                                 >
-                                    <FiMoon className="text-5xl text-blue-300" />
+                                    <FiMoon className="text-3xl sm:text-5xl text-blue-300" />
                                 </motion.div>
                             </div>
 
                             <p className="text-primary-200 mb-8">
                                 {isLogin
-                                    ? MODAL_TEXT.SUBTITLE.LOGIN
-                                    : MODAL_TEXT.SUBTITLE.REGISTER
+                                    ? t.subtitleLogin
+                                    : t.subtitleRegister
                                 }
                             </p>
 
@@ -295,7 +295,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                             name="name"
                                             value={formData.name}
                                             onChange={handleInputChange}
-                                            placeholder={FORM_TEXT.PLACEHOLDERS.NAME}
+                                            placeholder={t.namePlaceholder}
                                             className={`w-full bg-primary-800/50 text-white pl-12 pr-4 py-4 rounded-2xl border-2 focus:outline-none transition-colors duration-300 ${errors.name
                                                 ? 'border-red-500 focus:border-red-400'
                                                 : 'border-primary-600 focus:border-primary-400'
@@ -315,7 +315,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                         name="email"
                                         value={formData.email}
                                         onChange={handleInputChange}
-                                        placeholder={FORM_TEXT.PLACEHOLDERS.EMAIL}
+                                        placeholder={t.emailPlaceholder}
                                         className={`w-full bg-primary-800/50 text-white pl-12 pr-4 py-4 rounded-2xl border-2 focus:outline-none transition-colors duration-300 ${errors.email
                                             ? 'border-red-500 focus:border-red-400'
                                             : 'border-primary-600 focus:border-primary-400'
@@ -355,7 +355,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                         name="password"
                                         value={formData.password}
                                         onChange={handleInputChange}
-                                        placeholder="Password"
+                                        placeholder={t.passwordPlaceholder}
                                         className={`w-full bg-primary-800/50 text-white pl-12 pr-12 py-4 rounded-2xl border-2 focus:outline-none transition-colors duration-300 ${errors.password
                                             ? 'border-red-500 focus:border-red-400'
                                             : 'border-primary-600 focus:border-primary-400'
@@ -384,13 +384,13 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                                 onChange={handleInputChange}
                                                 className="rounded border-primary-600 bg-primary-800/50 focus:ring-2 focus:ring-primary-400"
                                             />
-                                            <span className="text-sm">Remember me</span>
+                                            <span className="text-sm">{t.rememberMe}</span>
                                         </label>
                                         <button
                                             type="button"
                                             className="text-sm text-primary-300 hover:text-primary-200 transition-colors"
                                         >
-                                            Forgot password?
+                                            {t.forgotPassword}
                                         </button>
                                     </div>
                                 )}
@@ -404,11 +404,11 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     {isLoading ? (
                                         <>
                                             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                            {isLogin ? 'Signing In...' : 'Creating Account...'}
+                                            {isLogin ? t.signingIn : t.creatingAccount}
                                         </>
                                     ) : (
                                         <>
-                                            {isLogin ? 'Sign In to Your Cosmic Account' : 'Create Your Cosmic Account'}
+                                            {isLogin ? t.submitLogin : t.submitRegister}
                                             <FiStar className="w-5 h-5" />
                                         </>
                                     )}
@@ -419,12 +419,12 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             {/* Toggle Login/Register */}
                             <div className="mt-8 text-center">
                                 <p className="text-primary-300">
-                                    {isLogin ? "Don't have an account?" : "Already have an account?"}
+                                    {isLogin ? t.toggleLogin : t.toggleRegister}
                                     <button
                                         onClick={toggleAuthMode}
                                         className="ml-2 text-primary-100 font-semibold hover:text-primary-200 transition-colors"
                                     >
-                                        {isLogin ? 'Sign Up' : 'Sign In'}
+                                        {isLogin ? t.toggleActionLogin : t.toggleActionRegister}
                                     </button>
                                 </p>
                             </div>
@@ -436,7 +436,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                         <div className="w-full border-t border-primary-600/30"></div>
                                     </div>
                                     <div className="relative flex justify-center text-sm">
-                                        <span className="px-4 bg-primary-900/95 text-primary-300">Or continue with</span>
+                                        <span className="px-4 bg-primary-900/95 text-primary-300">{t.orContinueWith}</span>
                                     </div>
                                 </div>
 
@@ -461,8 +461,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                 <div className="bg-primary-900/30 backdrop-blur-sm rounded-2xl p-4 border border-primary-600/20">
                                     <p className="text-primary-300 text-sm leading-relaxed">
                                         {isLogin
-                                            ? 'By signing in, you agree to our cosmic terms and privacy policy.'
-                                            : 'Join thousands who have discovered their perfect names through the power of astrology and numerology.'
+                                            ? t.footerLogin
+                                            : t.footerRegister
                                         }
                                     </p>
                                 </div>

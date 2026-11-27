@@ -1,0 +1,41 @@
+import type { Messages } from '../en';
+
+const inquiry: Messages['inquiry'] = {
+  eyebrow: '星々に導かれて',
+  title: '専門家にご相談ください',
+  intro: '当社のメソッドについてのご質問や、最適なプラン選びのご相談はありませんか？お問い合わせいただければ、専門チームがあなたの道筋を分析いたします。',
+  contactInfo: '連絡先',
+  inboxLabel: '公式お問い合わせ窓口',
+  formTitle: 'お問い合わせフォーム',
+  fullName: 'お名前（フルネーム）*',
+  fullNamePlaceholder: '例：Gabriel Faith',
+  email: 'メールアドレス *',
+  emailPlaceholder: '例：contact@example.com',
+  phone: '電話番号（任意）',
+  phonePlaceholder: '例：+81 90-1234-5678',
+  topic: 'お問い合わせ内容 *',
+  topics: {
+    placeholder: '内容を選択してください...',
+    general: '一般的なお問い合わせ',
+    business: '法人・ビジネスネーミング',
+    individual: '個人のフォーチュンネーミング',
+    audit: '占星術チャート分析',
+    support: 'ご注文に関する問題・技術サポート',
+  },
+  message: 'メッセージ / 詳細 *',
+  messagePlaceholder: 'お問い合わせの詳細をご記入ください...',
+  sending: '送信中...',
+  submit: 'お問い合わせを送信',
+  submitFailed: 'お問い合わせをサーバーに送信できませんでした。',
+  unexpected: 'お問い合わせの処理中に予期しないエラーが発生しました。',
+  successTitle: 'お問い合わせを送信しました！',
+  successBody: 'お問い合わせは当社チーム（{email}）に直接届きました。',
+  nextTitle: '今後の流れ',
+  next1: '1. お問い合わせ内容を記載した受付確認メールを、ご登録のアドレスにお送りしました。',
+  next2: '2. ネーミングの専門チームがご依頼内容を詳しく分析します。',
+  next3: '3. {hours}以内に、詳しいご回答をメールでお届けします。',
+  hours: '24〜48営業時間',
+  sendAnother: '別のメッセージを送る',
+};
+
+export default inquiry;

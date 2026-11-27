@@ -76,4 +76,4 @@ export interface RequestConfig {
 }
 
 // Export email types
-export type { SendEmailRequest, SendEmailResponse } from './email';
+export type { SendInquiryRequest, SendEmailResponse } from './email';

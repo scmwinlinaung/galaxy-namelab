@@ -1,8 +1,10 @@
 // Email types
-export interface SendEmailRequest {
-  to: string;
-  subject: string;
-  text: string;
+export interface SendInquiryRequest {
+  fullName: string;
+  email: string;
+  phone?: string;
+  topic?: string;
+  message: string;
 }
 
 export interface SendEmailResponse {
