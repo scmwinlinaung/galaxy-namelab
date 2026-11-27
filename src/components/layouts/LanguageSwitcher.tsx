@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { FiGlobe, FiChevronDown, FiCheck } from 'react-icons/fi';
 import { useI18n } from '../../i18n/I18nProvider';
 import { LANGUAGES } from '../../i18n/languages';
+import Flag from './Flag';
 
 interface LanguageSwitcherProps {
     // 'desktop' = compact pill with dropdown; 'mobile' = full-width list in the mobile menu
@@ -48,12 +49,13 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                             type="button"
                             lang={l.code}
                             onClick={() => choose(l.code)}
-                            className={`px-3 py-2 rounded-lg text-left text-base transition-colors duration-300 ${l.code === lang
+                            className={`flex items-center gap-1.5 min-[360px]:gap-2 px-1.5 min-[360px]:px-2.5 py-2 rounded-lg text-left text-sm min-[360px]:text-[15px] whitespace-nowrap transition-colors duration-300 ${l.code === lang
                                 ? 'text-primary-400 bg-primary-800/50 font-semibold'
                                 : 'text-white hover:text-primary-300 hover:bg-primary-800/30'
                                 }`}
                         >
-                            {l.label}
+                            <Flag code={l.code} className="w-[22px] h-[15px]" />
+                            <span>{l.label}</span>
                         </button>
                     ))}
                 </div>
@@ -71,7 +73,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                 aria-label={t.common.language.label}
                 className="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors duration-300 normal-case"
             >
-                <FiGlobe className="w-4 h-4" />
+                <Flag code={current.code} className="w-5 h-[14px]" />
                 <span>{current.short}</span>
                 <FiChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
             </button>
@@ -79,7 +81,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                 <ul
                     role="listbox"
                     aria-label={t.common.language.label}
-                    className="absolute right-0 mt-3 w-44 py-2 bg-primary-900/98 backdrop-blur-xl rounded-xl border border-primary-500/40 shadow-2xl normal-case tracking-normal z-50"
+                    className="absolute right-0 mt-3 w-48 py-2 bg-primary-900/98 backdrop-blur-xl rounded-xl border border-primary-500/40 shadow-2xl normal-case tracking-normal z-50"
                 >
                     {LANGUAGES.map((l) => (
                         <li key={l.code} role="option" aria-selected={l.code === lang}>
@@ -92,7 +94,10 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                                     : 'text-white hover:bg-primary-800/40'
                                     }`}
                             >
-                                <span>{l.label}</span>
+                                <span className="flex items-center gap-3">
+                                    <Flag code={l.code} className="w-6 h-4" />
+                                    {l.label}
+                                </span>
                                 {l.code === lang && <FiCheck className="w-4 h-4" />}
                             </button>
                         </li>
