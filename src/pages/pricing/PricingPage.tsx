@@ -136,7 +136,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     initial="hidden"
                     animate="visible"
                     custom={0.1}
-                    className="w-full max-w-5xl mb-12 mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-8 border border-primary-800 shadow-2xl"
+                    className="w-full max-w-5xl mb-12 mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-800 shadow-2xl"
                 >
                     <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 font-display">
                         {tp.title}
@@ -193,7 +193,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     </div>
 
                                     {/* Package Grid */}
-                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                                    {/* Top padding leaves room for the "Most Popular" badge, which sits
+                                        above its card (and the card is enlarged on desktop). */}
+                                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto pt-4 lg:pt-12">
                                         {categoryPackages.map(({ pkg, original }, pkgIndex) => (
                                             <motion.div
                                                 // @ts-ignore
@@ -202,7 +204,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                 initial="hidden"
                                                 animate="visible"
                                                 custom={0.3 + categoryIndex * 0.3 + pkgIndex * 0.1}
-                                                className={`relative ${pkg.plan?.isPopular ? 'scale-105' : ''
+                                                className={`relative ${pkg.plan?.isPopular ? 'lg:scale-105' : ''
                                                     } transition-all duration-300 hover:-translate-y-1 flex flex-col mb-10`}
                                             >
                                                 {pkg.plan?.isPopular && (
@@ -216,7 +218,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                 <div className={`h-full relative overflow-hidden group ${pkg.plan?.isPopular
                                                     ? 'bg-gradient-to-br from-amber-900/30 via-purple-900/30 to-primary-900/50 hover:from-amber-900/20 hover:via-purple-900/20 hover:to-primary-900/30'
                                                     : 'bg-gradient-to-br from-purple-900/30 via-amber-900/30 to-primary-900/50 hover:from-purple-900/20 hover:via-amber-900/20 hover:to-primary-900/30'
-                                                    } rounded-3xl p-8 border-2 ${pkg.plan?.isPopular ? 'border-amber-600/50' : 'border-primary-700/50'} shadow-xl hover:shadow-2xl backdrop-blur-sm hover:scale-105 transition-all duration-500 flex flex-col`}>
+                                                    } rounded-3xl p-5 sm:p-8 border-2 ${pkg.plan?.isPopular ? 'border-amber-600/50' : 'border-primary-700/50'} shadow-xl hover:shadow-2xl backdrop-blur-sm lg:hover:scale-105 transition-all duration-500 flex flex-col`}>
 
                                                     {/* Enhanced background effects */}
                                                     <div className="absolute inset-0 bg-gradient-to-t from-purple-600/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -232,9 +234,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                             </div>
                                                         )}
                                                         <h5 className="font-bold text-primary-50 mb-3 text-2xl">{pkg.plan?.name || tp.packageFallback}</h5>
-                                                        <div className={`font-semibold text-white mb-3 text-lg opacity-80`}>
-                                                            {pkg.plan?.code || 'PREMIUM'}
-                                                        </div>
                                                         {pkg.path?.name && (
                                                             <div className="text-amber-400 font-medium text-sm mb-2">
                                                                 {pkg.path.name}
@@ -332,7 +331,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         <div className="relative bg-amber-900/30 backdrop-blur-sm rounded-2xl p-4 mb-6 border border-amber-700/50">
                                                             <div className="flex items-start gap-3">
                                                                 <FiZap className="text-amber-400 mt-1 flex-shrink-0" size={16} />
-                                                                <p className="text-white text-sm leading-relaxed">
+                                                                <p className="text-white text-sm leading-relaxed text-left">
                                                                     {pkg.description}
                                                                 </p>
                                                             </div>
@@ -340,7 +339,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     )}
 
                                                     {/* Enhanced Package Features with beautiful styling */}
-                                                    <div className="space-y-4 flex-grow">
+                                                    <div className="space-y-4 flex-grow text-left">
                                                         {/* Business Naming Solutions Features */}
                                                         {category === 'BUSINESS' && (
                                                             <div className="space-y-3">
@@ -537,11 +536,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         >
                                                             <span className="relative z-10">{tp.getStarted}</span>
                                                             <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                                                            {pkg.plan?.isPopular && (
-                                                                <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
-                                                                    <MdWorkspacePremium className="text-primary-900/60 text-sm animate-pulse" />
-                                                                </div>
-                                                            )}
                                                         </Button>
                                                     </div>
                                                 </div>

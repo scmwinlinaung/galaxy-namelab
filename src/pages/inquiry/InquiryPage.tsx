@@ -149,7 +149,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         </div>
                                         <div>
                                             <p className="text-xs text-primary-400 uppercase tracking-wider font-display font-medium">{t.inboxLabel}</p>
-                                            <p className="text-lg text-white font-semibold font-body break-all">consult@galaxynamelab.com</p>
+                                            <a href="mailto:consult@galaxynamelab.com" className="block text-base sm:text-lg text-white font-semibold font-body hover:text-amber-300 transition-colors">consult@<wbr />galaxynamelab.com</a>
                                         </div>
                                     </div>
                                 </div>

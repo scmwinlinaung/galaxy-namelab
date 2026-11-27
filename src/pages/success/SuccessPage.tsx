@@ -220,20 +220,25 @@ const SuccessPage: React.FC<SuccessPageProps> = ({ isLoginModalOpen, setIsLoginM
 
         return (
             <motion.div
-                className={`flex flex-col md:flex-row items-center gap-8 md:gap-12 w-full mx-auto ${!imageLeft ? 'md:flex-row-reverse' : ''}`}
+                className={`flex flex-col md:flex-row items-center gap-6 md:gap-12 w-full mx-auto ${!imageLeft ? 'md:flex-row-reverse' : ''}`}
                 variants={fadeUp}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
             >
-                <div className="md:w-1/2">
-                    <img src={imageSrc} />
+                <div className="w-full md:w-1/2">
+                    <img
+                        src={imageSrc}
+                        alt={imageAlt}
+                        loading="lazy"
+                        className="w-full h-auto max-h-[28rem] object-cover object-top rounded-2xl shadow-xl"
+                    />
                     {/* <ImageWithErrorHandling src={imageSrc} alt={imageAlt} /> */}
                 </div>
-                <div className="md:w-1/2">
-                    <h2 className={`text-4xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-800'}`}>{title}</h2>
+                <div className="w-full md:w-1/2">
+                    <h2 className={`text-2xl sm:text-3xl md:text-4xl leading-tight font-bold mb-3 ${isDark ? 'text-white' : 'text-gray-800'}`}>{title}</h2>
                     <div className={`w-20 h-0.5 mb-4 ${isDark ? 'bg-primary-400' : 'bg-indigo-500'}`}></div>
-                    <p className={`leading-relaxed mb-6 ${isDark ? 'text-primary-100' : 'text-gray-600'}`}>{excerpt}</p>
+                    <p className={`text-[15px] md:text-base leading-relaxed md:mb-6 ${isDark ? 'text-primary-100' : 'text-gray-600'}`}>{excerpt}</p>
                 </div>
             </motion.div>
         );
@@ -244,22 +249,22 @@ const SuccessPage: React.FC<SuccessPageProps> = ({ isLoginModalOpen, setIsLoginM
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Hero Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto text-center mb-12 mt-20">
+            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white pt-16 pb-12 md:py-20 px-4 md:px-8">
+                <div className="max-w-6xl mx-auto text-center mb-4 md:mb-12 mt-16 md:mt-20">
                     <motion.div
                         variants={fadeUp}
                         initial="hidden"
                         animate="visible"
                         custom={0.1}
                     >
-                        <div className="flex items-center justify-center gap-4 mb-6">
-                            <FiTrendingUp className="text-5xl text-yellow-400" />
-                            <h1 className="text-4xl md:text-6xl font-extrabold text-primary-100">
+                        <div className="flex items-center justify-center gap-3 md:gap-4 mb-6">
+                            <FiTrendingUp className="shrink-0 text-3xl md:text-5xl text-yellow-400" />
+                            <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold text-primary-100">
                                 {t.title}
                             </h1>
-                            <FiAward className="text-5xl text-yellow-400" />
+                            <FiAward className="shrink-0 text-3xl md:text-5xl text-yellow-400" />
                         </div>
-                        <p className="text-lg text-primary-200 leading-relaxed max-w-3xl mx-auto">
+                        <p className="text-base md:text-lg text-primary-200 leading-relaxed max-w-3xl mx-auto">
                             {t.intro}
                         </p>
                     </motion.div>
@@ -274,8 +279,8 @@ const SuccessPage: React.FC<SuccessPageProps> = ({ isLoginModalOpen, setIsLoginM
                     <section
                         key={person.name}
                         className={dark
-                            ? 'bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-20 px-4 md:px-8'
-                            : 'bg-gray-50 text-gray-800 py-20 px-4 md:px-8'}
+                            ? 'bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white py-12 md:py-20 px-4 md:px-8'
+                            : 'bg-gray-50 text-gray-800 py-12 md:py-20 px-4 md:px-8'}
                     >
                         <div className="max-w-6xl mx-auto space-y-24">
                             <ContentBlock

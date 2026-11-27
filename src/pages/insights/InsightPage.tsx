@@ -239,7 +239,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                 </motion.div>
 
                 {/* Billionaires Grid */}
-                <div className="space-y-16">
+                <div className="space-y-16 px-4 sm:px-6">
                     <div className="max-w-6xl mx-auto">
                         <AnimatePresence>
                             {filteredAndSortedBillionaires.map((person, index) => (
@@ -252,7 +252,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     exit={{ opacity: 0, scale: 0.9 }}
                                     viewport={{ once: true }}
                                     custom={0.5 + index * 0.1}
-                                    className="group mb-16"
+                                    className="group mb-10 md:mb-16"
                                 >
                                     <div className="bg-gray-900/60 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-gray-800/50 hover:shadow-3xl hover:shadow-purple-900/20 transition-all duration-500 hover:-translate-y-1">
                                         {/* Header Section */}
@@ -285,9 +285,9 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     <p className="text-lg md:text-xl text-white/80 mb-6 font-light">{person.entities}</p>
                                                     <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 mb-8">
                                                         <p className="text-xl sm:text-3xl md:text-4xl font-black text-yellow-400 leading-tight">{person.netWorth}</p>
-                                                        <div className="flex items-center gap-3 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
-                                                            <FiStar className="w-6 h-6 text-yellow-400" />
-                                                            <span className="text-sm sm:text-lg font-bold text-white">{person.grade}</span>
+                                                        <div className="flex items-center gap-2 sm:gap-3 bg-white/10 px-3 sm:px-4 py-2 rounded-full backdrop-blur-sm">
+                                                            <FiStar className="w-4 h-4 sm:w-6 sm:h-6 shrink-0 text-yellow-400" />
+                                                            <span className="text-[13px] sm:text-lg font-bold text-white text-left">{person.grade}</span>
                                                         </div>
                                                     </div>
                                                 </div>

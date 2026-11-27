@@ -3,9 +3,13 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
-import { FiStar, FiTrendingUp, FiAlertCircle, FiAward } from 'react-icons/fi';
+import { useSearchParams } from 'react-router-dom';
+import { FiStar, FiTrendingUp, FiAlertCircle, FiAward, FiBriefcase, FiUser, FiHeart, FiBookOpen, FiVideo, FiCoffee, FiSmile } from 'react-icons/fi';
+import type { IconType } from 'react-icons';
 import { useT } from '../../i18n/I18nProvider';
 import { emph, fmt } from '../../i18n/format';
+
+type StoryTab = 'business' | 'personal';
 
 interface SuccessStoriesPageProps {
     isLoginModalOpen: boolean;
@@ -86,7 +90,7 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
 
     return (
         <motion.div 
-            className="bg-primary-900/10 border border-primary-800/50 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-sm relative overflow-hidden group hover:border-primary-600 transition-colors duration-500"
+            className="bg-primary-900/10 border border-primary-800/50 rounded-3xl p-5 sm:p-8 md:p-12 shadow-2xl backdrop-blur-sm relative overflow-hidden group hover:border-primary-600 transition-colors duration-500"
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -95,10 +99,10 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
             {/* Accent line on left */}
             <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-primary-400 to-purple-500" />
 
-            <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-10 items-center`}>
+            <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-6 md:gap-10 items-center`}>
                 {/* Logo Section */}
                 <div className="w-full lg:w-1/3 flex flex-col items-center justify-center">
-                    <div className="aspect-square w-64 bg-white rounded-2xl p-4 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                    <div className="aspect-square w-56 sm:w-64 bg-white rounded-2xl p-4 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
                         {!hasError ? (
                             <img 
                                 src={`/portfolio/${story.logo}`} 
@@ -162,8 +166,110 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
     );
 };
 
+// Personal name stories. Names and ages are not translated; the text for each
+// story is in t.successStories.personal.stories (same order).
+interface PersonalStory {
+    name: string;
+    age: number;
+    icon: IconType;
+    accent: string; // gradient for the icon tile
+}
+
+const personalStories: PersonalStory[] = [
+    { name: 'Mrs. Clara V.', age: 63, icon: FiHeart, accent: 'from-rose-400 to-pink-600' },
+    { name: 'Daniel K.', age: 42, icon: FiBriefcase, accent: 'from-sky-400 to-indigo-600' },
+    { name: 'Leo T.', age: 7, icon: FiBookOpen, accent: 'from-amber-300 to-orange-500' },
+    { name: 'Marcus R. ("KaelVortex")', age: 24, icon: FiVideo, accent: 'from-fuchsia-400 to-purple-600' },
+    { name: 'Nadia S.', age: 35, icon: FiCoffee, accent: 'from-emerald-400 to-teal-600' },
+    { name: 'Noah M.', age: 3, icon: FiSmile, accent: 'from-cyan-300 to-blue-500' },
+    { name: 'Dr. Ethan L.', age: 31, icon: FiAward, accent: 'from-violet-400 to-indigo-600' },
+];
+
+const PersonalStoryCard: React.FC<{ story: PersonalStory; index: number }> = ({ story, index }) => {
+    const t = useT().successStories;
+    const text = t.personal.stories[index];
+    const Icon = story.icon;
+
+    return (
+        <motion.article
+            className="bg-primary-900/10 border border-primary-800/50 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl backdrop-blur-sm relative overflow-hidden group hover:border-primary-600 transition-colors duration-500"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+            <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-primary-400 to-purple-500" />
+
+            {/* Header: icon, number, title, client */}
+            <div className="flex flex-col sm:flex-row sm:items-start gap-5 mb-6">
+                <div className={`shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-gradient-to-br ${story.accent} flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-500`}>
+                    <Icon className="text-white text-2xl md:text-3xl" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 flex-1">
+                    <p className="text-primary-400 font-bold text-xs md:text-sm tracking-widest font-body mb-1">
+                        {String(index + 1).padStart(2, '0')}
+                    </p>
+                    <h3 className="text-xl md:text-2xl lg:text-[1.7rem] font-extrabold text-white leading-snug group-hover:text-primary-300 transition-colors font-display mb-3">
+                        {text?.title}
+                    </h3>
+                    <div className="flex flex-wrap gap-2 items-center">
+                        <span className="inline-flex items-center gap-1.5 bg-primary-500/10 border border-primary-400/30 text-primary-200 text-xs md:text-sm font-semibold px-3 py-1 rounded-full font-body">
+                            <FiUser className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            {story.name}
+                            <span className="text-primary-400/80">·</span>
+                            <span className="whitespace-nowrap">{fmt(t.personal.age, { age: story.age })}</span>
+                        </span>
+                        <span className="bg-purple-500/10 border border-purple-400/30 text-purple-200 text-xs md:text-sm font-medium px-3 py-1 rounded-full font-body">
+                            {text?.role}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Challenge and transformation side by side on wide screens */}
+            <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+                <div className="bg-red-950/10 border border-red-900/30 rounded-2xl p-5 space-y-2">
+                    <h4 className="text-red-400 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-2 font-body">
+                        <FiAlertCircle className="flex-shrink-0" aria-hidden="true" />
+                        <span>{t.challenge}</span>
+                    </h4>
+                    <p className="text-primary-100/90 text-sm md:text-base leading-relaxed font-body">{text?.challenge}</p>
+                </div>
+                <div className="bg-green-950/10 border border-green-900/30 rounded-2xl p-5 space-y-2">
+                    <h4 className="text-green-400 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-2 font-body">
+                        <FiTrendingUp className="flex-shrink-0" aria-hidden="true" />
+                        <span>{t.personal.transformation}</span>
+                    </h4>
+                    <p className="text-primary-100/90 text-sm md:text-base leading-relaxed font-body">{text?.result}</p>
+                </div>
+            </div>
+        </motion.article>
+    );
+};
+
 const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     const t = useT().successStories;
+    // The active tab lives in the URL (?tab=personal) so each tab can be linked to directly.
+    const [searchParams, setSearchParams] = useSearchParams();
+    const tab: StoryTab = searchParams.get('tab') === 'personal' ? 'personal' : 'business';
+    const selectTab = (next: StoryTab) => {
+        const params = new URLSearchParams(searchParams);
+        if (next === 'personal') params.set('tab', 'personal');
+        else params.delete('tab');
+        setSearchParams(params, { replace: true });
+    };
+    const onTabKey = (e: React.KeyboardEvent) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next: StoryTab = tab === 'business' ? 'personal' : 'business';
+            selectTab(next);
+            document.getElementById(`tab-${next}`)?.focus();
+        }
+    };
+    const tabs: { id: StoryTab; label: string; short: string; icon: IconType }[] = [
+        { id: 'business', label: t.tabs.business, short: t.tabs.businessShort, icon: FiBriefcase },
+        { id: 'personal', label: t.tabs.personal, short: t.tabs.personalShort, icon: FiUser },
+    ];
     return (
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
@@ -173,8 +279,8 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
 
                 <div className="relative z-10 container mx-auto px-6 max-w-6xl">
                     {/* Header Section */}
-                    <motion.div 
-                        className="text-center mb-20"
+                    <motion.div
+                        className="text-center mb-10 md:mb-12"
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
@@ -182,32 +288,89 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
                         <div className="inline-flex items-center justify-center p-3 bg-primary-500/10 border border-primary-500/20 rounded-2xl mb-4 text-primary-300">
                             <FiAward className="text-3xl" />
                         </div>
-                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary-50 mb-4 drop-shadow-lg font-display">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary-50 drop-shadow-lg font-display">
                             {emph(t.title, 'text-primary-300')}
                         </h1>
-                        <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-primary-200 mb-6 font-display">
-                            {t.subtitle}
-                        </h2>
-                        <div className="w-24 h-1 bg-primary-400 mx-auto mb-8"></div>
-                        <p className="text-base md:text-lg text-primary-100 max-w-3xl mx-auto leading-relaxed font-body">
-                            {emph(t.intro, 'font-semibold text-primary-300')}
-                        </p>
                     </motion.div>
 
-                    {/* Stories Layout */}
-                    <div className="space-y-16">
-                        {successStories.map((story, index) => {
-                            const isEven = index % 2 === 0;
-                            return (
-                                <SuccessStoryCard 
-                                    key={story.id} 
-                                    story={story} 
-                                    index={index}
-                                    isEven={isEven} 
-                                />
-                            );
-                        })}
+                    {/* Category tabs */}
+                    <div className="flex justify-center mb-12 md:mb-16">
+                        <div
+                            role="tablist"
+                            aria-label={t.tabs.label}
+                            className="grid grid-cols-2 w-full max-w-3xl p-1.5 bg-primary-900/40 border border-primary-700/50 rounded-2xl backdrop-blur-sm shadow-xl"
+                        >
+                            {tabs.map(({ id, label, short, icon: Icon }) => {
+                                const active = tab === id;
+                                return (
+                                    <button
+                                        key={id}
+                                        id={`tab-${id}`}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={active}
+                                        aria-controls={`panel-${id}`}
+                                        tabIndex={active ? 0 : -1}
+                                        onClick={() => selectTab(id)}
+                                        onKeyDown={onTabKey}
+                                        className={`relative flex items-center justify-center gap-2 rounded-xl px-3 sm:px-5 py-3 text-sm md:text-base font-bold font-body transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 ${active ? 'text-primary-950' : 'text-primary-200 hover:text-white'}`}
+                                    >
+                                        {active && (
+                                            <motion.span
+                                                layoutId="story-tab-pill"
+                                                className="absolute inset-0 rounded-xl bg-primary-400 shadow-lg shadow-primary-500/20"
+                                                transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                                            />
+                                        )}
+                                        <Icon className="relative w-4 h-4 shrink-0 hidden sm:block" aria-hidden="true" />
+                                        <span className="relative sm:hidden">{short}</span>
+                                        <span className="relative hidden sm:inline text-center leading-snug">{label}</span>
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
+
+                    {tab === 'business' ? (
+                        <section id="panel-business" role="tabpanel" aria-labelledby="tab-business">
+                            <div className="text-center mb-16 md:mb-20">
+                                <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-primary-200 mb-6 font-display">
+                                    {t.subtitle}
+                                </h2>
+                                <div className="w-24 h-1 bg-primary-400 mx-auto mb-8"></div>
+                                <p className="text-base md:text-lg text-primary-100 max-w-3xl mx-auto leading-relaxed font-body">
+                                    {emph(t.intro, 'font-semibold text-primary-300')}
+                                </p>
+                            </div>
+                            <div className="space-y-16">
+                                {successStories.map((story, index) => (
+                                    <SuccessStoryCard
+                                        key={story.id}
+                                        story={story}
+                                        index={index}
+                                        isEven={index % 2 === 0}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    ) : (
+                        <section id="panel-personal" role="tabpanel" aria-labelledby="tab-personal">
+                            <div className="text-center mb-12 md:mb-16">
+                                <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-primary-200 mb-6 font-display max-w-3xl mx-auto">
+                                    {t.personal.heading}
+                                </h2>
+                                <div className="w-24 h-1 bg-primary-400 mx-auto mb-8"></div>
+                                <p className="text-base md:text-lg text-primary-100 max-w-3xl mx-auto leading-relaxed font-body">
+                                    {t.personal.intro}
+                                </p>
+                            </div>
+                            <div className="space-y-8 md:space-y-10">
+                                {personalStories.map((story, index) => (
+                                    <PersonalStoryCard key={story.name} story={story} index={index} />
+                                ))}
+                            </div>
+                        </section>
+                    )}
 
                     {/* Bottom Section */}
                     <motion.div 
@@ -221,7 +384,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
                             <FiStar className="text-4xl text-primary-300 mx-auto mb-4 animate-pulse" />
                             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 font-display">{t.ctaTitle}</h2>
                             <p className="text-sm md:text-base text-primary-200 mb-8 max-w-2xl mx-auto font-body leading-relaxed">
-                                {t.ctaBody}
+                                {tab === 'personal' ? t.personal.ctaBody : t.ctaBody}
                             </p>
                             <a 
                                 href="/pricing"
