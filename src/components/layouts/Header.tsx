@@ -111,19 +111,27 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
             <nav className="container mx-auto flex justify-between items-center">
 
                 {/* Logo */}
+                {/* Trimmed, right-sized logo (no built-in padding, so it lines up with the
+                    page edge). shrink-0 keeps it from being squashed by the desktop menu. */}
                 <Link
                     to="/"
-                    className="flex items-start hover:opacity-80 transition-opacity duration-300"
+                    aria-label="Galaxy NameLab"
+                    className="flex items-center shrink-0 mr-4 2xl:mr-6 hover:opacity-80 transition-opacity duration-300"
                 >
-                    <img
-                        src="/logo.png"
-                        alt="Galaxy NameLab"
-                        className="h-20 w-auto"
-                    />
+                    <picture>
+                        <source srcSet="/logo-header.webp" type="image/webp" />
+                        <img
+                            src="/logo-header.png"
+                            alt="Galaxy NameLab"
+                            width={437}
+                            height={180}
+                            className="h-12 sm:h-14 w-auto max-w-none"
+                        />
+                    </picture>
                 </Link>
 
                 {/* Desktop Navigation */}
-                <div className="hidden xl:flex items-center space-x-6 text-sm font-semibold tracking-wide uppercase">
+                <div className="hidden xl:flex items-center space-x-5 2xl:space-x-6 text-sm font-semibold tracking-wide uppercase">
                     {navLinks.map((link) => (
                         <NavLink
                             key={link.to}
