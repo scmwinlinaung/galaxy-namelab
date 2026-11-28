@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
 import { useSearchParams } from 'react-router-dom';
-import { FiStar, FiTrendingUp, FiAlertCircle, FiAward, FiBriefcase, FiUser, FiHeart, FiBookOpen, FiVideo, FiCoffee, FiSmile } from 'react-icons/fi';
+import { FiStar, FiTrendingUp, FiAlertCircle, FiAward, FiBriefcase, FiUser, FiHeart, FiBookOpen, FiVideo, FiCoffee, FiSmile, FiShoppingBag, FiUsers, FiShield } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import { useT } from '../../i18n/I18nProvider';
 import { emph, fmt } from '../../i18n/format';
@@ -183,6 +183,9 @@ const personalStories: PersonalStory[] = [
     { name: 'Nadia S.', age: 35, icon: FiCoffee, accent: 'from-emerald-400 to-teal-600' },
     { name: 'Noah M.', age: 3, icon: FiSmile, accent: 'from-cyan-300 to-blue-500' },
     { name: 'Dr. Ethan L.', age: 31, icon: FiAward, accent: 'from-violet-400 to-indigo-600' },
+    { name: 'Jason P.', age: 34, icon: FiShoppingBag, accent: 'from-orange-400 to-red-600' },
+    { name: 'Sophia M.', age: 30, icon: FiUsers, accent: 'from-pink-400 to-rose-600' },
+    { name: 'Victor H.', age: 38, icon: FiShield, accent: 'from-lime-400 to-green-600' },
 ];
 
 const PersonalStoryCard: React.FC<{ story: PersonalStory; index: number }> = ({ story, index }) => {
