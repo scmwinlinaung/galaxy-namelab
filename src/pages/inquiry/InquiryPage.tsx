@@ -15,7 +15,7 @@ import {
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
 import { EmailService } from '@api/services/emailService';
-import { useT } from '../../i18n/I18nProvider';
+import { useI18n } from '../../i18n/I18nProvider';
 import { rich } from '../../i18n/format';
 
 interface InquiryPageProps {
@@ -50,7 +50,8 @@ const fadeUp = {
 
 const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     const [formData, setFormData] = useState<InquiryFormData>(initialFormData);
-    const t = useT().inquiry;
+    const { lang, t: allT } = useI18n();
+    const t = allT.inquiry;
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -74,6 +75,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                 phone: formData.phone,
                 topic: formData.topic,
                 message: formData.message,
+                language: lang,
             });
 
             if (!response.success) {
