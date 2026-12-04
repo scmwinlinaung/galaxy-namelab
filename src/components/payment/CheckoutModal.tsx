@@ -19,6 +19,9 @@ import type { LanguageCode } from '../../i18n/languages';
 import type { Messages } from '../../i18n/locales/en';
 import type { StripeElementLocale } from '@stripe/stripe-js';
 
+// Where customers email their own name ideas (shown in the checkout note).
+const CONSULT_EMAIL = 'consult@galaxynamelab.com';
+
 // Stripe's own locale codes for the payment form.
 const STRIPE_LOCALE: Record<LanguageCode, StripeElementLocale> = {
   en: 'en', th: 'th', 'zh-CN': 'zh', 'zh-TW': 'zh-TW', vi: 'vi', ko: 'ko', ja: 'ja',
@@ -71,6 +74,7 @@ const CheckoutFormFields: React.FC<{
   });
   const [businessInfo, setBusinessInfo] = useState<BusinessInfoForm>({
     fullName: '',
+    gender: '',
     dob: '',
     birthTime: '',
     birthPlace: '',
@@ -193,6 +197,7 @@ const CheckoutFormFields: React.FC<{
           const registerResponse = await AuthService.guestRegister({
             name: businessInfo.fullName,
             email: effectiveEmail,
+            language: lang,
           });
 
           if (registerResponse.success && registerResponse.data) {
@@ -246,6 +251,7 @@ const CheckoutFormFields: React.FC<{
         packageId: selectedPackage._id,
         businessInfo,
         email: userEmail,
+        language: lang,
         isAutoCreated,
         pixel: {
           value: selectedPackage.price?.amount || 0,
@@ -310,7 +316,7 @@ const CheckoutFormFields: React.FC<{
     }
   };
 
-  const handleBusinessInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleBusinessInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setBusinessInfo((prev) => ({ ...prev, [name]: value }));
     if (checkoutState.error) {
@@ -463,6 +469,25 @@ const CheckoutFormFields: React.FC<{
           />
         </div>
 
+        {/* Gender */}
+        <div>
+          <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
+            {t.fields.gender}
+          </label>
+          <select
+            name="gender"
+            value={businessInfo.gender}
+            onChange={handleBusinessInfoChange}
+            disabled={checkoutState.loading}
+            required
+            className={`w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-sm md:text-base cursor-pointer ${businessInfo.gender ? 'text-white' : 'text-primary-400'}`}
+          >
+            <option value="" disabled>{t.fields.genderPlaceholder}</option>
+            <option value="male">{t.fields.genderMale}</option>
+            <option value="female">{t.fields.genderFemale}</option>
+          </select>
+        </div>
+
         {/* Date of Birth */}
         <div>
           <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
@@ -566,9 +591,24 @@ const CheckoutFormFields: React.FC<{
 
         {/* Note */}
         <div className="bg-primary-800/30 border border-primary-700 rounded-xl p-4">
-          <p className="text-xs text-primary-300 leading-relaxed font-body">
-            <strong className="text-purple-400">{t.noteLabel}</strong> {t.noteBody}
-          </p>
+          <p className="text-sm font-semibold text-purple-400 mb-2 font-body">{t.noteTitle}</p>
+          <ul className="space-y-1.5 text-xs text-primary-300 leading-relaxed font-body list-disc pl-4 marker:text-purple-400">
+            {t.noteSteps.map((step) => (
+              <li key={step.title}>
+                <strong className="text-white">{step.title}</strong>{' '}
+                {step.body.split('{email}').map((part, i) => (
+                  <React.Fragment key={i}>
+                    {i > 0 && (
+                      <a href={`mailto:${CONSULT_EMAIL}`} className="text-purple-300 underline hover:text-purple-200">
+                        {CONSULT_EMAIL}
+                      </a>
+                    )}
+                    {part}
+                  </React.Fragment>
+                ))}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

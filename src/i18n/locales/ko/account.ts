@@ -58,6 +58,7 @@ const account: Messages['account'] = {
     orderId: '주문 번호',
     package: '패키지',
     businessName: '이름',
+    genderValues: { male: '남성', female: '여성' },
     paymentDetails: '결제 정보',
     gateway: '결제 수단',
     paymentStatus: '상태',

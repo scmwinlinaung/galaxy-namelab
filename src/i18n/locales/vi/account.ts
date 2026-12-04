@@ -58,6 +58,7 @@ const account: Messages['account'] = {
     orderId: 'Mã đơn hàng',
     package: 'Gói',
     businessName: 'Tên',
+    genderValues: { male: 'Nam', female: 'Nữ' },
     paymentDetails: 'Thông tin thanh toán',
     gateway: 'Cổng thanh toán',
     paymentStatus: 'Trạng thái',

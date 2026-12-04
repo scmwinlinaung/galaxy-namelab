@@ -415,6 +415,9 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50">
                             <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">{t.businessName}</p>
                             <p className="text-white font-medium">{order.businessInfo.fullName}</p>
+                            {order.businessInfo.gender && t.genderValues[order.businessInfo.gender] && (
+                              <p className="text-sm text-primary-300 mt-1">{t.genderValues[order.businessInfo.gender]}</p>
+                            )}
                           </div>
                         </div>
 

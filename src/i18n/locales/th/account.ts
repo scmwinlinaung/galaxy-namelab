@@ -58,6 +58,7 @@ const account: Messages['account'] = {
     orderId: 'รหัสคำสั่งซื้อ',
     package: 'แพ็กเกจ',
     businessName: 'ชื่อ',
+    genderValues: { male: 'ชาย', female: 'หญิง' },
     paymentDetails: 'รายละเอียดการชำระเงิน',
     gateway: 'ช่องทาง',
     paymentStatus: 'สถานะ',

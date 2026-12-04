@@ -22,6 +22,7 @@ export interface CreateOrderRequest {
   packageId: string;
   businessInfo: {
     fullName: string;
+    gender: Gender | '';
     dob: string;
     birthTime: string;
     birthPlace: string;
@@ -32,6 +33,8 @@ export interface CreateOrderRequest {
   paymentDetails: {
     paymentIntentId: string;
   };
+  // Site language, so the server emails the customer in that language.
+  language?: string;
 }
 
 // Step 3: Create Order Response
@@ -42,6 +45,7 @@ export interface CreateOrderResponse {
     package: string;
     businessInfo: {
       fullName: string;
+      gender?: Gender;
       dob: string;
       birthTime: string;
       birthPlace: string;
@@ -61,8 +65,11 @@ export interface CreateOrderResponse {
 }
 
 // Business Info for Order Form
+export type Gender = 'male' | 'female';
+
 export interface BusinessInfoForm {
   fullName: string;
+  gender: Gender | '';
   dob: string;
   birthTime: string;
   birthPlace: string;

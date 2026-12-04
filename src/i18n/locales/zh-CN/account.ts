@@ -58,6 +58,7 @@ const account: Messages['account'] = {
     orderId: '订单编号',
     package: '套餐',
     businessName: '名称',
+    genderValues: { male: '男', female: '女' },
     paymentDetails: '支付信息',
     gateway: '支付渠道',
     paymentStatus: '状态',

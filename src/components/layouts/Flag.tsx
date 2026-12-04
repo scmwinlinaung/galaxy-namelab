@@ -15,6 +15,17 @@ const star = (cx: number, cy: number, r: number, rotateDeg = 0): string => {
     return pts.join(' ');
 };
 
+// A sun with `rays` triangular rays (outer tips at r, valleys at inner).
+const sunRays = (cx: number, cy: number, r: number, inner: number, rays: number): string => {
+    const pts: string[] = [];
+    for (let i = 0; i < rays * 2; i++) {
+        const rad = i % 2 === 0 ? r : inner;
+        const a = ((-90 + (i * 180) / rays) * Math.PI) / 180;
+        pts.push(`${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`);
+    }
+    return pts.join(' ');
+};
+
 // Angle (deg) from a small star to the big star on the China flag, so each
 // small star points at it.
 const towards = (x: number, y: number, tx: number, ty: number) =>
@@ -57,17 +68,13 @@ const FLAGS: Record<LanguageCode, React.ReactNode> = {
         </>
     ),
     'zh-TW': (
-        // Hong Kong flag (Traditional Chinese)
+        // Taiwan flag (Traditional Chinese): blue canton with a 12-ray white sun.
         <>
-            <rect width="30" height="20" fill="#DE2910" />
-            <g transform="translate(15 10)" fill="#fff">
-                {[0, 72, 144, 216, 288].map((a) => (
-                    <g key={a} transform={`rotate(${a})`}>
-                        <path d="M0 0 C -3.2 -1.2 -3.4 -5.6 -0.6 -7 C 0.4 -5.4 1.6 -3.2 0 0 Z" />
-                        <polygon points={star(-1.4, -4.2, 0.45)} fill="#DE2910" />
-                    </g>
-                ))}
-            </g>
+            <rect width="30" height="20" fill="#FE0000" />
+            <rect width="15" height="10" fill="#000095" />
+            <polygon points={sunRays(7.5, 5, 3.75, 2.05, 12)} fill="#fff" />
+            <circle cx="7.5" cy="5" r="2.15" fill="#000095" />
+            <circle cx="7.5" cy="5" r="1.9" fill="#fff" />
         </>
     ),
     vi: (

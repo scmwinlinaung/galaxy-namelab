@@ -4,6 +4,7 @@ import type { PackageTranslation } from './pricing';
 // Business Info
 export interface BusinessInfo {
   fullName: string;
+  gender?: 'male' | 'female';
   dob: string;
   birthTime: string;
   birthPlace: string;

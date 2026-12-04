@@ -10,6 +10,8 @@ export interface PendingOrderPayload {
   packageId: string;
   businessInfo: BusinessInfoForm;
   email: string;
+  // Site language at checkout; the server sends the confirmation email in it.
+  language?: string;
   isAutoCreated: boolean;
   pixel: {
     value: number;
@@ -57,6 +59,7 @@ export const finalizeOrder = async (
     businessInfo: pending.businessInfo,
     name: pending.email?.split('@')[0] || '',
     email: pending.email,
+    language: pending.language,
     // The server sends the order confirmation email itself.
     sendConfirmationEmail: true,
   };

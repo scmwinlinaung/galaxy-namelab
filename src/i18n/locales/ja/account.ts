@@ -58,6 +58,7 @@ const account: Messages['account'] = {
     orderId: '注文番号',
     package: 'プラン',
     businessName: 'お名前',
+    genderValues: { male: '男性', female: '女性' },
     paymentDetails: 'お支払い情報',
     gateway: '決済方法',
     paymentStatus: 'ステータス',

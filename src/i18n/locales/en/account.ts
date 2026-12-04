@@ -56,6 +56,7 @@ const account = {
     orderId: 'Order ID',
     package: 'Package',
     businessName: 'Business Name',
+    genderValues: { male: 'Male', female: 'Female' },
     paymentDetails: 'Payment Details',
     gateway: 'Gateway',
     paymentStatus: 'Status',

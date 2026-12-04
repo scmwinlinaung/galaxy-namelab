@@ -58,6 +58,7 @@ const account: Messages['account'] = {
     orderId: '訂單編號',
     package: '方案',
     businessName: '名稱',
+    genderValues: { male: '男', female: '女' },
     paymentDetails: '付款資訊',
     gateway: '付款管道',
     paymentStatus: '狀態',
