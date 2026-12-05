@@ -13,7 +13,6 @@ const home: Messages['home'] = {
     clashes: '名前が衝突',
     clashItems: ['摩擦', '混乱', '挫折', '停滞'],
     ctaSecondary: '仕組みを見る',
-    ctaNote: 'プランの閲覧にクレジットカードは不要 — 100% 安全なコズミック診断。',
   },
   visitors: {
     caption: 'Galaxy NameLab が運命に触れてきた人の総数',

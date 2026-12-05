@@ -13,7 +13,6 @@ const home: Messages['home'] = {
     clashes: 'Tên xung khắc',
     clashItems: ['Trắc trở', 'Rối ren', 'Thất bại', 'Trì trệ'],
     ctaSecondary: 'Tìm hiểu cách hoạt động',
-    ctaNote: 'Không cần thẻ tín dụng để xem các gói — Thẩm định vũ trụ an toàn 100%.',
   },
   visitors: {
     caption: 'Tổng số người đã được Galaxy NameLab chạm đến vận mệnh',

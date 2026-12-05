@@ -13,7 +13,6 @@ const home: Messages['home'] = {
     clashes: '名字冲突',
     clashItems: ['阻力', '迷茫', '挫折', '停滞'],
     ctaSecondary: '了解运作方式',
-    ctaNote: '浏览套餐无需信用卡 — 100% 安全的宇宙审核。',
   },
   visitors: {
     caption: '命运已被 Galaxy NameLab 触动的总人数',

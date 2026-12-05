@@ -180,9 +180,6 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                                 {t.hero.ctaSecondary}
                             </button>
                         </div>
-                        <p className="text-xs text-primary-300 tracking-wider font-body block opacity-80">
-                            {t.hero.ctaNote}
-                        </p>
                     </motion.div>
                 </div>
             </section>

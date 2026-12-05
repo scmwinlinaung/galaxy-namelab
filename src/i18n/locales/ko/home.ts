@@ -13,7 +13,6 @@ const home: Messages['home'] = {
     clashes: '이름 충돌',
     clashItems: ['마찰', '혼란', '좌절', '정체'],
     ctaSecondary: '작동 방식 알아보기',
-    ctaNote: '패키지를 둘러보는 데 신용카드가 필요하지 않습니다 — 100% 안전한 코스믹 진단.',
   },
   visitors: {
     caption: 'Galaxy NameLab과 함께 운명이 바뀐 사람들의 총 수',

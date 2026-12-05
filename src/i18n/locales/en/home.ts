@@ -12,7 +12,6 @@ const home = {
     clashes: 'Name Clashes',
     clashItems: ['Friction', 'Confusion', 'Setbacks', 'Stagnation'],
     ctaSecondary: 'Learn How It Works',
-    ctaNote: 'No credit card required to explore packages — 100% Secure Cosmic Audit.',
   },
   visitors: {
     caption: 'Total individuals whose destinies have been touched by Galaxy NameLab',
