@@ -12,7 +12,6 @@ const home: Messages['home'] = {
     matchedItems: ['清晰', '自信', '动能', '认可'],
     clashes: '名字冲突',
     clashItems: ['阻力', '迷茫', '挫折', '停滞'],
-    ctaPrimary: '开始契合度扫描',
     ctaSecondary: '了解运作方式',
     ctaNote: '浏览套餐无需信用卡 — 100% 安全的宇宙审核。',
   },

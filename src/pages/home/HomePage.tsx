@@ -171,13 +171,6 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         className="space-y-4"
                     >
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Link
-                                to="/pricing"
-                                className="inline-flex items-center justify-center bg-gradient-to-r from-amber-400 to-orange-500 text-primary-950 font-extrabold text-lg py-4 px-10 rounded-full hover:from-amber-300 hover:to-orange-400 transition-all duration-300 shadow-xl shadow-amber-500/10 hover:shadow-amber-500/30 transform hover:-translate-y-1 font-body w-full sm:w-auto"
-                            >
-                                {t.hero.ctaPrimary} <FiArrowRight className="ml-2 font-extrabold" />
-                            </Link>
-
                             <button
                                 onClick={() => {
                                     document.getElementById('why-alignment-matters')?.scrollIntoView({ behavior: 'smooth' });

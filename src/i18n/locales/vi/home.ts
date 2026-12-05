@@ -12,7 +12,6 @@ const home: Messages['home'] = {
     matchedItems: ['Rõ ràng', 'Tự tin', 'Đà phát triển', 'Được công nhận'],
     clashes: 'Tên xung khắc',
     clashItems: ['Trắc trở', 'Rối ren', 'Thất bại', 'Trì trệ'],
-    ctaPrimary: 'Bắt đầu quét độ hòa hợp',
     ctaSecondary: 'Tìm hiểu cách hoạt động',
     ctaNote: 'Không cần thẻ tín dụng để xem các gói — Thẩm định vũ trụ an toàn 100%.',
   },

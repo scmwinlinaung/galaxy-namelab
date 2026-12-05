@@ -12,7 +12,6 @@ const home: Messages['home'] = {
     matchedItems: ['명확함', '자신감', '추진력', '인정'],
     clashes: '이름 충돌',
     clashItems: ['마찰', '혼란', '좌절', '정체'],
-    ctaPrimary: '조화 스캔 시작하기',
     ctaSecondary: '작동 방식 알아보기',
     ctaNote: '패키지를 둘러보는 데 신용카드가 필요하지 않습니다 — 100% 안전한 코스믹 진단.',
   },

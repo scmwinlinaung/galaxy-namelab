@@ -11,7 +11,6 @@ const home = {
     matchedItems: ['Clarity', 'Confidence', 'Momentum', 'Recognition'],
     clashes: 'Name Clashes',
     clashItems: ['Friction', 'Confusion', 'Setbacks', 'Stagnation'],
-    ctaPrimary: 'Begin Alignment Scan',
     ctaSecondary: 'Learn How It Works',
     ctaNote: 'No credit card required to explore packages — 100% Secure Cosmic Audit.',
   },
