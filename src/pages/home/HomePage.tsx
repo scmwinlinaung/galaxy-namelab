@@ -14,7 +14,6 @@ import {
 
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
-import LanguageFlagBar from '@components/layouts/LanguageFlagBar';
 import Section from '@components/ui/Section';
 import { ANIMATION, ROUTES } from '../../constants';
 import { VisitorService } from '@api/index';
@@ -82,9 +81,6 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                 <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-10 pointer-events-none" />
 
                 <div className="max-w-6xl mx-auto text-center relative z-10">
-                    {/* Phones/tablets: flags so visitors see their language is available */}
-                    <LanguageFlagBar className="mb-6" />
-
                     <motion.div
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-300 text-xs font-semibold uppercase tracking-widest mb-6 font-body"
                         initial={{ opacity: 0, scale: 0.9 }}

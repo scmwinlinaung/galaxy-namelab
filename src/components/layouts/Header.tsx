@@ -226,18 +226,23 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                     )}
                 </div>
 
-                {/* Mobile Menu Button */}
-                <button
-                    onClick={toggleMenu}
-                    className="xl:hidden text-white hover:text-primary-300 transition-colors duration-300"
-                    aria-label={t.common.nav.toggleMenu}
-                >
-                    {isMenuOpen ? (
-                        <FiX className="w-8 h-8" />
-                    ) : (
-                        <FiMenu className="w-8 h-8" />
-                    )}
-                </button>
+                {/* Phones/tablets: current language always visible, next to the menu button */}
+                <div className="xl:hidden flex items-center gap-3">
+                    <LanguageSwitcher variant="compact" onOpen={() => setIsMenuOpen(false)} />
+
+                    {/* Mobile Menu Button */}
+                    <button
+                        onClick={toggleMenu}
+                        className="text-white hover:text-primary-300 transition-colors duration-300"
+                        aria-label={t.common.nav.toggleMenu}
+                    >
+                        {isMenuOpen ? (
+                            <FiX className="w-8 h-8" />
+                        ) : (
+                            <FiMenu className="w-8 h-8" />
+                        )}
+                    </button>
+                </div>
             </nav>
 
             {/* Mobile Navigation Menu */}

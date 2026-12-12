@@ -5,12 +5,15 @@ import { LANGUAGES } from '../../i18n/languages';
 import Flag from './Flag';
 
 interface LanguageSwitcherProps {
-    // 'desktop' = compact pill with dropdown; 'mobile' = full-width list in the mobile menu
-    variant?: 'desktop' | 'mobile';
+    // 'desktop' = flag + code with dropdown (desktop nav);
+    // 'compact' = the same as a bordered, finger-sized pill (phone/tablet top bar);
+    // 'mobile' = full-width list inside the mobile menu
+    variant?: 'desktop' | 'compact' | 'mobile';
     onSelect?: () => void;
+    onOpen?: () => void;
 }
 
-const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop', onSelect }) => {
+const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop', onSelect, onOpen }) => {
     const { choice, setLang, t } = useI18n();
     const [open, setOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
@@ -67,11 +70,16 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
         <div className="relative" ref={ref}>
             <button
                 type="button"
-                onClick={() => setOpen((o) => !o)}
+                onClick={() => {
+                    if (!open) onOpen?.();
+                    setOpen((o) => !o);
+                }}
                 aria-haspopup="listbox"
                 aria-expanded={open}
-                aria-label={t.common.language.label}
-                className="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors duration-300 normal-case"
+                aria-label={`${t.common.language.label}: ${current.label}`}
+                className={variant === 'compact'
+                    ? 'flex items-center gap-1.5 h-10 px-3 rounded-full border border-primary-400/50 bg-primary-900/60 text-sm font-semibold text-white hover:border-primary-300 transition-colors duration-300'
+                    : 'flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors duration-300 normal-case'}
             >
                 <Flag code={current.code} className="w-5 h-[14px]" />
                 <span>{current.short}</span>
