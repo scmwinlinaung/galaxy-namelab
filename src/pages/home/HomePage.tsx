@@ -14,8 +14,9 @@ import {
 
 import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
+import LanguageFlagBar from '@components/layouts/LanguageFlagBar';
 import Section from '@components/ui/Section';
-import { ANIMATION } from '../../constants';
+import { ANIMATION, ROUTES } from '../../constants';
 import { VisitorService } from '@api/index';
 import { useI18n } from '../../i18n/I18nProvider';
 import { fmt, rich } from '../../i18n/format';
@@ -75,12 +76,15 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* SECTION 1: HERO (The Cosmic Hook) */}
-            <section className="relative bg-gradient-to-br from-indigo-950 via-primary-950 to-purple-950 text-white pt-40 pb-24 px-6 md:px-12 overflow-hidden">
+            <section className="relative bg-gradient-to-br from-indigo-950 via-primary-950 to-purple-950 text-white pt-[88px] sm:pt-24 xl:pt-40 pb-24 px-6 md:px-12 overflow-hidden">
                 {/* Space background elements */}
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500 rounded-full mix-blend-screen filter blur-3xl opacity-10 pointer-events-none" />
                 <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-10 pointer-events-none" />
 
                 <div className="max-w-6xl mx-auto text-center relative z-10">
+                    {/* Phones/tablets: flags so visitors see their language is available */}
+                    <LanguageFlagBar className="mb-6" />
+
                     <motion.div
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-300 text-xs font-semibold uppercase tracking-widest mb-6 font-body"
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -171,6 +175,13 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         className="space-y-4"
                     >
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <Link
+                                to={ROUTES.PRICING}
+                                className="inline-flex items-center justify-center gap-2 bg-amber-400/10 border-2 border-amber-400/70 hover:bg-amber-400/20 hover:border-amber-300 text-amber-200 hover:text-amber-100 font-bold text-lg py-4 px-10 rounded-full transition-all duration-300 transform hover:-translate-y-1 font-body w-full sm:w-auto"
+                            >
+                                {t.hero.ctaPricing}
+                                <FiArrowRight aria-hidden="true" />
+                            </Link>
                             <button
                                 onClick={() => {
                                     document.getElementById('why-alignment-matters')?.scrollIntoView({ behavior: 'smooth' });
@@ -311,23 +322,24 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                     </motion.div>
 
                     {/* 8 Value Pillars Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {/* What the report covers (not a sequence, so checkmarks rather than numbers) */}
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
                         {t.blueprint.pillars.map((pillar, index) => (
-                            <motion.div
+                            <motion.li
                                 key={index}
-                                className="bg-primary-900/20 border border-primary-800/60 rounded-2xl p-6 flex flex-col justify-between hover:border-primary-500 transition-colors shadow-xl"
+                                className="bg-primary-900/20 border border-primary-800/60 rounded-2xl px-4 py-4 md:p-6 flex items-start gap-3 md:flex-col md:gap-4 shadow-xl"
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.05 }}
                             >
-                                <div className="text-primary-300 font-extrabold text-2xl mb-4 font-display">0{index + 1}</div>
+                                <FiCheck className="shrink-0 mt-0.5 w-5 h-5 md:w-6 md:h-6 text-primary-300" aria-hidden="true" />
                                 <p className="text-white text-base font-bold font-display leading-snug">
                                     {pillar}
                                 </p>
-                            </motion.div>
+                            </motion.li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
             </Section>
 
@@ -430,7 +442,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         <div className="text-center pt-4">
                             <Link
                                 to="/portfolios"
-                                className="inline-flex items-center text-primary-300 hover:text-primary-100 font-bold tracking-wide text-sm uppercase transition-colors font-body"
+                                className="inline-flex items-center py-3 px-2 text-primary-300 hover:text-primary-100 font-bold tracking-wide text-sm uppercase transition-colors font-body"
                             >
                                 <span>{t.track.viewPortfolios}</span>
                                 <FiArrowRight className="ml-2" />
@@ -462,7 +474,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                             return (
                                 <div key={brand.name} className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:border-primary-400/50 transition-all duration-300 flex flex-col justify-between">
                                     <div>
-                                        <span className="text-primary-600 text-[10px] font-bold tracking-widest uppercase block mb-2 font-body">{story.industry}</span>
+                                        <span className="text-primary-600 text-xs font-semibold block mb-2 font-body">{story.industry}</span>
                                         <h4 className="text-xl md:text-2xl font-extrabold text-gray-900 mb-4 font-display">{brand.name}</h4>
                                         <p className="text-gray-700 text-sm md:text-base leading-relaxed font-body font-light mb-6">
                                             {rich(story.before, { result: <span className="font-bold text-emerald-600">{story.result}</span> })}
@@ -479,7 +491,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                     <div className="text-center">
                         <Link
                             to="/success-stories"
-                            className="inline-flex items-center text-primary-600 hover:text-primary-800 font-bold tracking-wide text-sm uppercase transition-colors font-body"
+                            className="inline-flex items-center py-3 px-2 text-primary-600 hover:text-primary-800 font-bold tracking-wide text-sm uppercase transition-colors font-body"
                         >
                             <span>{t.proven.viewAll}</span>
                             <FiArrowRight className="ml-2" />

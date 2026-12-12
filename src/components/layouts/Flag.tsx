@@ -1,5 +1,5 @@
 import React from 'react';
-import type { LanguageCode } from '../../i18n/languages';
+import type { LocaleChoice } from '../../i18n/languages';
 
 // Small inline SVG flags for the language switcher. Inline SVG (not emoji)
 // so they render the same on Windows, which has no emoji flags.
@@ -31,7 +31,17 @@ const sunRays = (cx: number, cy: number, r: number, inner: number, rays: number)
 const towards = (x: number, y: number, tx: number, ty: number) =>
     (Math.atan2(ty - y, tx - x) * 180) / Math.PI + 90;
 
-const FLAGS: Record<LanguageCode, React.ReactNode> = {
+// One bauhinia petal for the Hong Kong flag, pointing up from the centre
+// (0,0): a curved teardrop with a small red star and a red stamen line.
+const BAUHINIA_PETAL = (
+    <>
+        <path d="M0 0 C-2.9 -0.9 -3.3 -4.9 -0.6 -6.6 C0.3 -7.1 1.4 -6.8 1.3 -5.9 C0.2 -4.6 1.6 -2.4 0 0 Z" fill="#fff" />
+        <path d="M-0.15 -0.6 C-1.2 -2.2 -1.1 -3.4 -0.6 -4.2" stroke="#DE2910" strokeWidth="0.28" fill="none" />
+        <polygon points={star(-0.75, -4.55, 0.75)} fill="#DE2910" />
+    </>
+);
+
+const FLAGS: Record<LocaleChoice, React.ReactNode> = {
     en: (
         <>
             <rect width="30" height="20" fill="#fff" />
@@ -75,6 +85,17 @@ const FLAGS: Record<LanguageCode, React.ReactNode> = {
             <polygon points={sunRays(7.5, 5, 3.75, 2.05, 12)} fill="#fff" />
             <circle cx="7.5" cy="5" r="2.15" fill="#000095" />
             <circle cx="7.5" cy="5" r="1.9" fill="#fff" />
+        </>
+    ),
+    'zh-HK': (
+        // Hong Kong flag: white five-petal bauhinia on red.
+        <>
+            <rect width="30" height="20" fill="#DE2910" />
+            <g transform="translate(15 10)">
+                {[0, 72, 144, 216, 288].map((deg) => (
+                    <g key={deg} transform={`rotate(${deg})`}>{BAUHINIA_PETAL}</g>
+                ))}
+            </g>
         </>
     ),
     vi: (
@@ -121,7 +142,7 @@ const FLAGS: Record<LanguageCode, React.ReactNode> = {
 };
 
 interface FlagProps {
-    code: LanguageCode;
+    code: LocaleChoice;
     className?: string;
 }
 

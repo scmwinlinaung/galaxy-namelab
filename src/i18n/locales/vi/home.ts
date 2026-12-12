@@ -13,9 +13,10 @@ const home: Messages['home'] = {
     clashes: 'Tên xung khắc',
     clashItems: ['Trắc trở', 'Rối ren', 'Thất bại', 'Trì trệ'],
     ctaSecondary: 'Tìm hiểu cách hoạt động',
+    ctaPricing: 'Xem các gói',
   },
   visitors: {
-    caption: 'Tổng số người đã được Galaxy NameLab chạm đến vận mệnh',
+    caption: 'Lượt truy cập trang web Galaxy NameLab',
     live: 'Theo dõi lượt truy cập trực tiếp',
   },
   why: {
@@ -64,11 +65,11 @@ const home: Messages['home'] = {
   },
   track: {
     eyebrow: 'Thành tích',
-    title: '28 năm. Hơn 7.000 cái tên. Kết quả tự nói lên tất cả.',
+    title: '28 năm. Hơn 307.000 cái tên. Kết quả tự nói lên tất cả.',
     stats: [
       { value: '28', label: 'Năm kinh nghiệm' },
-      { value: '7.000+', label: 'Cái tên đã tạo' },
-      { value: '50', label: 'Nghiên cứu điển hình, Đa ngành' },
+      { value: '300.000+', label: 'Tên cá nhân' },
+      { value: '7.000+', label: 'Tên doanh nghiệp' },
     ],
     logosTitle: 'Một số logo đã được hòa hợp một cách chuyên nghiệp:',
     viewPortfolios: 'Xem đủ 50 dự án',

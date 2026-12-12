@@ -249,8 +249,8 @@ const SuccessPage: React.FC<SuccessPageProps> = ({ isLoginModalOpen, setIsLoginM
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Hero Section - Dark background */}
-            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white pt-16 pb-12 md:py-20 px-4 md:px-8">
-                <div className="max-w-6xl mx-auto text-center mb-4 md:mb-12 mt-16 md:mt-20">
+            <section className="bg-gradient-to-b from-primary-700 via-primary-800 to-primary-950 text-white pt-[88px] sm:pt-24 xl:pt-20 pb-12 md:pb-20 px-4 md:px-8">
+                <div className="max-w-6xl mx-auto text-center mb-4 md:mb-12 xl:mt-20">
                     <motion.div
                         variants={fadeUp}
                         initial="hidden"

@@ -125,11 +125,11 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
                 <div className="w-full lg:w-2/3 space-y-6">
                     <div>
                         <div className="flex flex-wrap gap-2 items-center mb-2">
-                            <span className="bg-primary-500/10 border border-primary-400/30 text-primary-300 text-[10px] md:text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest font-body">
+                            <span className="bg-primary-500/10 border border-primary-400/30 text-primary-300 text-xs font-semibold px-3 py-1 rounded-full font-body">
                                 {text?.industry}
                             </span>
                             {story.otherName && (
-                                <span className="bg-purple-500/10 border border-purple-400/30 text-purple-300 text-[10px] md:text-xs font-semibold px-3 py-1 rounded-full italic tracking-wide font-body">
+                                <span className="bg-purple-500/10 border border-purple-400/30 text-purple-300 text-xs font-semibold px-3 py-1 rounded-full italic tracking-wide font-body">
                                     {fmt(t.nameProfile, { name: story.otherName })}
                                 </span>
                             )}
@@ -276,7 +276,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
     return (
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
-            <main className="min-h-screen w-full bg-primary-950 text-primary-50 py-32 relative overflow-hidden">
+            <main className="min-h-screen w-full bg-primary-950 text-primary-50 pt-[88px] sm:pt-24 xl:pt-32 pb-32 relative overflow-hidden">
                 {/* Space Dust / Stars effect */}
                 <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/40 via-primary-950 to-primary-950 pointer-events-none" />
 

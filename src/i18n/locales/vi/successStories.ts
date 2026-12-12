@@ -3,7 +3,7 @@ import type { Messages } from '../en';
 const successStories: Messages['successStories'] = {
   title: 'Câu chuyện **thành công**',
   subtitle: 'Biến tầm nhìn thành những người dẫn đầu ngành: Di sản 28 năm của chúng tôi',
-  intro: 'Đằng sau mỗi tập đoàn khổng lồ là một cái tên được hiệu chỉnh cho vận mệnh. Trong **28 năm** qua, Galaxy NameLab đã giúp hàng nghìn doanh nghiệp vượt qua thị trường bão hòa và đạt tăng trưởng phi thường. Dưới đây là **10 câu chuyện thành công được tuyển chọn** từ hơn 300.000 khách hàng toàn cầu của chúng tôi.',
+  intro: 'Đằng sau mỗi tập đoàn khổng lồ là một cái tên được hiệu chỉnh cho vận mệnh. Trong **28 năm** qua, Galaxy NameLab đã giúp hơn 7.000 doanh nghiệp vượt qua thị trường bão hòa và đạt tăng trưởng phi thường. Dưới đây là **10 câu chuyện thành công được tuyển chọn** từ hơn 307.000 khách hàng toàn cầu của chúng tôi.',
   nameProfile: 'Hồ sơ tên: {name}',
   logoAlt: 'Logo {name}',
   challenge: 'Thách thức',

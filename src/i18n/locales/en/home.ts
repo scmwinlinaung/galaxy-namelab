@@ -12,9 +12,10 @@ const home = {
     clashes: 'Name Clashes',
     clashItems: ['Friction', 'Confusion', 'Setbacks', 'Stagnation'],
     ctaSecondary: 'Learn How It Works',
+    ctaPricing: 'See packages',
   },
   visitors: {
-    caption: 'Total individuals whose destinies have been touched by Galaxy NameLab',
+    caption: 'Visits to the Galaxy NameLab website',
     live: 'Live Traffic Tracking',
   },
   why: {
@@ -64,11 +65,11 @@ const home = {
   },
   track: {
     eyebrow: 'Track record',
-    title: '28 years. 7,000+ names. Results that speak.',
+    title: '28 years. 307,000+ names. Results that speak.',
     stats: [
       { value: '28', label: 'Years of practice' },
-      { value: '7,000+', label: 'Names created' },
-      { value: '50', label: 'Case studies, Multi-industry' },
+      { value: '300,000+', label: 'Personal names' },
+      { value: '7,000+', label: 'Business names' },
     ],
     logosTitle: 'A selection of our professionally aligned logos:',
     viewPortfolios: 'View Full 50 Portfolios',

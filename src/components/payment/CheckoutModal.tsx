@@ -619,12 +619,12 @@ const CheckoutFormFields: React.FC<{
           <FiCreditCard className="text-purple-400" />
           {t.paymentDetails}
           {!isElementsReady && (
-            <span className="ml-2 text-[10px] bg-amber-600/30 text-amber-300 px-2 py-1 rounded-full animate-pulse">
+            <span className="ml-2 text-xs bg-amber-600/30 text-amber-300 px-2 py-1 rounded-full animate-pulse">
               {t.loading}
             </span>
           )}
           {isElementsReady && (
-            <span className="ml-2 text-[10px] bg-green-600/30 text-green-300 px-2 py-1 rounded-full">
+            <span className="ml-2 text-xs bg-green-600/30 text-green-300 px-2 py-1 rounded-full">
               {t.ready}
             </span>
           )}

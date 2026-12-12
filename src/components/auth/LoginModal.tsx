@@ -5,6 +5,8 @@ import { FiUser, FiMail, FiLock, FiEye, FiEyeOff, FiCalendar, FiStar, FiMoon, Fi
 
 import Button from '@components/ui/Button';
 import { ANIMATION, STORAGE_KEYS } from '../../constants';
+import { FcGoogle } from 'react-icons/fc';
+import { FaFacebook } from 'react-icons/fa';
 import { useT } from '../../i18n/I18nProvider';
 import { API_HOST } from '@api/config/host';
 import { hashPassword } from '@api/utils/crypto';
@@ -240,7 +242,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ duration: 0.3 }}
-                            className="w-full max-w-md bg-primary-900/95 backdrop-blur-md rounded-3xl p-8 border border-primary-600/30 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+                            className="w-full max-w-md bg-primary-900/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-600/30 shadow-2xl relative max-h-[90vh] overflow-y-auto"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {/* Close Button */}
@@ -260,9 +262,9 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                 >
                                     <FiSun className="text-3xl sm:text-5xl text-yellow-400" />
                                 </motion.div>
-                                <h1 className="text-2xl sm:text-3xl font-bold text-primary-100 leading-tight">
+                                <h2 className="text-2xl sm:text-3xl font-bold text-primary-100 leading-tight">
                                     {isLogin ? t.welcomeLogin : t.welcomeRegister}
-                                </h1>
+                                </h2>
                                 <motion.div
                                     animate={{ rotate: -360 }}
                                     transition={{ repeat: Infinity, duration: ANIMATION.DURATIONS.SLOW, ease: "linear" }}
@@ -293,6 +295,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                         <input
                                             type="text"
                                             name="name"
+                                            autoComplete="name"
+                                            aria-label={t.namePlaceholder}
                                             value={formData.name}
                                             onChange={handleInputChange}
                                             placeholder={t.namePlaceholder}
@@ -313,6 +317,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     <input
                                         type="email"
                                         name="email"
+                                        autoComplete="email"
+                                        aria-label={t.emailPlaceholder}
                                         value={formData.email}
                                         onChange={handleInputChange}
                                         placeholder={t.emailPlaceholder}
@@ -333,6 +339,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                         <input
                                             type="date"
                                             name="birthdate"
+                                            autoComplete="bday"
+                                            aria-label={t.birthdateLabel}
                                             value={formData.birthdate}
                                             onChange={handleInputChange}
                                             className={`w-full bg-primary-800/50 text-white pl-12 pr-4 py-4 rounded-2xl border-2 focus:outline-none transition-colors duration-300 ${errors.birthdate
@@ -353,6 +361,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     <input
                                         type={showPassword ? 'text' : 'password'}
                                         name="password"
+                                        autoComplete={isLogin ? 'current-password' : 'new-password'}
+                                        aria-label={t.passwordPlaceholder}
                                         value={formData.password}
                                         onChange={handleInputChange}
                                         placeholder={t.passwordPlaceholder}
@@ -364,7 +374,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-primary-300 hover:text-primary-200 transition-colors"
+                                        aria-label={showPassword ? t.hidePassword : t.showPassword}
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-primary-300 hover:text-primary-200 transition-colors"
                                     >
                                         {showPassword ? <FiEyeOff className="text-xl" /> : <FiEye className="text-xl" />}
                                     </button>
@@ -376,13 +387,13 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                 {/* Remember Me & Forgot Password */}
                                 {isLogin && (
                                     <div className="flex items-center justify-between">
-                                        <label className="flex items-center gap-2 text-primary-300 cursor-pointer">
+                                        <label className="flex items-center gap-2 py-2 text-primary-300 cursor-pointer">
                                             <input
                                                 type="checkbox"
                                                 name="rememberMe"
                                                 checked={formData.rememberMe}
                                                 onChange={handleInputChange}
-                                                className="rounded border-primary-600 bg-primary-800/50 focus:ring-2 focus:ring-primary-400"
+                                                className="w-5 h-5 rounded border-primary-600 bg-primary-800/50 accent-primary-400 focus:ring-2 focus:ring-primary-400"
                                             />
                                             <span className="text-sm">{t.rememberMe}</span>
                                         </label>
@@ -440,17 +451,19 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     </div>
                                 </div>
 
-                                <div className="mt-6 grid gap-3">
+                                <div className="mt-6 grid grid-cols-2 gap-3">
                                     <Button
-                                        className="bg-white/10 hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 border border-primary-600/30"
+                                        className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 border border-primary-600/30"
                                         onClick={handleGoogleLogin}
                                     >
+                                        <FcGoogle className="w-5 h-5" aria-hidden="true" />
                                         Google
                                     </Button>
                                     <Button
-                                        className="bg-white/10 hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 border border-primary-600/30"
+                                        className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 border border-primary-600/30"
                                         onClick={handleFacebookLogin}
                                     >
+                                        <FaFacebook className="w-5 h-5 text-[#1877F2]" aria-hidden="true" />
                                         Facebook
                                     </Button>
                                 </div>

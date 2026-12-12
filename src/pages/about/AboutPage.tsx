@@ -36,7 +36,7 @@ const ContactInfoPage: React.FC<ContactInfoPageProps> = ({ isLoginModalOpen, set
     return (
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
-            <main className="min-h-screen w-full bg-primary-950 text-primary-50 py-32">
+            <main className="min-h-screen w-full bg-primary-950 text-primary-50 pt-[88px] sm:pt-24 xl:pt-32 pb-32">
                 {/* Background Overlay */}
                 <div className="absolute inset-0 bg-primary-900/70"></div>
 

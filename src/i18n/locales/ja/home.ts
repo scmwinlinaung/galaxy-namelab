@@ -13,9 +13,10 @@ const home: Messages['home'] = {
     clashes: '名前が衝突',
     clashItems: ['摩擦', '混乱', '挫折', '停滞'],
     ctaSecondary: '仕組みを見る',
+    ctaPricing: 'プランを見る',
   },
   visitors: {
-    caption: 'Galaxy NameLab が運命に触れてきた人の総数',
+    caption: 'Galaxy NameLab ウェブサイトの訪問数',
     live: 'リアルタイム訪問者数',
   },
   why: {
@@ -64,11 +65,11 @@ const home: Messages['home'] = {
   },
   track: {
     eyebrow: '実績',
-    title: '28年。7,000以上の名前。結果がすべてを物語ります。',
+    title: '28年。307,000以上の名前。結果がすべてを物語ります。',
     stats: [
       { value: '28', label: '年の実務経験' },
-      { value: '7,000+', label: '件の名前を創出' },
-      { value: '50', label: '件の多業種ケーススタディ' },
+      { value: '300,000+', label: '件の個人名' },
+      { value: '7,000+', label: '件のビジネス名' },
     ],
     logosTitle: 'プロが調和させたロゴの一部：',
     viewPortfolios: 'ポートフォリオ50件をすべて見る',

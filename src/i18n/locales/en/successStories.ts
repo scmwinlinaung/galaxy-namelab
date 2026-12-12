@@ -2,7 +2,7 @@
 const successStories = {
   title: 'Success **Stories**',
   subtitle: 'Transforming Visions into Industry Leaders: Our 28-Year Legacy',
-  intro: 'Behind every corporate giant is a name calibrated for destiny. Over the past **28 years**, Galaxy NameLab has empowered thousands of businesses to break through market saturation and achieve extraordinary growth. Here are **10 handpicked success stories** from our extensive portfolio of over 300,000 global clients.',
+  intro: 'Behind every corporate giant is a name calibrated for destiny. Over the past **28 years**, Galaxy NameLab has empowered over 7,000 businesses to break through market saturation and achieve extraordinary growth. Here are **10 handpicked success stories** from our extensive portfolio of over 307,000 clients.',
   nameProfile: 'Name Profile: {name}',
   logoAlt: '{name} Logo',
   challenge: 'The Challenge',

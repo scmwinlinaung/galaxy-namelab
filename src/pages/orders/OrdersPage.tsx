@@ -189,7 +189,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
     <PageWrapper>
       <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
-      <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-gradient-to-b from-primary-950 via-primary-900/50 to-primary-950 text-primary-50 overflow-hidden px-4 py-32">
+      <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-gradient-to-b from-primary-950 via-primary-900/50 to-primary-950 text-primary-50 overflow-hidden px-4 pt-[88px] sm:pt-24 xl:pt-32 pb-32">
         {/* Animated Background Blobs */}
         <motion.div
           className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full mix-blend-multiply blur-3xl"
@@ -216,7 +216,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
           initial="hidden"
           animate="visible"
           custom={0.1}
-          className="w-full max-w-5xl mb-12 mt-10 relative z-10"
+          className="w-full max-w-5xl mb-12 xl:mt-10 relative z-10"
         >
           <div className="bg-gradient-to-br from-primary-900/80 via-primary-800/60 to-primary-900/80 backdrop-blur-xl rounded-[2rem] p-10 border border-primary-700/50 shadow-2xl relative overflow-hidden">
             {/* Decorative gradient overlay */}

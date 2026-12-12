@@ -96,7 +96,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
-            <section className="relative w-full min-h-screen flex flex-col items-center justify-start bg-primary-950 text-primary-50 overflow-hidden px-4 md:px-8 py-32">
+            <section className="relative w-full min-h-screen flex flex-col items-center justify-start bg-primary-950 text-primary-50 overflow-hidden px-4 md:px-8 pt-[88px] sm:pt-24 xl:pt-32 pb-32">
                 {/* Decorative Background Blobs */}
                 <motion.div
                     className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply blur-3xl opacity-20"
@@ -109,7 +109,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                     transition={{ repeat: Infinity, duration: 15, ease: 'easeInOut' }}
                 />
 
-                <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-12 mt-10">
+                <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col gap-12 xl:mt-10">
                     
                     {/* Header Intro Card */}
                     <motion.div 
@@ -139,19 +139,19 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                             className="lg:col-span-4"
                         >
                             {/* Contact Details Card */}
-                            <div className="bg-primary-900/30 backdrop-blur-md border border-primary-800/60 p-8 rounded-3xl shadow-xl space-y-6">
+                            <div className="bg-primary-900/30 backdrop-blur-md border border-primary-800/60 p-5 sm:p-8 rounded-3xl shadow-xl space-y-6">
                                 <h3 className="text-2xl font-bold font-display text-white border-b border-primary-800 pb-3 flex items-center gap-3">
                                     <FiCompass className="text-amber-400" /> {t.contactInfo}
                                 </h3>
                                 
                                 <div className="space-y-6">
-                                    <div className="flex items-start gap-4">
-                                        <div className="p-3 bg-primary-800/40 border border-primary-700 rounded-2xl text-amber-400">
+                                    <div className="flex items-center gap-3 sm:gap-4">
+                                        <div className="shrink-0 p-3 bg-primary-800/40 border border-primary-700 rounded-2xl text-amber-400">
                                             <FiMail className="w-6 h-6" />
                                         </div>
                                         <div>
-                                            <p className="text-xs text-primary-400 uppercase tracking-wider font-display font-medium">{t.inboxLabel}</p>
-                                            <a href="mailto:consult@galaxynamelab.com" className="block text-base sm:text-lg text-white font-semibold font-body hover:text-amber-300 transition-colors">consult@<wbr />galaxynamelab.com</a>
+                                            <p className="text-xs text-primary-300 font-body font-medium">{t.inboxLabel}</p>
+                                            <a href="mailto:consult@galaxynamelab.com" className="block py-1 text-[15px] min-[400px]:text-base sm:text-lg text-white font-semibold font-body hover:text-amber-300 transition-colors">consult@<wbr />galaxynamelab.com</a>
                                         </div>
                                     </div>
                                 </div>
@@ -190,12 +190,14 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         {/* Row 1: Full Name & Email */}
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div>
-                                                <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                                <label htmlFor="inquiry-fullName" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
                                                     <FiUser className="text-purple-400" /> {t.fullName}
                                                 </label>
                                                 <input
                                                     type="text"
+                                                    id="inquiry-fullName"
                                                     name="fullName"
+                                                    autoComplete="name"
                                                     value={formData.fullName}
                                                     onChange={handleInputChange}
                                                     placeholder={t.fullNamePlaceholder}
@@ -206,12 +208,14 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             </div>
 
                                             <div>
-                                                <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                                <label htmlFor="inquiry-email" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
                                                     <FiMail className="text-purple-400" /> {t.email}
                                                 </label>
                                                 <input
                                                     type="email"
+                                                    id="inquiry-email"
                                                     name="email"
+                                                    autoComplete="email"
                                                     value={formData.email}
                                                     onChange={handleInputChange}
                                                     placeholder={t.emailPlaceholder}
@@ -225,12 +229,14 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         {/* Row 2: Phone & Subject Dropdown */}
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div>
-                                                <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                                <label htmlFor="inquiry-phone" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
                                                     <FiPhone className="text-purple-400" /> {t.phone}
                                                 </label>
                                                 <input
                                                     type="tel"
+                                                    id="inquiry-phone"
                                                     name="phone"
+                                                    autoComplete="tel"
                                                     value={formData.phone}
                                                     onChange={handleInputChange}
                                                     placeholder={t.phonePlaceholder}
@@ -240,10 +246,11 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             </div>
 
                                             <div>
-                                                <label className="block text-sm font-medium text-primary-300 mb-2 font-body">
+                                                <label htmlFor="inquiry-topic" className="block text-sm font-medium text-primary-300 mb-2 font-body">
                                                     {t.topic}
                                                 </label>
                                                 <select
+                                                    id="inquiry-topic"
                                                     name="topic"
                                                     value={formData.topic}
                                                     onChange={handleInputChange}
@@ -263,10 +270,11 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
 
                                         {/* Message Textarea */}
                                         <div>
-                                            <label className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                            <label htmlFor="inquiry-message" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
                                                 <FiMessageSquare className="text-purple-400" /> {t.message}
                                             </label>
                                             <textarea
+                                                id="inquiry-message"
                                                 name="message"
                                                 value={formData.message}
                                                 onChange={handleInputChange}
@@ -282,7 +290,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         <button
                                             type="submit"
                                             disabled={submitting}
-                                            className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-bold rounded-xl shadow-lg hover:shadow-purple-500/20 disabled:from-primary-800 disabled:to-primary-800 disabled:text-primary-400 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2 font-display text-sm md:text-base cursor-pointer"
+                                            className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-bold rounded-xl shadow-lg hover:shadow-purple-500/20 disabled:from-primary-800 disabled:to-primary-800 disabled:text-primary-400 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2 font-body text-sm md:text-base cursor-pointer"
                                         >
                                             {submitting ? (
                                                 <>

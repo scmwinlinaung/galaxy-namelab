@@ -13,9 +13,10 @@ const home: Messages['home'] = {
     clashes: '名字冲突',
     clashItems: ['阻力', '迷茫', '挫折', '停滞'],
     ctaSecondary: '了解运作方式',
+    ctaPricing: '查看套餐',
   },
   visitors: {
-    caption: '命运已被 Galaxy NameLab 触动的总人数',
+    caption: 'Galaxy NameLab 网站访问次数',
     live: '实时流量追踪',
   },
   why: {
@@ -64,11 +65,11 @@ const home: Messages['home'] = {
   },
   track: {
     eyebrow: '过往成绩',
-    title: '28 年。7,000+ 个名字。用结果说话。',
+    title: '28 年。307,000+ 个名字。用结果说话。',
     stats: [
       { value: '28', label: '年从业经验' },
-      { value: '7,000+', label: '个已创作的名字' },
-      { value: '50', label: '个跨行业案例研究' },
+      { value: '300,000+', label: '个人名字' },
+      { value: '7,000+', label: '企业名字' },
     ],
     logosTitle: '部分经过专业契合调整的标志：',
     viewPortfolios: '查看全部 50 个作品',

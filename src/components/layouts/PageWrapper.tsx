@@ -4,6 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowUp } from 'react-icons/fi';
 import Footer from './Footer';
 import { useT } from '../../i18n/I18nProvider';
+import { ROUTES } from '../../constants';
+
+const SITE_TITLE = 'Galaxy NameLab';
+const HOME_TITLE = 'Galaxy NameLab | Professional Business Naming Service & Numerology';
 
 interface PageWrapperProps {
     children: ReactNode;
@@ -13,6 +17,23 @@ const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
     const { pathname } = useLocation();
     const t = useT();
     const [isVisible, setIsVisible] = useState(false);
+
+    // Browser-tab title for each page, in the visitor's language.
+    useEffect(() => {
+        const n = t.common.nav;
+        const titles: Record<string, string> = {
+            [ROUTES.INSIGHT]: n.insight,
+            [ROUTES.PORTFOLIOS]: n.portfolios,
+            [ROUTES.SUCCESS_STORIES]: n.successStories,
+            [ROUTES.PRICING]: n.pricing,
+            [ROUTES.FAQ]: n.faq,
+            [ROUTES.ABOUT]: n.about,
+            [ROUTES.INQUIRY]: n.inquiry,
+            [ROUTES.ORDERS]: n.myOrders,
+        };
+        const page = titles[pathname.replace(/\/+$/, '')];
+        document.title = page ? `${page} | ${SITE_TITLE}` : HOME_TITLE;
+    }, [pathname, t]);
 
     // Scroll back to top instantly whenever the route/pathname changes
     useEffect(() => {

@@ -3,7 +3,7 @@ import type { Messages } from '../en';
 const successStories: Messages['successStories'] = {
   title: '성공 **사례**',
   subtitle: '비전을 업계 리더로: 28년의 유산',
-  intro: '모든 거대 기업의 뒤에는 운명에 맞춰 보정된 이름이 있습니다. 지난 **28년** 동안 Galaxy NameLab은 수천 개의 기업이 포화된 시장을 돌파하고 놀라운 성장을 이루도록 도왔습니다. 전 세계 30만 명 이상의 고객 가운데 **엄선한 10가지 성공 사례**를 소개합니다.',
+  intro: '모든 거대 기업의 뒤에는 운명에 맞춰 보정된 이름이 있습니다. 지난 **28년** 동안 Galaxy NameLab은 7,000개 이상의 기업이 포화된 시장을 돌파하고 놀라운 성장을 이루도록 도왔습니다. 전 세계 30만 7천 명 이상의 고객 가운데 **엄선한 10가지 성공 사례**를 소개합니다.',
   nameProfile: '이름 프로필: {name}',
   logoAlt: '{name} 로고',
   challenge: '도전 과제',

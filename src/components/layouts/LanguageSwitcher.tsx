@@ -11,10 +11,10 @@ interface LanguageSwitcherProps {
 }
 
 const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop', onSelect }) => {
-    const { lang, setLang, t } = useI18n();
+    const { choice, setLang, t } = useI18n();
     const [open, setOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
-    const current = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
+    const current = LANGUAGES.find((l) => l.code === choice) || LANGUAGES[0];
 
     useEffect(() => {
         if (!open) return;
@@ -49,7 +49,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                             type="button"
                             lang={l.code}
                             onClick={() => choose(l.code)}
-                            className={`flex items-center gap-1.5 min-[360px]:gap-2 px-1.5 min-[360px]:px-2.5 py-2 rounded-lg text-left text-sm min-[360px]:text-[15px] whitespace-nowrap transition-colors duration-300 ${l.code === lang
+                            className={`flex items-center gap-1.5 min-[360px]:gap-2 px-1.5 min-[360px]:px-2.5 py-2 rounded-lg text-left text-sm min-[360px]:text-[15px] whitespace-nowrap transition-colors duration-300 ${l.code === choice
                                 ? 'text-primary-400 bg-primary-800/50 font-semibold'
                                 : 'text-white hover:text-primary-300 hover:bg-primary-800/30'
                                 }`}
@@ -84,12 +84,12 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                     className="absolute right-0 mt-3 w-48 py-2 bg-primary-900/98 backdrop-blur-xl rounded-xl border border-primary-500/40 shadow-2xl normal-case tracking-normal z-50"
                 >
                     {LANGUAGES.map((l) => (
-                        <li key={l.code} role="option" aria-selected={l.code === lang}>
+                        <li key={l.code} role="option" aria-selected={l.code === choice}>
                             <button
                                 type="button"
                                 lang={l.code}
                                 onClick={() => choose(l.code)}
-                                className={`w-full flex items-center justify-between px-4 py-2 text-sm font-medium transition-colors ${l.code === lang
+                                className={`w-full flex items-center justify-between px-4 py-2 text-sm font-medium transition-colors ${l.code === choice
                                     ? 'text-primary-300 bg-primary-800/50'
                                     : 'text-white hover:bg-primary-800/40'
                                     }`}
@@ -98,7 +98,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                                     <Flag code={l.code} className="w-6 h-4" />
                                     {l.label}
                                 </span>
-                                {l.code === lang && <FiCheck className="w-4 h-4" />}
+                                {l.code === choice && <FiCheck className="w-4 h-4" />}
                             </button>
                         </li>
                     ))}

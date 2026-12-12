@@ -1,7 +1,7 @@
 // src/pages/pricing/PricingPage.tsx
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiStar, FiCheck, FiPackage, FiZap, FiGift, FiShield, FiTrendingUp, FiAward, FiAlertTriangle } from 'react-icons/fi';
+import { FiStar, FiPackage, FiGift, FiShield, FiAlertTriangle } from 'react-icons/fi';
 import { MdWorkspacePremium } from 'react-icons/md';
 
 import PageWrapper from '@components/layouts/PageWrapper';
@@ -85,6 +85,22 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
         setSelectedPackage(null);
     };
 
+    // Placeholder outcomes stored in the database mean "no outcome".
+    const hasOutcome = (outcome?: string) =>
+        !!outcome && !/^There is no Expected Outcome/i.test(outcome.trim());
+
+    // "1 submission", "Unlimited submissions · 90 days", ...
+    const submissionSummary = (policy: Package['submissionPolicy']) => {
+        const parts: string[] = [];
+        const total = policy.totalSubmissions;
+        if (total === 'UNLIMITED') parts.push(tp.unlimitedSubmissions);
+        else if (total !== undefined && Number(total) > 0) {
+            parts.push(fmt(Number(total) > 1 ? tp.submissionMany : tp.submissionOne, { count: total }));
+        }
+        if ((policy.submissionWindowDays ?? 0) > 0) parts.push(fmt(tp.days, { count: policy.submissionWindowDays ?? 0 }));
+        return parts.join(' · ');
+    };
+
     // Sort packages by displayOrder
     const sortedPackages = [...packages].sort((a, b) => a.displayOrder - b.displayOrder);
 
@@ -117,7 +133,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Hero Section - Beautiful Dark Cosmic Design */}
-            <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-primary-950 text-primary-50 overflow-hidden px-4 py-32">
+            <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-primary-950 text-primary-50 overflow-hidden px-4 pt-[88px] sm:pt-24 xl:pt-32 pb-32">
                 {/* Background Blobs - Updated for dark theme */}
                 <motion.div
                     className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply blur-3xl opacity-20"
@@ -136,14 +152,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     initial="hidden"
                     animate="visible"
                     custom={0.1}
-                    className="w-full max-w-5xl mb-12 mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-800 shadow-2xl"
+                    className="w-full max-w-5xl mb-12 xl:mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-800 shadow-2xl"
                 >
-                    <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 font-display">
+                    <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
                         {tp.title}
                     </h1>
-                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-white font-display">
+                    <p className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-white font-display">
                         {tp.subtitle}
-                    </h2>
+                    </p>
                     <p className="text-base md:text-lg lg:text-xl text-white leading-relaxed max-w-4xl mx-auto font-body">
                         {tp.intro}
                     </p>
@@ -168,6 +184,45 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     {/* Content State */}
                     {!loading && !error && packages.length > 0 && (
                         <>
+                            {/* How It Works: first, so visitors know the process before choosing */}
+                            <section aria-labelledby="how-it-works" className="max-w-6xl mx-auto mb-12 text-left">
+                                <h2 id="how-it-works" className="text-2xl md:text-3xl font-bold text-center text-primary-50 mb-6">
+                                    {tp.howItWorks.title}
+                                </h2>
+                                <ol className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6">
+                                    {tp.howItWorks.steps.map((step, i) => (
+                                        <li key={i} className="flex gap-4 bg-purple-900/30 rounded-2xl p-4 md:p-6 border border-purple-700/50">
+                                            <span className="shrink-0 w-9 h-9 rounded-full bg-amber-500/15 border border-amber-500/50 text-amber-400 font-bold flex items-center justify-center" aria-hidden="true">
+                                                {i + 1}
+                                            </span>
+                                            <div>
+                                                <h3 className="text-lg font-bold text-primary-50 mb-1">{step.title}</h3>
+                                                <p className="text-primary-100 text-sm leading-relaxed">{step.text}</p>
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ol>
+                            </section>
+
+                            {/* Jump between plan groups (the page is long on phones) */}
+                            {sortedCategoryEntries.length > 1 && (
+                                <nav aria-label={tp.title} className="sticky top-2 z-20 flex justify-center gap-2 mb-10">
+                                    {sortedCategoryEntries.map(([category, { name }]) => (
+                                        <a
+                                            key={category}
+                                            href={`#plans-${category.toLowerCase()}`}
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                document.getElementById(`plans-${category.toLowerCase()}`)?.scrollIntoView({ behavior: 'smooth' });
+                                            }}
+                                            className="px-4 py-2.5 rounded-full text-sm font-semibold bg-primary-900/90 backdrop-blur border border-primary-600/60 text-primary-100 hover:text-white hover:border-amber-400/70 transition-colors"
+                                        >
+                                            {name}
+                                        </a>
+                                    ))}
+                                </nav>
+                            )}
+
                             {/* Dynamic Category Rendering */}
                             {sortedCategoryEntries.map(([category, { name: categoryName, items: categoryPackages }], categoryIndex) => (
                                 <motion.div
@@ -176,13 +231,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     initial="hidden"
                                     animate="visible"
                                     custom={0.2 + categoryIndex * 0.3}
-                                    className="mb-20"
+                                    id={`plans-${category.toLowerCase()}`}
+                                    className="mb-20 scroll-mt-20"
                                 >
                                     <div className="text-center mb-12">
-                                        <h3 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-amber-600 mb-10">
+                                        <h2 className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 mb-6 md:mb-10">
                                             {categoryName}
-                                        </h3>
-                                        <p className="text-xl text-white max-w-4xl mx-auto leading-relaxed font-light">
+                                        </h2>
+                                        <p className="text-lg md:text-xl text-white max-w-4xl mx-auto leading-relaxed font-light">
                                             {category === 'BUSINESS'
                                                 ? tp.categoryIntro.BUSINESS
                                                 : category === 'PERSONAL'
@@ -209,7 +265,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             >
                                                 {pkg.plan?.isPopular && (
                                                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
-                                                        <span className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg animate-pulse">
+                                                        <span className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 px-6 py-2 rounded-full text-sm font-bold shadow-lg">
                                                             {tp.mostPopular}
                                                         </span>
                                                     </div>
@@ -230,13 +286,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     <div className="relative text-center mb-6">
                                                         {pkg.plan?.isPopular && (
                                                             <div className="flex justify-center mb-4">
-                                                                <MdWorkspacePremium className="text-amber-600 text-3xl animate-pulse drop-shadow-lg" />
+                                                                <MdWorkspacePremium className="text-amber-500 text-3xl drop-shadow-lg" aria-hidden="true" />
                                                             </div>
                                                         )}
-                                                        <h5 className="font-bold text-primary-50 mb-3 text-2xl">{pkg.plan?.name || tp.packageFallback}</h5>
-                                                        {pkg.path?.name && (
+                                                        <h3 className="font-bold text-primary-50 mb-3 text-2xl">{pkg.plan?.name || tp.packageFallback}</h3>
+                                                        {(pkg.path?.description || pkg.path?.name) && (
                                                             <div className="text-amber-400 font-medium text-sm mb-2">
-                                                                {pkg.path.name}
+                                                                {pkg.path.description || pkg.path.name}
                                                             </div>
                                                         )}
                                                         {(pkg.price?.discountPercentage ?? 0) > 0 && (pkg.price?.originalAmount ?? 0) > 0 && (
@@ -257,273 +313,57 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         </div>
                                                     </div>
 
-                                                    {/* Deliverables Info */}
-                                                    {pkg.deliverables?.generatedNames > 0 && (
-                                                        <div className="relative bg-green-900/30 backdrop-blur-sm rounded-2xl p-4 mb-6 border border-green-700/50">
-                                                            <div className="flex items-center justify-center gap-2 mb-2">
-                                                                <FiStar className="text-green-400" />
-                                                                <span className="text-green-400 font-semibold text-base">{tp.generatedNames}</span>
-                                                            </div>
-                                                            <div className="text-center">
-                                                                <span className="text-2xl font-bold text-white">{pkg.deliverables.generatedNames}</span>
-                                                                <span className="text-green-300 font-medium ml-2">{tp.expertCraftedNamesUnit}</span>
-                                                            </div>
-                                                        </div>
-                                                    )}
-
-                                                    {/* Enhanced Submission Info with better styling */}
-                                                    {(pkg.submissionPolicy && (
-                                                        (pkg.submissionPolicy.totalSubmissions !== undefined && pkg.submissionPolicy.totalSubmissions !== 0) ||
-                                                        (pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission !== 0)
-                                                    )) && (
-                                                            <div className="relative bg-purple-900/30 backdrop-blur-sm rounded-2xl p-4 mb-6 border border-purple-700/50">
-                                                                <div className="flex items-center justify-center gap-2 mb-2">
-                                                                    <FiPackage className="text-amber-400" />
-                                                                    <span className="text-amber-400 font-semibold text-base">{tp.submissionDetails}</span>
-                                                                </div>
-                                                                <div className="space-y-2">
-                                                                    {/* Total Submissions */}
-                                                                    {pkg.submissionPolicy.totalSubmissions !== undefined && pkg.submissionPolicy.totalSubmissions !== 0 && (
-                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
-                                                                            <span className="font-medium text-white">{tp.submissions}</span>
-                                                                            <span className={`ml-2 px-3 py-1 rounded-full font-semibold text-base whitespace-nowrap ${pkg.submissionPolicy.totalSubmissions === 'UNLIMITED'
-                                                                                ? 'bg-green-800/50 text-green-300'
-                                                                                : 'bg-blue-800/50 text-blue-300'
-                                                                                }`}>
-                                                                                {pkg.submissionPolicy.totalSubmissions === 'UNLIMITED'
-                                                                                    ? tp.unlimitedSubmissions
-                                                                                    : fmt(parseInt(pkg.submissionPolicy.totalSubmissions.toString()) > 1 ? tp.submissionMany : tp.submissionOne, { count: pkg.submissionPolicy.totalSubmissions })
-                                                                                }
-                                                                            </span>
-                                                                        </div>
-                                                                    )}
-                                                                    {/* Max Names Per Submission */}
-                                                                    {pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission !== 0 && pkg.submissionPolicy.maxNamesPerSubmission !== 'UNLIMITED' && (
-                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
-                                                                            <span className="font-medium text-white">{tp.limit}</span>
-                                                                            <span className="ml-2 px-3 py-1 bg-amber-800/50 rounded-full whitespace-nowrap text-amber-300 font-semibold text-base">
-                                                                                {fmt(tp.namesCount, { count: pkg.submissionPolicy.maxNamesPerSubmission })}
-                                                                            </span>
-                                                                        </div>
-                                                                    )}
-                                                                    {pkg.submissionPolicy.maxNamesPerSubmission === 'UNLIMITED' && (
-                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
-                                                                            <span className="font-medium text-white">{tp.limit}</span>
-                                                                            <span className="ml-2 px-3 py-1 bg-green-800/50 rounded-full whitespace-nowrap text-green-300 font-semibold text-base">
-                                                                                {tp.unlimitedNames}
-                                                                            </span>
-                                                                        </div>
-                                                                    )}
-                                                                    {(pkg.submissionPolicy.submissionWindowDays ?? 0) > 0 && (
-                                                                        <div className="flex flex-wrap items-center justify-center gap-y-1 text-white text-base">
-                                                                            <span className="font-medium text-white">{tp.duration}</span>
-                                                                            <span className="ml-2 px-3 py-1 bg-purple-800/50 rounded-full whitespace-nowrap text-white text-base">
-                                                                                {fmt(tp.days, { count: pkg.submissionPolicy.submissionWindowDays ?? 0 })}
-                                                                            </span>
-                                                                        </div>
-                                                                    )}
-                                                                </div>
-                                                            </div>
-                                                        )}
-
-                                                    {/* Enhanced Package Description */}
                                                     {pkg.description && (
-                                                        <div className="relative bg-amber-900/30 backdrop-blur-sm rounded-2xl p-4 mb-6 border border-amber-700/50">
-                                                            <div className="flex items-start gap-3">
-                                                                <FiZap className="text-amber-400 mt-1 flex-shrink-0" size={16} />
-                                                                <p className="text-white text-sm leading-relaxed text-left">
-                                                                    {pkg.description}
-                                                                </p>
-                                                            </div>
-                                                        </div>
+                                                        <p className="relative text-primary-100 text-sm leading-relaxed text-center mb-6">
+                                                            {pkg.description}
+                                                        </p>
                                                     )}
 
-                                                    {/* Enhanced Package Features with beautiful styling */}
-                                                    <div className="space-y-4 flex-grow text-left">
-                                                        {/* Business Naming Solutions Features */}
+                                                    {/* What the plan includes: one list, each fact once */}
+                                                    <dl className="relative flex-grow text-left divide-y divide-primary-700/40 border-y border-primary-700/40">
+                                                        {pkg.deliverables?.generatedNames > 0 && (
+                                                            <div className="flex gap-3 py-3">
+                                                                <FiGift className="mt-0.5 shrink-0 text-green-400" aria-hidden="true" />
+                                                                <div>
+                                                                    <dt className="text-xs font-semibold text-primary-300">{tp.fromGalaxy}</dt>
+                                                                    <dd className="text-white text-sm mt-0.5">
+                                                                        {rich(tp.receiveExpertCrafted, { count: <span className="text-green-400 font-semibold">{pkg.deliverables.generatedNames}</span> })}
+                                                                    </dd>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        {pkg.submissionPolicy && (
+                                                            <div className="flex gap-3 py-3">
+                                                                <FiPackage className="mt-0.5 shrink-0 text-blue-400" aria-hidden="true" />
+                                                                <div>
+                                                                    <dt className="text-xs font-semibold text-primary-300">{tp.fromYou}</dt>
+                                                                    <dd className="text-white text-sm mt-0.5">
+                                                                        {typeof pkg.submissionPolicy.maxNamesPerSubmission === 'number' && pkg.submissionPolicy.maxNamesPerSubmission > 0
+                                                                            ? fmt(tp.submitIdeas, { count: pkg.submissionPolicy.maxNamesPerSubmission })
+                                                                            : tp.submitUnlimitedIdeas}
+                                                                        {submissionSummary(pkg.submissionPolicy) && (
+                                                                            <span className="block text-primary-300 mt-0.5">{submissionSummary(pkg.submissionPolicy)}</span>
+                                                                        )}
+                                                                    </dd>
+                                                                </div>
+                                                            </div>
+                                                        )}
+                                                        {hasOutcome(pkg.expectedOutcome) && (
+                                                            <div className="flex gap-3 py-3">
+                                                                <FiStar className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+                                                                <div>
+                                                                    <dt className="text-xs font-semibold text-primary-300">{tp.totalResult}</dt>
+                                                                    <dd className="text-white text-sm mt-0.5">{pkg.expectedOutcome}</dd>
+                                                                </div>
+                                                            </div>
+                                                        )}
                                                         {category === 'BUSINESS' && (
-                                                            <div className="space-y-3">
-                                                                {/* Generated Names Display */}
-                                                                {pkg.deliverables?.generatedNames > 0 && (
-                                                                    <div className="relative bg-green-900/30 backdrop-blur-sm rounded-xl p-4 border border-green-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-green-800 to-emerald-800 rounded-lg flex items-center justify-center border border-green-600/50">
-                                                                                <FiStar className="text-green-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.expertCraftedNames}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {rich(tp.receiveCurated, { count: <span className="text-green-400 font-semibold">{pkg.deliverables.generatedNames}</span> })}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-
-                                                                {/* Path Information */}
-                                                                {pkg.path?.description && (
-                                                                    <div className="relative bg-purple-900/30 backdrop-blur-sm rounded-xl p-4 border border-purple-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-purple-800 to-indigo-800 rounded-lg flex items-center justify-center border border-purple-600/50">
-                                                                                <FiAward className="text-purple-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.serviceType}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {pkg.path.description}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-
-                                                                {/* Enhanced collaborative features */}
-                                                                {pkg.submissionPolicy && pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission !== 'UNLIMITED' && typeof pkg.submissionPolicy.maxNamesPerSubmission === 'number' && pkg.submissionPolicy.maxNamesPerSubmission > 0 && (
-                                                                    <div className="relative bg-blue-900/30 backdrop-blur-sm rounded-xl p-4 border border-blue-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-blue-800 to-purple-800 rounded-lg flex items-center justify-center border border-blue-600/50">
-                                                                                <FiPackage className="text-blue-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.yourCreativeInput}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {rich(tp.submitUpTo, { count: <span className="text-purple-400 font-semibold">{pkg.submissionPolicy.maxNamesPerSubmission}</span> })}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-                                                                {pkg.submissionPolicy && pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission === 'UNLIMITED' && (
-                                                                    <div className="relative bg-blue-900/30 backdrop-blur-sm rounded-xl p-4 border border-blue-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-blue-800 to-purple-800 rounded-lg flex items-center justify-center border border-blue-600/50">
-                                                                                <FiPackage className="text-blue-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.yourCreativeInput}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {rich(tp.submitUnlimited, { unlimited: <span className="text-green-400 font-semibold">{tp.unlimitedWord}</span> })}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-
-                                                                {/* Enhanced expected outcome */}
-                                                                {pkg.expectedOutcome && pkg.expectedOutcome !== 'There is no Expected Outcome for this plan. ' && pkg.expectedOutcome !== 'There is no Expected Outcome' && (
-                                                                    <div className="relative bg-green-900/30 backdrop-blur-sm rounded-xl p-4 border border-green-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-green-800 to-emerald-800 rounded-lg flex items-center justify-center border border-green-600/50">
-                                                                                <FiTrendingUp className="text-green-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.expectedResults}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {pkg.expectedOutcome}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-
-                                                                {/* Enhanced verification features */}
-                                                                <div className="space-y-2">
-                                                                    <div className="flex items-center gap-3 bg-amber-900/30 backdrop-blur-sm rounded-xl p-4 border border-amber-700/50">
-                                                                        <FiShield className="text-amber-400 flex-shrink-0" size={18} />
-                                                                        <div>
-
-                                                                            <p className="text-white text-sm mt-1">
-                                                                                {tp.validatedPrinciples}
-                                                                            </p>
-                                                                        </div>
-                                                                    </div>
-
-
-                                                                </div>
+                                                            <div className="flex gap-3 py-3">
+                                                                <FiShield className="mt-0.5 shrink-0 text-amber-400" aria-hidden="true" />
+                                                                <dd className="text-white text-sm">{tp.validatedPrinciples}</dd>
                                                             </div>
                                                         )}
-
-                                                        {/* Enhanced Personal & Nickname Solutions Features */}
-                                                        {category === 'PERSONAL' && (
-                                                            <div className="space-y-3">
-                                                                {/* Expert-Crafted Names */}
-                                                                {pkg.deliverables?.generatedNames > 0 && (
-                                                                    <div className="relative bg-purple-900/30 backdrop-blur-sm rounded-xl p-4 border border-purple-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-purple-800 to-pink-800 rounded-lg flex items-center justify-center border border-purple-600/50">
-                                                                                <FiGift className="text-purple-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.fromGalaxy}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {rich(tp.receiveExpertCrafted, { count: <span className="text-purple-400 font-semibold">{pkg.deliverables.generatedNames}</span> })}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-
-                                                                {/* Path Information */}
-                                                                {pkg.path?.description && (
-                                                                    <div className="relative bg-indigo-900/30 backdrop-blur-sm rounded-xl p-4 border border-indigo-700/50">
-                                                                        <div className="flex items-center gap-3">
-                                                                            <div className="w-10 h-10 bg-gradient-to-br from-indigo-800 to-purple-800 rounded-lg flex items-center justify-center border border-indigo-600/50">
-                                                                                <FiAward className="text-indigo-400" />
-                                                                            </div>
-                                                                            <div>
-                                                                                <span className="text-primary-50 font-semibold text-sm">{tp.serviceType}</span>
-                                                                                <p className="text-white text-sm mt-1">
-                                                                                    {pkg.path.description}
-                                                                                </p>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                )}
-
-                                                                <div className="relative bg-blue-900/30 backdrop-blur-sm rounded-xl p-4 border border-blue-700/50">
-                                                                    <div className="flex items-center gap-3">
-                                                                        <div className="w-10 h-10 bg-gradient-to-br from-blue-800 to-cyan-800 rounded-lg flex items-center justify-center border border-blue-600/50">
-                                                                            <FiPackage className="text-blue-400" />
-                                                                        </div>
-                                                                        <div>
-                                                                            <span className="text-primary-50 font-semibold text-sm">{tp.fromYou}</span>
-                                                                            <p className="text-white text-sm mt-1">
-                                                                                {pkg.submissionPolicy && pkg.submissionPolicy.maxNamesPerSubmission !== undefined && pkg.submissionPolicy.maxNamesPerSubmission !== 'UNLIMITED' && typeof pkg.submissionPolicy.maxNamesPerSubmission === 'number' && pkg.submissionPolicy.maxNamesPerSubmission > 0
-                                                                                    ? fmt(tp.submitIdeas, { count: pkg.submissionPolicy.maxNamesPerSubmission })
-                                                                                    : tp.submitUnlimitedIdeas
-                                                                                }
-                                                                                {pkg.expectedOutcome && <span className="block text-amber-400 font-medium mt-1">{fmt(tp.expected, { outcome: pkg.expectedOutcome })}</span>}
-                                                                            </p>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-
-                                                                <div className="relative bg-amber-900/30 backdrop-blur-sm rounded-xl p-4 border border-amber-700/50">
-                                                                    <div className="flex items-center gap-3">
-                                                                        <div className="w-10 h-10 bg-gradient-to-br from-amber-800 to-yellow-800 rounded-lg flex items-center justify-center border border-amber-600/50">
-                                                                            <FiStar className="text-amber-400" />
-                                                                        </div>
-                                                                        <div>
-                                                                            <span className="text-primary-50 font-semibold text-sm">{tp.totalResult}</span>
-                                                                            <p className="text-white text-sm mt-1">{pkg.expectedOutcome || tp.completeAnalysis}</p>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        )}
-
-                                                        {/* Default Features for other categories */}
-                                                        {category !== 'BUSINESS' && category !== 'PERSONAL' && (
-                                                            <>
-                                                                {pkg.expectedOutcome && (
-                                                                    <div className="flex items-center text-primary-50">
-                                                                        <FiCheck className="text-purple-400 mr-3 flex-shrink-0" size={18} />
-                                                                        <span className="text-white">{pkg.expectedOutcome}</span>
-                                                                    </div>
-                                                                )}
-                                                            </>
-                                                        )}
-                                                    </div>
+                                                    </dl>
 
                                                     {/* Enhanced Button Container - Always at bottom */}
                                                     <div className="mt-8 relative z-10">
@@ -551,72 +391,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                 </motion.div>
                             ))}
 
-                            {/* How It Works Section */}
-                            <div className="text-center w-full ">
-                                <motion.div
-                                    variants={fadeUp}
-                                    initial="hidden"
-                                    animate="visible"
-                                    custom={2.0}
-                                    className="mb-8"
-                                >
-                                    <h3 className="text-4xl font-bold text-primary-50 mb-8 bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 bg-clip-text text-transparent">
-                                        {tp.howItWorks.title}
-                                    </h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                        {/* Step 1 */}
-                                        <motion.div
-                                            variants={fadeUp}
-                                            initial="hidden"
-                                            animate="visible"
-                                            custom={2.1}
-                                            className="bg-purple-900/30 backdrop-blur-sm rounded-2xl p-8 border border-purple-700/50 hover:border-amber-600/60 transition-all duration-300 group hover:scale-105"
-                                        >
-                                            <div className="text-5xl font-bold text-amber-600 mb-4">01</div>
-                                            <h4 className="text-xl font-bold text-primary-50 mb-4 group-hover:text-amber-400 transition-colors">
-                                                {tp.howItWorks.steps[0].title}
-                                            </h4>
-                                            <p className="text-white text-base leading-relaxed">
-                                                {tp.howItWorks.steps[0].text}
-                                            </p>
-                                        </motion.div>
-
-                                        {/* Step 2 */}
-                                        <motion.div
-                                            variants={fadeUp}
-                                            initial="hidden"
-                                            animate="visible"
-                                            custom={2.2}
-                                            className="bg-purple-900/30 backdrop-blur-sm rounded-2xl p-8 border border-purple-700/50 hover:border-amber-600/60 transition-all duration-300 group hover:scale-105"
-                                        >
-                                            <div className="text-5xl font-bold text-amber-600 mb-4">02</div>
-                                            <h4 className="text-xl font-bold text-primary-50 mb-4 group-hover:text-amber-400 transition-colors">
-                                                {tp.howItWorks.steps[1].title}
-                                            </h4>
-                                            <p className="text-white text-base leading-relaxed">
-                                                {tp.howItWorks.steps[1].text}
-                                            </p>
-                                        </motion.div>
-
-                                        {/* Step 3 */}
-                                        <motion.div
-                                            variants={fadeUp}
-                                            initial="hidden"
-                                            animate="visible"
-                                            custom={2.3}
-                                            className="bg-purple-900/30 backdrop-blur-sm rounded-2xl p-8 border border-purple-700/50 hover:border-amber-600/60 transition-all duration-300 group hover:scale-105"
-                                        >
-                                            <div className="text-5xl font-bold text-amber-600 mb-4">03</div>
-                                            <h4 className="text-xl font-bold text-primary-50 mb-4 group-hover:text-amber-400 transition-colors">
-                                                {tp.howItWorks.steps[2].title}
-                                            </h4>
-                                            <p className="text-white text-base leading-relaxed">
-                                                {tp.howItWorks.steps[2].text}
-                                            </p>
-                                        </motion.div>
-                                    </div>
-                                </motion.div>
-                            </div>
                         </>
                     )}
                 </div>

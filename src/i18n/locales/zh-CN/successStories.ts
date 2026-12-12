@@ -3,7 +3,7 @@ import type { Messages } from '../en';
 const successStories: Messages['successStories'] = {
   title: '成功**案例**',
   subtitle: '将愿景化为行业领袖：我们 28 年的传承',
-  intro: '每一个企业巨头的背后，都有一个为命运校准的名字。在过去的 **28 年**里，Galaxy NameLab 已帮助数千家企业突破市场饱和，实现非凡增长。以下是从我们全球超过 300,000 名客户中**精选的 10 个成功案例**。',
+  intro: '每一个企业巨头的背后，都有一个为命运校准的名字。在过去的 **28 年**里，Galaxy NameLab 已帮助超过 7,000 家企业突破市场饱和，实现非凡增长。以下是从我们全球超过 307,000 名客户中**精选的 10 个成功案例**。',
   nameProfile: '名字档案：{name}',
   logoAlt: '{name} 标志',
   challenge: '挑战',

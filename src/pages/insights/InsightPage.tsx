@@ -169,7 +169,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Main Content Section */}
-            <main className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 text-white relative overflow-hidden py-20">
+            <main className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 text-white relative overflow-hidden pt-[88px] sm:pt-24 xl:pt-20 pb-20">
                 {/* Background Elements */}
                 <div className="absolute inset-0">
                     <div className="absolute top-0 left-0 w-96 h-96 bg-purple-600/10 rounded-full filter blur-3xl animate-pulse"></div>
@@ -185,11 +185,11 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                         whileInView="visible"
                         viewport={{ once: true }}
                         custom={0.2}
-                        className="mb-12 mt-12"
+                        className="mb-12 xl:mt-12"
                     >
-                        <h2 className="text-4xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 text-center">
+                        <h1 className="text-4xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 text-center">
                             {t.title}
-                        </h2>
+                        </h1>
                         <div className="w-24 h-2 bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 mx-auto mb-8 rounded-full"></div>
                         <p className="text-xl text-gray-300 max-w-4xl mx-auto text-center mb-16 leading-relaxed">
                             {t.intro}
@@ -256,7 +256,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                 >
                                     <div className="bg-gray-900/60 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-gray-800/50 hover:shadow-3xl hover:shadow-purple-900/20 transition-all duration-500 hover:-translate-y-1">
                                         {/* Header Section */}
-                                        <div className={`relative bg-gradient-to-r ${person.color} p-6 sm:p-8 md:p-12 text-white overflow-hidden`}>
+                                        <div className={`relative bg-gradient-to-r ${person.color} p-4 sm:p-8 md:p-12 text-white overflow-hidden`}>
                                             {/* Background Pattern */}
                                             <div className="absolute inset-0 opacity-20">
                                                 <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full filter blur-3xl"></div>
@@ -265,29 +265,31 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             </div>
 
                                             <div className="relative z-10 flex flex-col lg:flex-row items-center gap-8">
-                                                <motion.div
-                                                    whileHover={{ scale: 1.08, rotate: 2 }}
-                                                    transition={{ duration: 0.3 }}
-                                                    className="relative"
-                                                >
-                                                    <div className="w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden border-4 border-white/30 shadow-2xl ring-4 ring-white/10">
+                                                {/* Photo shown whole (3:2, same as the image files) and large
+                                                    enough to read the name and chart printed on it. */}
+                                                <div className="relative w-full max-w-md lg:w-[380px] lg:max-w-none shrink-0">
+                                                    <div className="aspect-[3/2] rounded-2xl overflow-hidden border-4 border-white/30 shadow-2xl ring-4 ring-white/10 bg-black/20">
                                                         <img
                                                             src={person.image}
                                                             alt={person.name}
+                                                            width={1200}
+                                                            height={800}
+                                                            loading={index < 2 ? 'eager' : 'lazy'}
+                                                            decoding="async"
                                                             className="w-full h-full object-cover"
                                                         />
                                                     </div>
-                                                </motion.div>
+                                                </div>
 
                                                 <div className="flex-1 text-center lg:text-left">
                                                     <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 text-white">{person.name}</h3>
                                                     <p className="text-xl md:text-2xl text-white/90 mb-3 font-medium tracking-wide">{person.title}</p>
                                                     <p className="text-lg md:text-xl text-white/80 mb-6 font-light">{person.entities}</p>
-                                                    <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 mb-8">
-                                                        <p className="text-xl sm:text-3xl md:text-4xl font-black text-yellow-400 leading-tight">{person.netWorth}</p>
+                                                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 mb-8">
+                                                        <p className="text-xl sm:text-2xl md:text-3xl lg:text-2xl font-black text-yellow-400 leading-tight">{person.netWorth}</p>
                                                         <div className="flex items-center gap-2 sm:gap-3 bg-white/10 px-3 sm:px-4 py-2 rounded-full backdrop-blur-sm">
                                                             <FiStar className="w-4 h-4 sm:w-6 sm:h-6 shrink-0 text-yellow-400" />
-                                                            <span className="text-[13px] sm:text-lg font-bold text-white text-left">{person.grade}</span>
+                                                            <span className="text-[13px] sm:text-base font-bold text-white text-left whitespace-nowrap">{person.grade}</span>
                                                         </div>
                                                     </div>
                                                 </div>

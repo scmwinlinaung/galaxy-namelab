@@ -104,7 +104,7 @@ const PaymentCompletePage: React.FC = () => {
         {(status === 'failed' || status === 'processing' || status === 'unclear') && (
           <FiAlertCircle className="text-amber-400 text-6xl mx-auto mb-6" />
         )}
-        <p className="text-white text-lg font-body">{message || t.confirming}</p>
+        <h1 className="text-white text-lg font-body font-normal" aria-live="polite">{message || t.confirming}</h1>
 
         {(status === 'failed' || status === 'unclear') && (
           <button

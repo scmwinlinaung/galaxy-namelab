@@ -1,6 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
-/* Script fonts for translated pages (Google serves only the unicode ranges a page uses) */
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+/* Latin fonts. Playfair includes 800/900 because headings use font-extrabold /
+   font-black (without them the browser fakes the bold). Inter includes 700.
+   Script fonts (Thai, CJK) are added by I18nProvider only for the language
+   being shown, so English visitors don't download them. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -97,6 +99,17 @@
     input,
     textarea {
         font-family: var(--font-body);
+    }
+
+    /* A coloured span inside a heading keeps the heading font
+       (otherwise the rule above switches it to the body font mid-heading). */
+    h1 span,
+    h2 span,
+    h3 span,
+    h4 span,
+    h5 span,
+    h6 span {
+        font-family: inherit;
     }
 }
 

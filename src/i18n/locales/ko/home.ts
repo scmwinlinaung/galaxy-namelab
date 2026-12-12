@@ -13,9 +13,10 @@ const home: Messages['home'] = {
     clashes: '이름 충돌',
     clashItems: ['마찰', '혼란', '좌절', '정체'],
     ctaSecondary: '작동 방식 알아보기',
+    ctaPricing: '패키지 보기',
   },
   visitors: {
-    caption: 'Galaxy NameLab과 함께 운명이 바뀐 사람들의 총 수',
+    caption: 'Galaxy NameLab 웹사이트 방문 수',
     live: '실시간 방문자 추적',
   },
   why: {
@@ -64,11 +65,11 @@ const home: Messages['home'] = {
   },
   track: {
     eyebrow: '실적',
-    title: '28년. 7,000개 이상의 이름. 결과가 말해 줍니다.',
+    title: '28년. 307,000개 이상의 이름. 결과가 말해 줍니다.',
     stats: [
       { value: '28', label: '년의 경력' },
-      { value: '7,000+', label: '개의 이름 제작' },
-      { value: '50', label: '건의 다양한 업종 사례 연구' },
+      { value: '300,000+', label: '개인 이름' },
+      { value: '7,000+', label: '사업체 이름' },
     ],
     logosTitle: '전문적으로 조화를 맞춘 로고 일부:',
     viewPortfolios: '포트폴리오 50건 전체 보기',
