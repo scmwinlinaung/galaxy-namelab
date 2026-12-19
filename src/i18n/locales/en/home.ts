@@ -92,6 +92,9 @@ const home = {
     titleLine2: 'Rewrite Your Story. Everything changes.',
     body: 'Your name is your identity frequency — the vibration that shapes your path, your confidence, your opportunities, and the way the world responds to you.',
     quote: '"We align your name. You bring the destiny."',
+    noteLabel: 'Important Note:',
+    noteTitle: 'Already have a nickname?',
+    noteBody: 'Think it is too hard to adopt a new Fortune Nickname that can transform your life? Not at all. You do not need to erase or give up your original name. Based on our real-world research, simply updating your new name on social media and posting regularly helps your friends and audience naturally recognize it. Within just 6 to 12 months, the energy of your new name awakens, bringing steady, positive shifts into your life. It really is that simple.',
     cta: 'Begin Alignment Scan',
   },
 };

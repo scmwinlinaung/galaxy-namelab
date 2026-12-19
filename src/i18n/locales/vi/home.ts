@@ -91,6 +91,9 @@ const home: Messages['home'] = {
     titleLine2: 'Viết lại câu chuyện của bạn. Mọi thứ đều thay đổi.',
     body: 'Tên của bạn là tần số danh tính — rung động định hình con đường, sự tự tin, cơ hội của bạn và cách thế giới đáp lại bạn.',
     quote: '"Chúng tôi hòa hợp tên của bạn. Bạn kiến tạo vận mệnh."',
+    noteLabel: 'Lưu ý quan trọng:',
+    noteTitle: 'Bạn đã có biệt danh?',
+    noteBody: 'Bạn nghĩ rằng việc dùng một Fortune Nickname mới có thể thay đổi cuộc đời mình là quá khó? Không hề. Bạn không cần xóa hay từ bỏ tên gốc của mình. Theo nghiên cứu thực tế của chúng tôi, chỉ cần cập nhật tên mới trên mạng xã hội và đăng bài đều đặn, bạn bè và người theo dõi sẽ tự nhiên nhận ra tên đó. Chỉ trong vòng 6 đến 12 tháng, năng lượng của tên mới sẽ thức tỉnh, mang đến những chuyển biến tích cực và bền vững cho cuộc sống của bạn. Thực sự đơn giản như vậy.',
     cta: 'Bắt đầu quét độ hòa hợp',
   },
 };

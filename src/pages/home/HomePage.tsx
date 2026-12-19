@@ -518,9 +518,18 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         {t.finalCta.body}
                     </p>
 
-                    <div className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 mb-12 inline-block shadow-2xl backdrop-blur-sm">
+                    <div className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 mb-6 inline-block shadow-2xl backdrop-blur-sm">
                         <p className="text-lg md:text-xl text-primary-200 font-semibold italic font-display">
                             {t.finalCta.quote}
+                        </p>
+                    </div>
+
+                    <div className="bg-primary-900/40 border border-amber-400/40 rounded-2xl p-5 md:p-8 mb-12 max-w-3xl mx-auto text-left shadow-2xl backdrop-blur-sm">
+                        <h3 className="text-lg md:text-xl font-bold text-white font-display mb-3 leading-snug">
+                            <span className="text-amber-400">{t.finalCta.noteLabel}</span> {t.finalCta.noteTitle}
+                        </h3>
+                        <p className="text-base text-primary-100 leading-relaxed font-body">
+                            {t.finalCta.noteBody}
                         </p>
                     </div>
 
