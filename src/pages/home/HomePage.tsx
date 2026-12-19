@@ -18,7 +18,7 @@ import Section from '@components/ui/Section';
 import { ANIMATION, ROUTES } from '../../constants';
 import { VisitorService } from '@api/index';
 import { useI18n } from '../../i18n/I18nProvider';
-import { fmt, rich } from '../../i18n/format';
+import { emph, fmt, rich } from '../../i18n/format';
 
 // Module-level variable to guarantee the API is only called once per page load
 let hasRecordedVisit = false;
@@ -518,19 +518,31 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         {t.finalCta.body}
                     </p>
 
-                    <div className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 mb-6 inline-block shadow-2xl backdrop-blur-sm">
+                    <div className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 inline-block shadow-2xl backdrop-blur-sm">
                         <p className="text-lg md:text-xl text-primary-200 font-semibold italic font-display">
                             {t.finalCta.quote}
                         </p>
                     </div>
 
-                    <div className="bg-primary-900/40 border border-amber-400/40 rounded-2xl p-5 md:p-8 mb-12 max-w-3xl mx-auto text-left shadow-2xl backdrop-blur-sm">
-                        <h3 className="text-lg md:text-xl font-bold text-white font-display mb-3 leading-snug">
-                            <span className="text-amber-400">{t.finalCta.noteLabel}</span> {t.finalCta.noteTitle}
-                        </h3>
-                        <p className="text-base text-primary-100 leading-relaxed font-body">
-                            {t.finalCta.noteBody}
-                        </p>
+                    <div className="relative mt-14 mb-12 max-w-3xl mx-auto rounded-3xl p-px bg-gradient-to-b from-amber-300 via-amber-400/30 to-primary-500/30 shadow-2xl shadow-primary-950/60">
+                        {/* Sextile symbol, set into the top edge like a seal */}
+                        <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-primary-950 border border-amber-300 flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" className="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+                                <path d="M12 2.5v19M3.8 7.25l16.4 9.5M20.2 7.25l-16.4 9.5" />
+                            </svg>
+                        </div>
+                        <div className="rounded-[calc(1.5rem-1px)] bg-gradient-to-b from-primary-900 to-primary-950 px-5 pt-12 pb-8 md:px-12 md:pt-14 md:pb-10">
+                            <h3 className="font-display font-bold leading-snug mb-5 text-balance break-keep">
+                                <span className="block text-base md:text-lg text-amber-300 mb-1">{t.finalCta.noteLabel}</span>{' '}
+                                <span className="block text-2xl md:text-3xl text-white">{t.finalCta.noteTitle}</span>
+                            </h3>
+                            <p className="text-base md:text-lg text-primary-100 leading-relaxed font-body text-left">
+                                {emph(t.finalCta.noteBody, 'font-semibold text-white')}
+                            </p>
+                            <p className="mt-6 text-xl md:text-2xl font-bold text-amber-300 font-display text-balance">
+                                {t.finalCta.noteClosing}
+                            </p>
+                        </div>
                     </div>
 
                     <div>
