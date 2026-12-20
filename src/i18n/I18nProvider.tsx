@@ -8,6 +8,7 @@ const loaders: Record<Exclude<LanguageCode, 'en'>, () => Promise<{ default: Mess
   th: () => import('./locales/th'),
   'zh-CN': () => import('./locales/zh-CN'),
   'zh-TW': () => import('./locales/zh-TW'),
+  'zh-HK': () => import('./locales/zh-HK'),
   vi: () => import('./locales/vi'),
   ko: () => import('./locales/ko'),
   ja: () => import('./locales/ja'),
@@ -19,6 +20,7 @@ const SCRIPT_FONTS: Partial<Record<LanguageCode, string>> = {
   th: 'Noto+Sans+Thai:wght@400;500;600;700',
   'zh-CN': 'Noto+Sans+SC:wght@400;500;700',
   'zh-TW': 'Noto+Sans+TC:wght@400;500;700',
+  'zh-HK': 'Noto+Sans+HK:wght@400;500;700',
   ja: 'Noto+Sans+JP:wght@400;500;700',
   ko: 'Noto+Sans+KR:wght@400;500;700',
 };
@@ -36,7 +38,7 @@ const loadScriptFont = (lang: LanguageCode) => {
 interface I18nContextValue {
   // Language of the text shown (also what is sent to the API / Stripe).
   lang: LanguageCode;
-  // What the visitor picked, e.g. 'zh-HK' (shows zh-TW text with the Hong Kong flag).
+  // What the visitor picked (decides the flag shown).
   choice: LocaleChoice;
   setLang: (choice: LocaleChoice) => void;
   t: Messages;

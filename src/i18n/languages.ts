@@ -1,7 +1,7 @@
 // Languages the visitor can pick (one flag each). `code` is the choice;
 // `content` is the language whose text is shown. Hong Kong and Taiwan both
-// read Traditional Chinese, so Hong Kong is its own choice (own flag, for
-// Hong Kong visitors) that shows the zh-TW text.
+// write Traditional Chinese but use different words, so each has its own text
+// (locales/zh-TW and locales/zh-HK): change both when the copy changes.
 // `content` is also the key used for package translations stored in the
 // database (Package.translations[content]) and the language sent to the API.
 export const LANGUAGES = [
@@ -9,7 +9,7 @@ export const LANGUAGES = [
   { code: 'th', label: 'ไทย', short: 'TH', content: 'th' },
   { code: 'zh-CN', label: '简体中文', short: '简', content: 'zh-CN' },
   { code: 'zh-TW', label: '中文 (台灣)', short: '繁', content: 'zh-TW' },
-  { code: 'zh-HK', label: '中文 (香港)', short: '港', content: 'zh-TW' },
+  { code: 'zh-HK', label: '中文 (香港)', short: '港', content: 'zh-HK' },
   { code: 'vi', label: 'Tiếng Việt', short: 'VI', content: 'vi' },
   { code: 'ko', label: '한국어', short: 'KO', content: 'ko' },
   { code: 'ja', label: '日本語', short: 'JA', content: 'ja' },

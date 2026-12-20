@@ -27,7 +27,7 @@ const CONSULT_EMAIL = 'consult@galaxynamelab.com';
 
 // Stripe's own locale codes for the payment form.
 const STRIPE_LOCALE: Record<LanguageCode, StripeElementLocale> = {
-  en: 'en', th: 'th', 'zh-CN': 'zh', 'zh-TW': 'zh-TW', vi: 'vi', ko: 'ko', ja: 'ja',
+  en: 'en', th: 'th', 'zh-CN': 'zh', 'zh-TW': 'zh-TW', 'zh-HK': 'zh-HK', vi: 'vi', ko: 'ko', ja: 'ja',
 };
 
 // Helper function to get user-friendly error messages from Stripe errors
