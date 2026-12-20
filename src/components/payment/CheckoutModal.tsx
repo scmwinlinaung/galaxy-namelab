@@ -597,7 +597,7 @@ const CheckoutFormFields: React.FC<{
 
         {/* Reply language */}
         <div>
-          <label htmlFor="checkout-replyLanguage" className="block text-sm font-medium text-primary-300 mb-2 font-body">
+          <label id="checkout-replyLanguage-label" htmlFor="checkout-replyLanguage" className="block text-sm font-medium text-primary-300 mb-2 font-body">
             9. {allT.common.language.yours} *
           </label>
           <ReplyLanguageSelect

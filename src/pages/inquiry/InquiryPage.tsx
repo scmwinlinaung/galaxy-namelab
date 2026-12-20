@@ -275,7 +275,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
 
                                         {/* Reply language */}
                                         <div>
-                                            <label htmlFor="inquiry-replyLanguage" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                            <label id="inquiry-replyLanguage-label" htmlFor="inquiry-replyLanguage" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
                                                 <FiGlobe className="text-purple-400" /> {allT.common.language.yours} *
                                             </label>
                                             <ReplyLanguageSelect
