@@ -15,7 +15,10 @@ import { ROUTES } from '@constants/navigation';
 import { useI18n, useT } from '../../i18n/I18nProvider';
 import { fmt, rich } from '../../i18n/format';
 import { localizePackage } from '../../i18n/localizePackage';
+import { contentLanguageOf } from '../../i18n/languages';
 import type { LanguageCode } from '../../i18n/languages';
+import { useReplyLanguage } from '../../i18n/useReplyLanguage';
+import ReplyLanguageSelect from '@components/ui/ReplyLanguageSelect';
 import type { Messages } from '../../i18n/locales/en';
 import type { StripeElementLocale } from '@stripe/stripe-js';
 
@@ -81,6 +84,7 @@ const CheckoutFormFields: React.FC<{
     details: '',
     preferredSyllables: [],
   });
+  const [replyLanguage, setReplyLanguage] = useReplyLanguage();
   const [orderType] = useState<OrderType>(selectedPackage.categoryCode as OrderType);
   const [isElementsReady, setIsElementsReady] = useState(false);
   const isMountedRef = useRef(true);
@@ -197,7 +201,8 @@ const CheckoutFormFields: React.FC<{
           const registerResponse = await AuthService.guestRegister({
             name: businessInfo.fullName,
             email: effectiveEmail,
-            language: lang,
+            // The account email goes out in the language they asked for.
+            language: replyLanguage ? contentLanguageOf(replyLanguage) : lang,
           });
 
           if (registerResponse.success && registerResponse.data) {
@@ -252,6 +257,7 @@ const CheckoutFormFields: React.FC<{
         businessInfo,
         email: userEmail,
         language: lang,
+        replyLanguage: replyLanguage || undefined,
         isAutoCreated,
         pixel: {
           value: selectedPackage.price?.amount || 0,
@@ -587,6 +593,20 @@ const CheckoutFormFields: React.FC<{
               {fmt(t.fields.selectedSyllables, { list: [...businessInfo.preferredSyllables].sort((a, b) => a - b).join(', ') })}
             </p>
           )}
+        </div>
+
+        {/* Reply language */}
+        <div>
+          <label htmlFor="checkout-replyLanguage" className="block text-sm font-medium text-primary-300 mb-2 font-body">
+            9. {allT.common.language.yours} *
+          </label>
+          <ReplyLanguageSelect
+            id="checkout-replyLanguage"
+            value={replyLanguage}
+            onChange={setReplyLanguage}
+            disabled={checkoutState.loading}
+            className={`w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-sm md:text-base cursor-pointer ${replyLanguage ? 'text-white' : 'text-primary-400'}`}
+          />
         </div>
 
         {/* Note */}

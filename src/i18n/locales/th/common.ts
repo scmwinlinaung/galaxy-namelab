@@ -24,6 +24,10 @@ const common: Messages['common'] = {
   },
   language: {
     label: 'ภาษา',
+    // Question on the checkout and inquiry forms.
+    yours: 'ภาษาของคุณ?',
+    yoursPlaceholder: 'เลือกภาษาของคุณ',
+    yoursHint: 'เราจะตอบกลับคุณเป็นภาษานี้',
   },
   footer: {
     rights: '© {year} Galaxy NameLab สงวนลิขสิทธิ์',

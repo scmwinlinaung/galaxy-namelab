@@ -22,6 +22,10 @@ const common = {
   },
   language: {
     label: 'Language',
+    // Question on the checkout and inquiry forms.
+    yours: 'Your Language?',
+    yoursPlaceholder: 'Select your language',
+    yoursHint: 'We will reply to you in this language.',
   },
   footer: {
     rights: '© {year} Galaxy NameLab. All Rights Reserved.',

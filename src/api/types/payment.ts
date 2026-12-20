@@ -35,6 +35,8 @@ export interface CreateOrderRequest {
   };
   // Site language, so the server emails the customer in that language.
   language?: string;
+  // The "Your Language?" answer (e.g. 'zh-HK'): what the team and the emails reply in.
+  replyLanguage?: string;
 }
 
 // Step 3: Create Order Response

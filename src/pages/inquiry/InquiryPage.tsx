@@ -8,6 +8,7 @@ import {
     FiSend, 
     FiMessageSquare, 
     FiCompass, 
+    FiGlobe,
     FiCheckCircle, 
     FiAlertCircle
 } from 'react-icons/fi';
@@ -17,6 +18,8 @@ import Header from '@components/layouts/Header';
 import { EmailService } from '@api/services/emailService';
 import { useI18n } from '../../i18n/I18nProvider';
 import { rich } from '../../i18n/format';
+import { useReplyLanguage } from '../../i18n/useReplyLanguage';
+import ReplyLanguageSelect from '@components/ui/ReplyLanguageSelect';
 
 interface InquiryPageProps {
     isLoginModalOpen: boolean;
@@ -52,6 +55,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
     const [formData, setFormData] = useState<InquiryFormData>(initialFormData);
     const { lang, t: allT } = useI18n();
     const t = allT.inquiry;
+    const [replyLanguage, setReplyLanguage] = useReplyLanguage();
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -76,6 +80,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                 topic: formData.topic,
                 message: formData.message,
                 language: lang,
+                replyLanguage: replyLanguage || undefined,
             });
 
             if (!response.success) {
@@ -266,6 +271,20 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     <option value="Billing & Support" className="bg-primary-950 text-white">{t.topics.support}</option>
                                                 </select>
                                             </div>
+                                        </div>
+
+                                        {/* Reply language */}
+                                        <div>
+                                            <label htmlFor="inquiry-replyLanguage" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                                <FiGlobe className="text-purple-400" /> {allT.common.language.yours} *
+                                            </label>
+                                            <ReplyLanguageSelect
+                                                id="inquiry-replyLanguage"
+                                                value={replyLanguage}
+                                                onChange={setReplyLanguage}
+                                                disabled={submitting}
+                                                className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base cursor-pointer"
+                                            />
                                         </div>
 
                                         {/* Message Textarea */}

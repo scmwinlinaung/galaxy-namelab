@@ -12,6 +12,8 @@ export interface PendingOrderPayload {
   email: string;
   // Site language at checkout; the server sends the confirmation email in it.
   language?: string;
+  // The "Your Language?" answer (e.g. 'zh-HK'): what the team and the emails reply in.
+  replyLanguage?: string;
   isAutoCreated: boolean;
   pixel: {
     value: number;
@@ -60,6 +62,7 @@ export const finalizeOrder = async (
     name: pending.email?.split('@')[0] || '',
     email: pending.email,
     language: pending.language,
+    replyLanguage: pending.replyLanguage,
     // The server sends the order confirmation email itself.
     sendConfirmationEmail: true,
   };
