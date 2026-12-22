@@ -74,7 +74,7 @@ const faq: Messages['faq'] = {
       items: [
         {
           q: 'Nếu tôi không thích những cái tên Galaxy NameLab đề xuất thì sao?',
-          a: 'Sự hài lòng của bạn là ưu tiên của chúng tôi.\n\n• Nếu những cái tên chuyên gia đưa ra chưa hoàn toàn khiến bạn rung cảm, bạn có thể dùng phần **Self-Naming** trong gói của mình. Chỉ cần đề xuất ý tưởng tên dựa trên **Chữ cái chủ chốt Stellar** chúng tôi cung cấp, và chúng tôi sẽ thẩm định, chứng nhận theo tiêu chuẩn của **Hệ thống đặt tên Stellar Fortune**.\n\n• Với những ai mong muốn sự hoàn hảo tuyệt đối và quyền lựa chọn tối đa, chúng tôi đặc biệt khuyên dùng **Gói kết hợp Tối thượng**. Dịch vụ VIP này mang đến **thẩm định tên không giới hạn** trong 3 tháng, đảm bảo **kết quả được cam kết** để bạn tìm được cái tên mình thật sự yêu quý và trân trọng.',
+          a: 'Sự hài lòng của bạn là ưu tiên của chúng tôi.\n\n• Nếu những cái tên chuyên gia đưa ra chưa hoàn toàn khiến bạn rung cảm, bạn có thể dùng phần **Self-Naming** trong gói của mình. Chỉ cần đề xuất ý tưởng tên dựa trên **Chữ cái chủ chốt Stellar** chúng tôi cung cấp, và chúng tôi sẽ thẩm định, chứng nhận theo tiêu chuẩn của **Hệ thống đặt tên Stellar Fortune**.\n\n• Với những ai mong muốn sự hoàn hảo tuyệt đối và quyền lựa chọn tối đa, chúng tôi đặc biệt khuyên dùng **Gói kết hợp Tối thượng**. Dịch vụ VIP này mang đến **thẩm định tên không giới hạn** trong 1 tháng, đảm bảo **kết quả được cam kết** để bạn tìm được cái tên mình thật sự yêu quý và trân trọng.',
         },
       ],
     },

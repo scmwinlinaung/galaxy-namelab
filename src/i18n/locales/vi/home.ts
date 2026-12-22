@@ -93,7 +93,7 @@ const home: Messages['home'] = {
     quote: '"Chúng tôi hòa hợp tên của bạn. Bạn kiến tạo vận mệnh."',
     noteLabel: 'Lưu ý quan trọng:',
     noteTitle: 'Bạn đã có biệt danh?',
-    noteBody: 'Bạn nghĩ rằng việc dùng một Fortune Nickname mới có thể thay đổi cuộc đời mình là quá khó? Không hề. **Bạn không cần xóa hay từ bỏ tên gốc của mình.** Theo nghiên cứu thực tế của chúng tôi, chỉ cần cập nhật tên mới trên mạng xã hội và đăng bài đều đặn, bạn bè và người theo dõi sẽ tự nhiên nhận ra tên đó. Chỉ trong vòng 6 đến 12 tháng, năng lượng của tên mới sẽ thức tỉnh, mang đến những chuyển biến tích cực và bền vững cho cuộc sống của bạn.',
+    noteBody: 'Bạn nghĩ rằng việc dùng một Fortune Nickname mới có thể thay đổi cuộc đời mình là quá khó? Không hề. **Bạn không cần xóa hay từ bỏ tên gốc của mình.** Theo nghiên cứu thực tế của chúng tôi, bạn chỉ cần đổi tên trên tài khoản mạng xã hội hiện có, hoặc tạo một tài khoản hoàn toàn mới với Fortune Nickname mới (nên chọn cách này để có kết quả mạnh mẽ hơn). Đăng bài đều đặn sẽ giúp bạn bè và người theo dõi tự nhiên nhận ra tên đó. Chỉ trong vòng 6 đến 12 tháng, năng lượng của tên mới sẽ thức tỉnh, mang đến những chuyển biến tích cực và bền vững cho cuộc sống của bạn.',
     noteClosing: 'Thực sự đơn giản như vậy.',
     cta: 'Bắt đầu quét độ hòa hợp',
   },

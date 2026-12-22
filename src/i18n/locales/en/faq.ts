@@ -75,7 +75,7 @@ const faq = {
       items: [
         {
           q: "What if I don't like the names suggested by Galaxy NameLab?",
-          a: 'Your satisfaction is our priority.\n\n• If the names provided by our experts do not fully resonate with you, you can use the **Self-Naming** portion of your package. Simply propose your own name ideas based on the **Stellar Key Letters** we provide, and we will audit and certify them according to the **Stellar Fortune Naming System** standards.\n\n• For those who desire absolute perfection and ultimate choice, we highly recommend our **Ultimate Hybrid Packages**. This VIP service offers **unlimited name audits** over a 3-month period, ensuring a **guaranteed result** where you will find the one name you truly love and cherish.',
+          a: 'Your satisfaction is our priority.\n\n• If the names provided by our experts do not fully resonate with you, you can use the **Self-Naming** portion of your package. Simply propose your own name ideas based on the **Stellar Key Letters** we provide, and we will audit and certify them according to the **Stellar Fortune Naming System** standards.\n\n• For those who desire absolute perfection and ultimate choice, we highly recommend our **Ultimate Hybrid Packages**. This VIP service offers **unlimited name audits** over a 1-month period, ensuring a **guaranteed result** where you will find the one name you truly love and cherish.',
         },
       ],
     },

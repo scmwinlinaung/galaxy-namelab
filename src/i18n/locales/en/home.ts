@@ -94,7 +94,7 @@ const home = {
     quote: '"We align your name. You bring the destiny."',
     noteLabel: 'Important Note:',
     noteTitle: 'Already have a nickname?',
-    noteBody: 'Think it is too hard to adopt a new Fortune Nickname that can transform your life? Not at all. **You do not need to erase or give up your original name.** Based on our real-world research, simply updating your new name on social media and posting regularly helps your friends and audience naturally recognize it. Within just 6 to 12 months, the energy of your new name awakens, bringing steady, positive shifts into your life.',
+    noteBody: 'Think it is too hard to adopt a new Fortune Nickname that can transform your life? Not at all. **You do not need to erase or give up your original name.** Based on our real-world research, you can simply update the name on your existing social media account, or create a brand-new account under your new Fortune Nickname (preferred for even stronger results). Posting regularly helps your friends and audience naturally recognize it. Within just 6 to 12 months, the energy of your new name awakens, bringing steady, positive shifts into your life.',
     noteClosing: 'It really is that simple.',
     cta: 'Begin Alignment Scan',
   },
