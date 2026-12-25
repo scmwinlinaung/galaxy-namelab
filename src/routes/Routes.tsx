@@ -1,9 +1,10 @@
 // src/routes.tsx
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ROUTES } from '../constants';
 import { completeOAuthLogin } from '../utils/oauthCallback';
 import { trackPageView } from '../utils/analytics';
+import { getPrivateParam } from '../utils/privateParams';
 import HomePage from '../pages/home/HomePage';
 import AboutPage from '../pages/about/AboutPage';
 import SuccessPage from '../pages/success/SuccessPage';
@@ -27,12 +28,11 @@ interface AppRoutesProps {
 /**
  * Safety net for OAuth logins: the backend has been observed redirecting to
  * `/` with `token`/`userId` query params instead of the dedicated callback
- * routes, which left the app stuck on a "?token=...&userId=..." URL with no
- * session ever stored. This catches those params on any route and finishes
+ * routes, which left the app with no session ever stored. This catches those
+ * params (moved out of the address by index.html) on any route and finishes
  * the login the same way the callback pages do.
  */
 const OAuthQueryParamFallback: React.FC = () => {
-    const [searchParams] = useSearchParams();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -43,8 +43,8 @@ const OAuthQueryParamFallback: React.FC = () => {
             return;
         }
 
-        const token = searchParams.get('token');
-        const userId = searchParams.get('userId');
+        const token = getPrivateParam('token');
+        const userId = getPrivateParam('userId');
 
         if (token && userId) {
             completeOAuthLogin(token, userId).finally(() => {
@@ -52,7 +52,7 @@ const OAuthQueryParamFallback: React.FC = () => {
             });
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [searchParams]);
+    }, []);
 
     return null;
 };

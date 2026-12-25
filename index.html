@@ -3,6 +3,34 @@
 
 <head>
   <meta charset="UTF-8" />
+  <!-- Must stay the first script, before any tracker: they send the full address,
+       so move login tokens and payment secrets out of it (read them with
+       src/utils/privateParams.ts). -->
+  <script>
+  (function () {
+    try {
+      // 404.html sends unknown paths here as /?path=... (GitHub Pages).
+      var path = new URLSearchParams(location.search).get('path');
+      if (path) history.replaceState(null, '', path);
+
+      var params = new URLSearchParams(location.search);
+      var secrets = {};
+      ['token', 'userId', 'payment_intent_client_secret'].forEach(function (name) {
+        if (params.has(name)) {
+          secrets[name] = params.get(name);
+          params.delete(name);
+        }
+      });
+      if (Object.keys(secrets).length) {
+        var query = params.toString();
+        history.replaceState({ privateParams: secrets }, '',
+          location.pathname + (query ? '?' + query : '') + location.hash);
+      }
+    } catch (e) {
+      console.error('Could not clean the address', e);
+    }
+  })();
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -38,9 +66,8 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '2588066091649366');
-  // The pixel sends the full address, so skip addresses that carry a login token
-  // or payment secret. It counts the page once the app has cleaned the address.
-  if (!/[?&](token|payment_intent_client_secret)=/.test(location.search)) {
+  // Login return pages only pass through to the home page, so don't count them.
+  if (location.pathname.indexOf('/auth/') !== 0) {
     fbq('track', 'PageView');
   }
   </script>

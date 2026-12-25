@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { completeOAuthLogin } from '../../utils/oauthCallback';
+import { getPrivateParam } from '../../utils/privateParams';
 import { useT } from '../../i18n/I18nProvider';
 
 /**
@@ -14,12 +15,11 @@ import { useT } from '../../i18n/I18nProvider';
 const GoogleCallbackPage: React.FC = () => {
   const navigate = useNavigate();
   const t = useT().account.oauth;
-  const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    // Extract token and userId from URL parameters
-    const token = searchParams.get('token');
-    const userId = searchParams.get('userId');
+    // index.html has moved these out of the address
+    const token = getPrivateParam('token');
+    const userId = getPrivateParam('userId');
 
     if (token && userId) {
       completeOAuthLogin(token, userId).finally(() => {
@@ -30,7 +30,7 @@ const GoogleCallbackPage: React.FC = () => {
       console.error('Google OAuth callback failed: missing token or userId');
       navigate('/', { replace: true });
     }
-  }, [searchParams, navigate]);
+  }, [navigate]);
 
   // Show loading while processing
   return (

@@ -24,8 +24,10 @@ const gtag = (...args: unknown[]) => {
       window.dataLayer!.push(arguments);
     };
     window.gtag('js', new Date());
-    // Page views are sent by trackPageView, with a cleaned address.
-    window.gtag('config', GA_ID, { send_page_view: false, page_location: cleanUrl() });
+    // This also counts the first page: Google's tag sends that view itself, with
+    // the full address, even with send_page_view off. index.html has already
+    // taken the secrets out of the address.
+    window.gtag('config', GA_ID);
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -39,8 +41,6 @@ const pixel = (event: string, params?: Record<string, unknown>) => {
 };
 
 // The address with only the parameters that say where the visitor came from.
-// Login and payment pages carry secrets (token, payment_intent_client_secret)
-// in theirs, which must not reach Google.
 const cleanUrl = () => {
   const { origin, pathname, search } = window.location;
   const kept = new URLSearchParams();
@@ -66,9 +66,13 @@ const pixelItem = (pkg: PackageInfo) => ({
 
 // The pixel follows page changes by itself.
 export const trackPageView = () => {
+  // Login return pages only pass through to the home page.
+  if (window.location.pathname.startsWith('/auth/')) return;
   const page_location = cleanUrl();
+  const isFirstPage = !window.gtag;
   gtag('set', { page_location });
-  gtag('event', 'page_view', { page_location });
+  // Google's tag counts the first page by itself (see above).
+  if (!isFirstPage) gtag('event', 'page_view', { page_location });
 };
 
 export const trackPricingView = () => {
@@ -87,11 +91,6 @@ export const trackInquirySent = (topic: string) => {
 };
 
 export const trackPurchase = (transactionId: string, pkg: PackageInfo) => {
-  // After a wallet payment the address still holds the payment secret, and the
-  // pixel sends the full address. The order is saved, so it isn't needed now.
-  if (window.location.search.includes('payment_intent_client_secret')) {
-    window.history.replaceState(window.history.state, '', cleanUrl());
-  }
   gtag('event', 'purchase', { transaction_id: transactionId, ...gaItem(pkg) });
   pixel('Purchase', pixelItem(pkg));
 };

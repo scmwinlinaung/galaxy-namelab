@@ -4,6 +4,7 @@ import { FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
 import { stripePromise } from '@api/utils/stripeClient';
 import { finalizeOrder, loadPendingOrder } from '@api/utils/orderFinalization';
 import { ROUTES } from '@constants/navigation';
+import { getPrivateParam } from '../../utils/privateParams';
 import { useT } from '../../i18n/I18nProvider';
 import { fmt } from '../../i18n/format';
 
@@ -35,8 +36,7 @@ const PaymentCompletePage: React.FC = () => {
     const run = async () => {
       const t = tRef.current;
       const stripe = await stripePromise;
-      const params = new URLSearchParams(window.location.search);
-      const clientSecret = params.get('payment_intent_client_secret');
+      const clientSecret = getPrivateParam('payment_intent_client_secret');
 
       if (!stripe || !clientSecret) {
         setStatus('failed');
