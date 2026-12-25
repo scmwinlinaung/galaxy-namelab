@@ -30,6 +30,7 @@ const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
             [ROUTES.ABOUT]: n.about,
             [ROUTES.INQUIRY]: n.inquiry,
             [ROUTES.ORDERS]: n.myOrders,
+            [ROUTES.PRIVACY]: t.privacy.title,
         };
         const page = titles[pathname.replace(/\/+$/, '')];
         document.title = page ? `${page} | ${SITE_TITLE}` : HOME_TITLE;

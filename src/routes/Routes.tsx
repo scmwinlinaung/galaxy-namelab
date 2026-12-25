@@ -1,8 +1,9 @@
 // src/routes.tsx
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Route, Routes, useNavigate, useSearchParams } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ROUTES } from '../constants';
 import { completeOAuthLogin } from '../utils/oauthCallback';
+import { trackPageView } from '../utils/analytics';
 import HomePage from '../pages/home/HomePage';
 import AboutPage from '../pages/about/AboutPage';
 import SuccessPage from '../pages/success/SuccessPage';
@@ -13,6 +14,7 @@ import OrdersPage from '../pages/orders/OrdersPage';
 import PortfoliosPage from '../pages/portfolios/PortfoliosPage';
 import SuccessStoriesPage from '../pages/success-stories/SuccessStoriesPage';
 import InquiryPage from '../pages/inquiry/InquiryPage';
+import PrivacyPage from '../pages/privacy/PrivacyPage';
 import GoogleCallbackPage from '../pages/auth/GoogleCallbackPage';
 import FacebookCallbackPage from '../pages/auth/FacebookCallbackPage';
 import PaymentCompletePage from '../pages/payment-complete/PaymentCompletePage';
@@ -55,9 +57,20 @@ const OAuthQueryParamFallback: React.FC = () => {
     return null;
 };
 
+const PageViewTracker: React.FC = () => {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        trackPageView();
+    }, [pathname]);
+
+    return null;
+};
+
 const AppRoutes: React.FC<AppRoutesProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
     return (
         <Router>
+            <PageViewTracker />
             <OAuthQueryParamFallback />
             <Routes>
                 <Route path={ROUTES.HOME} element={<HomePage isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />} />
@@ -70,6 +83,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ isLoginModalOpen, setIsLoginModal
                 <Route path={ROUTES.PORTFOLIOS} element={<PortfoliosPage isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />} />
                 <Route path={ROUTES.SUCCESS_STORIES} element={<SuccessStoriesPage isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />} />
                 <Route path={ROUTES.INQUIRY} element={<InquiryPage isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />} />
+                <Route path={ROUTES.PRIVACY} element={<PrivacyPage isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />} />
                 <Route path={ROUTES.GOOGLE_CALLBACK} element={<GoogleCallbackPage />} />
                 <Route path={ROUTES.FACEBOOK_CALLBACK} element={<FacebookCallbackPage />} />
                 <Route path={ROUTES.PAYMENT_COMPLETE} element={<PaymentCompletePage />} />

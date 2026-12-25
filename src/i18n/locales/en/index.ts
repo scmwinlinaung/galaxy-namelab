@@ -10,6 +10,7 @@ import portfolios from './portfolios';
 import successStories from './successStories';
 import success from './success';
 import insight from './insight';
+import privacy from './privacy';
 
 const en = {
   common,
@@ -24,6 +25,7 @@ const en = {
   successStories,
   success,
   insight,
+  privacy,
 };
 
 export type Messages = typeof en;

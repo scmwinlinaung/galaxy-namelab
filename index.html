@@ -38,7 +38,11 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '2588066091649366');
-  fbq('track', 'PageView');
+  // The pixel sends the full address, so skip addresses that carry a login token
+  // or payment secret. It counts the page once the app has cleaned the address.
+  if (!/[?&](token|payment_intent_client_secret)=/.test(location.search)) {
+    fbq('track', 'PageView');
+  }
   </script>
   <!-- End Meta Pixel Code -->
 </head>

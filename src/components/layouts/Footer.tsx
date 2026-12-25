@@ -16,6 +16,7 @@ const Footer: React.FC = () => {
         { to: ROUTES.FAQ, label: t.common.nav.faq },
         { to: ROUTES.ABOUT, label: t.common.nav.about },
         { to: ROUTES.INQUIRY, label: t.common.nav.inquiry },
+        { to: ROUTES.PRIVACY, label: t.privacy.title },
     ];
 
     return (

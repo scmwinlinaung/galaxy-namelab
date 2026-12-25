@@ -13,6 +13,7 @@ export const ROUTES = {
   PORTFOLIOS: '/portfolios',
   SUCCESS_STORIES: '/success-stories',
   INQUIRY: '/inquiry',
+  PRIVACY: '/privacy',
   GOOGLE_CALLBACK: '/auth/google/callback',
   FACEBOOK_CALLBACK: '/auth/facebook/callback',
   PAYMENT_COMPLETE: '/payment-complete'
@@ -43,6 +44,7 @@ export const ROUTE_COMPONENTS = {
   [ROUTES.FAQ]: 'FAQPage',
   [ROUTES.ABOUT]: 'ContactInfoPage',
   [ROUTES.INQUIRY]: 'InquiryPage',
+  [ROUTES.PRIVACY]: 'PrivacyPage',
   [ROUTES.ORDERS]: 'OrdersPage',
   [ROUTES.PORTFOLIOS]: 'PortfoliosPage',
   [ROUTES.SUCCESS_STORIES]: 'SuccessStoriesPage',

@@ -12,6 +12,7 @@ import portfolios from './portfolios';
 import successStories from './successStories';
 import success from './success';
 import insight from './insight';
+import privacy from './privacy';
 
 const zhHK: Messages = {
   common,
@@ -26,6 +27,7 @@ const zhHK: Messages = {
   successStories,
   success,
   insight,
+  privacy,
 };
 
 export default zhHK;

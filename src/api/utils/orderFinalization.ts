@@ -1,5 +1,6 @@
 import { PaymentService } from '../services/paymentService';
 import { STORAGE_KEYS } from '../../constants/api';
+import { trackPurchase } from '../../utils/analytics';
 import { BusinessInfoForm } from '../types/payment';
 
 // Everything needed to create the order and send the confirmation email once
@@ -48,7 +49,7 @@ export interface FinalizeOrderResult {
 }
 
 // Creates the order in the backend (which also sends the confirmation email)
-// and fires the Meta Pixel purchase event. Shared by the in-modal (non-redirect) checkout
+// and reports the purchase to Google Analytics and Meta. Shared by the in-modal (non-redirect) checkout
 // path and the /payment-complete redirect-return page so both finish the same way.
 export const finalizeOrder = async (
   paymentIntentId: string,
@@ -77,14 +78,13 @@ export const finalizeOrder = async (
     return { success: false, error: response.error || 'Failed to create order' };
   }
 
-  if (typeof window !== 'undefined' && window.fbq) {
-    window.fbq('track', 'Purchase', {
-      value: pending.pixel?.value || 0,
-      currency: pending.pixel?.currency || 'USD',
-      content_name: pending.pixel?.contentName,
-      content_category: pending.pixel?.contentCategory,
-    });
-  }
+  trackPurchase(paymentIntentId, {
+    id: pending.packageId,
+    name: pending.pixel?.contentName,
+    category: pending.pixel?.contentCategory,
+    value: pending.pixel?.value || 0,
+    currency: pending.pixel?.currency || 'USD',
+  });
 
   clearPendingOrder();
   return { success: true };

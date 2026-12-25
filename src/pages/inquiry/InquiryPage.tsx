@@ -20,6 +20,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { rich } from '../../i18n/format';
 import { useReplyLanguage } from '../../i18n/useReplyLanguage';
 import ReplyLanguageSelect from '@components/ui/ReplyLanguageSelect';
+import { trackInquirySent } from '../../utils/analytics';
 
 interface InquiryPageProps {
     isLoginModalOpen: boolean;
@@ -87,6 +88,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                 throw new Error(response.error || t.submitFailed);
             }
 
+            trackInquirySent(formData.topic);
             setSuccess(true);
             setFormData(initialFormData);
         } catch (err) {

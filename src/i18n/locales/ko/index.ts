@@ -11,6 +11,7 @@ import portfolios from './portfolios';
 import successStories from './successStories';
 import success from './success';
 import insight from './insight';
+import privacy from './privacy';
 
 const ko: Messages = {
   common,
@@ -25,6 +26,7 @@ const ko: Messages = {
   successStories,
   success,
   insight,
+  privacy,
 };
 
 export default ko;

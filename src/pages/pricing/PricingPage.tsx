@@ -13,6 +13,7 @@ import { Package } from '@api/types/pricing';
 import { useI18n } from '../../i18n/I18nProvider';
 import { fmt, rich } from '../../i18n/format';
 import { localizePackage } from '../../i18n/localizePackage';
+import { trackCheckoutStart, trackPricingView } from '../../utils/analytics';
 
 // Client requirement: a clearly visible note, right under the pricing cards,
 // that every name (Nicknames and Business Names) is delivered in English only.
@@ -54,6 +55,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
     const { lang, t } = useI18n();
     const tp = t.pricing;
 
+    useEffect(() => {
+        trackPricingView();
+    }, []);
+
 
     useEffect(() => {
         const fetchPackages = async () => {
@@ -78,6 +83,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
     const handleGetStarted = (pkg: Package) => {
         setSelectedPackage(pkg);
         setIsCheckoutModalOpen(true);
+        trackCheckoutStart({
+            id: pkg._id,
+            name: pkg.plan?.name,
+            category: pkg.path?.name,
+            value: pkg.price?.amount || 0,
+            currency: pkg.price?.currency || 'USD',
+        });
     };
 
     const handleCloseCheckoutModal = () => {

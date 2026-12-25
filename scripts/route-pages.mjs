@@ -43,6 +43,10 @@ const pages = {
     title: 'Inquiry',
     description: 'Ask Galaxy NameLab about our method or which package suits you.',
   },
+  privacy: {
+    title: 'Privacy Policy',
+    description: 'What information Galaxy NameLab collects, why, and who receives it.',
+  },
   orders: {
     title: 'My Orders',
     description: 'Your Galaxy NameLab orders.',
