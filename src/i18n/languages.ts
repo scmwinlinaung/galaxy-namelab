@@ -41,7 +41,57 @@ export const matchBrowserLanguage = (locale: string): LocaleChoice | null => {
   return found ? found.code : null;
 };
 
-// Saved choice first, then the browser's preferred languages, then English.
+// Time zone -> language, for visitors whose browser is in English (or in a
+// language we don't have). A guess at the region that needs no IP lookup.
+const TIME_ZONE_LANGUAGES: Record<string, LocaleChoice> = {
+  'Asia/Bangkok': 'th',
+  'Asia/Taipei': 'zh-TW',
+  'Asia/Hong_Kong': 'zh-HK',
+  'Asia/Macau': 'zh-HK',
+  'Asia/Shanghai': 'zh-CN',
+  'Asia/Urumqi': 'zh-CN',
+  'Asia/Ho_Chi_Minh': 'vi',
+  'Asia/Saigon': 'vi',
+  'Asia/Seoul': 'ko',
+  'Asia/Tokyo': 'ja',
+};
+
+const languageFromTimeZone = (): LocaleChoice | null => {
+  try {
+    return TIME_ZONE_LANGUAGES[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? null;
+  } catch {
+    return null;
+  }
+};
+
+// Language in the link, e.g. galaxynamelab.com/?lang=th (used in ads). Kept for
+// the browser session, so a refresh on another page stays in that language.
+const LINK_LANGUAGE_KEY = 'linkLanguage';
+
+const languageFromLink = (): LocaleChoice | null => {
+  const param = new URLSearchParams(window.location.search).get('lang');
+  const fromLink = param ? matchBrowserLanguage(param.trim().replace('_', '-')) : null;
+  try {
+    if (fromLink) sessionStorage.setItem(LINK_LANGUAGE_KEY, fromLink);
+    const kept = sessionStorage.getItem(LINK_LANGUAGE_KEY);
+    return fromLink ?? (isLocaleChoice(kept) ? kept : null);
+  } catch {
+    return fromLink; // storage unavailable
+  }
+};
+
+const languageFromBrowser = (): LocaleChoice | null => {
+  const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const pref of prefs) {
+    const match = pref ? matchBrowserLanguage(pref) : null;
+    if (match) return match;
+  }
+  return null;
+};
+
+// 1. the visitor's own saved choice, 2. ?lang= in the link, 3. the browser's
+// language, 4. the region (only if the browser is in English or a language we
+// don't have), 5. English.
 export const detectInitialLanguage = (): LocaleChoice => {
   try {
     const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -49,13 +99,9 @@ export const detectInitialLanguage = (): LocaleChoice => {
   } catch {
     // storage unavailable
   }
-  const prefs = typeof navigator !== 'undefined'
-    ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])
-    : [];
-  for (const pref of prefs) {
-    if (!pref) continue;
-    const match = matchBrowserLanguage(pref);
-    if (match) return match;
-  }
-  return DEFAULT_LANGUAGE;
+  const fromLink = languageFromLink();
+  if (fromLink) return fromLink;
+  const fromBrowser = languageFromBrowser();
+  if (fromBrowser && fromBrowser !== 'en') return fromBrowser;
+  return languageFromTimeZone() ?? DEFAULT_LANGUAGE;
 };
