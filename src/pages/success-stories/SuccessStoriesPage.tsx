@@ -7,6 +7,7 @@ import { useSearchParams } from 'react-router-dom';
 import { FiStar, FiTrendingUp, FiAlertCircle, FiAward, FiBriefcase, FiUser, FiHeart, FiBookOpen, FiVideo, FiCoffee, FiSmile, FiShoppingBag, FiUsers, FiShield } from 'react-icons/fi';
 import type { IconType } from 'react-icons';
 import { useT } from '../../i18n/I18nProvider';
+import { portfolioImage } from '../../utils/portfolioImage';
 import { emph, fmt } from '../../i18n/format';
 
 type StoryTab = 'business' | 'personal';
@@ -105,7 +106,8 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
                     <div className="aspect-square w-56 sm:w-64 bg-white rounded-2xl p-4 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
                         {!hasError ? (
                             <img 
-                                src={`/portfolio/${story.logo}`} 
+                                src={portfolioImage(story.logo)}
+                                loading="lazy"
                                 alt={fmt(t.logoAlt, { name: story.title })} 
                                 className="max-w-full max-h-full object-contain"
                                 onError={() => setHasError(true)}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiCheckCircle, FiAlertCircle } from 'react-icons/fi';
-import { stripePromise } from '@api/utils/stripeClient';
+import { getStripe } from '@api/utils/stripeClient';
 import { finalizeOrder, loadPendingOrder } from '@api/utils/orderFinalization';
 import { ROUTES } from '@constants/navigation';
 import { getPrivateParam } from '../../utils/privateParams';
@@ -35,7 +35,7 @@ const PaymentCompletePage: React.FC = () => {
 
     const run = async () => {
       const t = tRef.current;
-      const stripe = await stripePromise;
+      const stripe = await getStripe();
       const clientSecret = getPrivateParam('payment_intent_client_secret');
 
       if (!stripe || !clientSecret) {

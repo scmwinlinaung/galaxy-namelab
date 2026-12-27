@@ -9,7 +9,7 @@ import LoginModal from '@components/auth/LoginModal';
 import { STORAGE_KEYS } from '@constants/api';
 import { AuthService } from '@api/index';
 import { finalizeOrder, savePendingOrder, PendingOrderPayload } from '@api/utils/orderFinalization';
-import { stripePromise, isStripeTestMode } from '@api/utils/stripeClient';
+import { getStripe, isStripeTestMode } from '@api/utils/stripeClient';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@constants/navigation';
 import { useI18n, useT } from '../../i18n/I18nProvider';
@@ -755,6 +755,8 @@ const CheckoutForm: React.FC<{
 }> = ({ selectedPackage, onComplete, onCancel, onUnauthorized }) => {
   const { lang, t: allT } = useI18n();
   const t = allT.checkout;
+  // Starts downloading Stripe while the payment is being set up.
+  const [stripe] = useState(getStripe);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
   const [initError, setInitError] = useState<string | null>(null);
@@ -842,7 +844,7 @@ const CheckoutForm: React.FC<{
 
   return (
     <Elements
-      stripe={stripePromise}
+      stripe={stripe}
       options={{
         clientSecret,
         locale: STRIPE_LOCALE[lang],

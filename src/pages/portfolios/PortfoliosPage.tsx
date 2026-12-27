@@ -5,6 +5,7 @@ import PageWrapper from '@components/layouts/PageWrapper';
 import Header from '@components/layouts/Header';
 import { FiStar, FiSearch, FiInfo } from 'react-icons/fi';
 import { useT } from '../../i18n/I18nProvider';
+import { portfolioImage } from '../../utils/portfolioImage';
 import { emph } from '../../i18n/format';
 import type { Messages } from '../../i18n/locales/en';
 
@@ -100,7 +101,8 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ item, cardVariants }) => 
             <div className="aspect-square w-full rounded-xl overflow-hidden bg-white/5 border border-primary-800 p-2 mb-4 flex items-center justify-center group-hover:border-primary-400/50 transition-colors">
                 {!hasError ? (
                     <img 
-                        src={`/portfolio/${item.fileName}`} 
+                        src={portfolioImage(item.fileName)}
+                        loading="lazy"
                         alt={`${item.title} - ${categoryLabel}`} 
                         className="max-w-full max-h-full object-contain transform group-hover:scale-105 transition-transform duration-500"
                         onError={() => setHasError(true)}

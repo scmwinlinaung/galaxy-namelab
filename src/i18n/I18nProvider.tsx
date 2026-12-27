@@ -1,39 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import en from './locales/en';
 import type { Messages } from './locales/en';
-import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, LanguageCode, LocaleChoice, contentLanguageOf, detectInitialLanguage } from './languages';
-
-// English is bundled; other languages are loaded on demand (one chunk each).
-const loaders: Record<Exclude<LanguageCode, 'en'>, () => Promise<{ default: Messages }>> = {
-  th: () => import('./locales/th'),
-  'zh-CN': () => import('./locales/zh-CN'),
-  'zh-TW': () => import('./locales/zh-TW'),
-  'zh-HK': () => import('./locales/zh-HK'),
-  vi: () => import('./locales/vi'),
-  ko: () => import('./locales/ko'),
-  ja: () => import('./locales/ja'),
-};
-
-// Script font each language needs (Latin text uses the fonts in index.css).
-// Loaded on demand so English visitors don't download any of them.
-const SCRIPT_FONTS: Partial<Record<LanguageCode, string>> = {
-  th: 'Noto+Sans+Thai:wght@400;500;600;700',
-  'zh-CN': 'Noto+Sans+SC:wght@400;500;700',
-  'zh-TW': 'Noto+Sans+TC:wght@400;500;700',
-  'zh-HK': 'Noto+Sans+HK:wght@400;500;700',
-  ja: 'Noto+Sans+JP:wght@400;500;700',
-  ko: 'Noto+Sans+KR:wght@400;500;700',
-};
-
-const loadScriptFont = (lang: LanguageCode) => {
-  const family = SCRIPT_FONTS[lang];
-  if (!family || document.querySelector(`link[data-script-font="${lang}"]`)) return;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = `https://fonts.googleapis.com/css2?family=${family}&display=swap`;
-  link.dataset.scriptFont = lang;
-  document.head.appendChild(link);
-};
+import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, LanguageCode, LocaleChoice, contentLanguageOf } from './languages';
+import { LoadedMessages, loadMessages } from './messages';
 
 interface I18nContextValue {
   // Language of the text shown (also what is sent to the API / Stripe).
@@ -51,10 +20,17 @@ const I18nContext = createContext<I18nContextValue>({
   t: en,
 });
 
-export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [choice, setChoice] = useState<LocaleChoice>(detectInitialLanguage);
+interface I18nProviderProps {
+  // The visitor's language and its text, loaded before the first render (main.tsx).
+  initialChoice: LocaleChoice;
+  initialMessages: LoadedMessages;
+  children: React.ReactNode;
+}
+
+export const I18nProvider: React.FC<I18nProviderProps> = ({ initialChoice, initialMessages, children }) => {
+  const [choice, setChoice] = useState<LocaleChoice>(initialChoice);
   const lang = contentLanguageOf(choice);
-  const [messages, setMessages] = useState<{ lang: LanguageCode; t: Messages }>({ lang: 'en', t: en });
+  const [messages, setMessages] = useState<LoadedMessages>(initialMessages);
 
   useEffect(() => {
     document.documentElement.lang = choice;
@@ -62,18 +38,9 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     let cancelled = false;
-    loadScriptFont(lang);
-    if (lang === 'en') {
-      setMessages({ lang, t: en });
-      return;
-    }
-    loaders[lang]()
-      .then((mod) => { if (!cancelled) setMessages({ lang, t: mod.default }); })
-      .catch((err) => {
-        // Network hiccup loading a language chunk: stay usable in English.
-        console.error(`Failed to load language "${lang}":`, err);
-        if (!cancelled) setMessages({ lang: 'en', t: en });
-      });
+    loadMessages(lang).then((loaded) => {
+      if (!cancelled) setMessages((shown) => (shown.t === loaded.t ? shown : loaded));
+    });
     return () => { cancelled = true; };
   }, [lang]);
 

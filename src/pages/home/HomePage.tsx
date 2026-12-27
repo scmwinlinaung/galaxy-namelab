@@ -19,6 +19,7 @@ import { ANIMATION, ROUTES } from '../../constants';
 import { VisitorService } from '@api/index';
 import { useI18n } from '../../i18n/I18nProvider';
 import { emph, fmt, rich } from '../../i18n/format';
+import { portfolioImage } from '../../utils/portfolioImage';
 
 // Module-level variable to guarantee the API is only called once per page load
 let hasRecordedVisit = false;
@@ -42,9 +43,9 @@ const featuredLogos = [
 
 // The three teaser stories: brand + logo; text comes from translations (same order)
 const teaserBrands = [
-    { name: 'She Shines', logo: '/portfolio/1.Gems&Jewelry.jpg' },
-    { name: 'Iron Gate', logo: '/portfolio/6.Real%20Estate.png' },
-    { name: 'Tech Nova', logo: '/portfolio/9.Computer%20Training.png' },
+    { name: 'She Shines', logo: '1.Gems&Jewelry.jpg' },
+    { name: 'Iron Gate', logo: '6.Real Estate.png' },
+    { name: 'Tech Nova', logo: '9.Computer Training.png' },
 ];
 
 const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
@@ -424,8 +425,9 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                                     className="aspect-square bg-white rounded-2xl p-2 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group hover:scale-105 hover:border-primary-400 transition-all duration-300"
                                 >
                                     <img
-                                        src={`/portfolio/${logo.fileName}`}
+                                        src={portfolioImage(logo.fileName)}
                                         alt={logo.title}
+                                        loading="lazy"
                                         className="max-w-full max-h-full object-contain"
                                         onError={(e) => {
                                             (e.target as HTMLImageElement).src = 'https://via.placeholder.com/150?text=Logo';
@@ -477,7 +479,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                                         </p>
                                     </div>
                                     <div className="aspect-square w-24 bg-white border border-gray-100 p-2 rounded-xl flex items-center justify-center">
-                                        <img src={brand.logo} alt={fmt(t.proven.logoAlt, { name: brand.name })} className="max-w-full max-h-full object-contain" />
+                                        <img src={portfolioImage(brand.logo)} loading="lazy" alt={fmt(t.proven.logoAlt, { name: brand.name })} className="max-w-full max-h-full object-contain" />
                                     </div>
                                 </div>
                             );
