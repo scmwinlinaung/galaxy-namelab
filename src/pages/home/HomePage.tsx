@@ -197,7 +197,7 @@ const HomePage: React.FC<HomePageProps> = ({ isLoginModalOpen, setIsLoginModalOp
                         ))}
                     </tbody>
                 </table>
-                <p className="mt-8 text-center text-base md:text-lg italic text-gray-700 font-body max-w-2xl mx-auto text-balance">{t.power.caption}</p>
+                <p className="mt-10 text-center text-xl md:text-3xl font-bold italic leading-snug text-primary-700 font-display max-w-3xl mx-auto text-balance">{t.power.caption}</p>
             </div>
         </Section>
 
