@@ -169,7 +169,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Main Content Section */}
-            <main className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 text-white relative overflow-hidden pt-[88px] sm:pt-24 xl:pt-20 pb-20">
+            <main className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900 text-white relative overflow-hidden pt-[88px] sm:pt-24 xl:pt-20 pb-12 md:pb-16">
                 {/* Background Elements */}
                 <div className="absolute inset-0">
                     <div className="absolute top-0 left-0 w-96 h-96 bg-purple-600/10 rounded-full filter blur-3xl animate-pulse"></div>
@@ -252,7 +252,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     exit={{ opacity: 0, scale: 0.9 }}
                                     viewport={{ once: true }}
                                     custom={0.5 + index * 0.1}
-                                    className="group mb-10 md:mb-16"
+                                    className="group mb-10 md:mb-16 last:mb-0"
                                 >
                                     <div className="bg-gray-900/60 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-gray-800/50 hover:shadow-3xl hover:shadow-purple-900/20 transition-all duration-500 hover:-translate-y-1">
                                         {/* Header Section */}
@@ -444,7 +444,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
             </main>
 
             {/* Conclusion Section */}
-            <Section variant="dark">
+            <Section variant="dark" py="pt-12 md:pt-16 pb-16 md:pb-24">
                 <motion.div
                     // @ts-ignore
                     variants={fadeUp}

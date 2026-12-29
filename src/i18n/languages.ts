@@ -80,6 +80,20 @@ const languageFromLink = (): LocaleChoice | null => {
   }
 };
 
+// The visitor picked a language in the menu: the link no longer decides, also
+// after a refresh.
+export const forgetLinkLanguage = () => {
+  try {
+    sessionStorage.removeItem(LINK_LANGUAGE_KEY);
+  } catch {
+    // storage unavailable
+  }
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('lang')) return;
+  url.searchParams.delete('lang');
+  window.history.replaceState(window.history.state, '', url);
+};
+
 const languageFromBrowser = (): LocaleChoice | null => {
   const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
   for (const pref of prefs) {
@@ -89,18 +103,18 @@ const languageFromBrowser = (): LocaleChoice | null => {
   return null;
 };
 
-// 1. the visitor's own saved choice, 2. ?lang= in the link, 3. the browser's
+// 1. ?lang= in the link, 2. the visitor's own saved choice, 3. the browser's
 // language, 4. the region (only if the browser is in English or a language we
 // don't have), 5. English.
 export const detectInitialLanguage = (): LocaleChoice => {
+  const fromLink = languageFromLink();
+  if (fromLink) return fromLink;
   try {
     const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (isLocaleChoice(saved)) return saved;
   } catch {
     // storage unavailable
   }
-  const fromLink = languageFromLink();
-  if (fromLink) return fromLink;
   const fromBrowser = languageFromBrowser();
   if (fromBrowser && fromBrowser !== 'en') return fromBrowser;
   return languageFromTimeZone() ?? DEFAULT_LANGUAGE;

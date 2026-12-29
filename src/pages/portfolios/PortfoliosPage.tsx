@@ -164,7 +164,7 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
     return (
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
-            <main className="min-h-screen w-full bg-primary-950 text-primary-50 pt-[88px] sm:pt-24 xl:pt-32 pb-32 relative overflow-hidden">
+            <main className="min-h-screen w-full bg-primary-950 text-primary-50 pt-[88px] sm:pt-24 xl:pt-32 pb-16 md:pb-24 relative overflow-hidden">
                 {/* Background Blobs */}
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply blur-3xl opacity-15 pointer-events-none" />
                 <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply blur-3xl opacity-15 pointer-events-none" />

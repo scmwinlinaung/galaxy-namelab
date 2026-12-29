@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import en from './locales/en';
 import type { Messages } from './locales/en';
-import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, LanguageCode, LocaleChoice, contentLanguageOf } from './languages';
+import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY, LanguageCode, LocaleChoice, contentLanguageOf, forgetLinkLanguage } from './languages';
 import { LoadedMessages, loadMessages } from './messages';
 
 interface I18nContextValue {
@@ -50,6 +50,7 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({ initialChoice, initi
     } catch {
       // storage unavailable — choice lasts for this visit only
     }
+    forgetLinkLanguage();
     setChoice(next);
   }, []);
 

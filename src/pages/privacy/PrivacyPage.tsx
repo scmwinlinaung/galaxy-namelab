@@ -31,7 +31,7 @@ const PrivacyPage: React.FC<PrivacyPageProps> = ({ isLoginModalOpen, setIsLoginM
     return (
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
-            <main className="min-h-screen w-full bg-primary-950 text-primary-100 px-6 pt-[88px] sm:pt-24 xl:pt-40 pb-24">
+            <main className="min-h-screen w-full bg-primary-950 text-primary-100 px-6 pt-[88px] sm:pt-24 xl:pt-40 pb-16 md:pb-24">
                 <div className="max-w-3xl mx-auto font-body text-base leading-relaxed">
                     <h1 className="text-3xl md:text-5xl font-extrabold text-white font-display">{t.title}</h1>
                     <p className="mt-3 text-sm text-primary-300">

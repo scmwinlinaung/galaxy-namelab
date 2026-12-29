@@ -27,7 +27,7 @@ const EnglishOnlyNote: React.FC<{ label: string; headline: string; body: string 
             <p className="text-amber-300 font-bold text-lg md:text-xl">
                 {label} – {headline}
             </p>
-            <p className="text-white/90 text-sm md:text-base leading-relaxed mt-2 max-w-3xl">{body}</p>
+            <p className="text-white/90 text-sm md:text-base leading-relaxed mt-2">{body}</p>
         </div>
     </div>
 );
@@ -145,7 +145,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Hero Section - Beautiful Dark Cosmic Design */}
-            <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-primary-950 text-primary-50 overflow-hidden px-4 pt-[88px] sm:pt-24 xl:pt-32 pb-32">
+            <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-primary-950 text-primary-50 overflow-hidden px-4 pt-[88px] sm:pt-24 xl:pt-32 pb-16 md:pb-24">
                 {/* Background Blobs - Updated for dark theme */}
                 <motion.div
                     className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply blur-3xl opacity-20"
@@ -178,7 +178,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                 </motion.div>
 
                 {/* Main Content - Still in hero section for cosmic styling */}
-                <div className="w-full max-w-7xl mx-auto mb-16">
+                <div className="w-full max-w-7xl mx-auto">
                     {/* Loading State */}
                     {loading && (
                         <div className="text-center py-12">
@@ -244,7 +244,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     animate="visible"
                                     custom={0.2 + categoryIndex * 0.3}
                                     id={`plans-${category.toLowerCase()}`}
-                                    className="mb-14 md:mb-20 scroll-mt-20"
+                                    className="mb-14 md:mb-20 last:mb-0 scroll-mt-20"
                                 >
                                     <div className="text-center mb-8 md:mb-12">
                                         <h2 className="text-2xl md:text-4xl font-bold text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 to-amber-400 mb-6 md:mb-10">

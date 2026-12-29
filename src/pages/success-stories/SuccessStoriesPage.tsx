@@ -278,7 +278,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
     return (
         <PageWrapper>
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
-            <main className="min-h-screen w-full bg-primary-950 text-primary-50 pt-[88px] sm:pt-24 xl:pt-32 pb-32 relative overflow-hidden">
+            <main className="min-h-screen w-full bg-primary-950 text-primary-50 pt-[88px] sm:pt-24 xl:pt-32 pb-16 md:pb-24 relative overflow-hidden">
                 {/* Space Dust / Stars effect */}
                 <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/40 via-primary-950 to-primary-950 pointer-events-none" />
 
@@ -338,7 +338,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
 
                     {tab === 'business' ? (
                         <section id="panel-business" role="tabpanel" aria-labelledby="tab-business">
-                            <div className="text-center mb-16 md:mb-20">
+                            <div className="text-center mb-12 md:mb-16">
                                 <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-primary-200 mb-6 font-display">
                                     {t.subtitle}
                                 </h2>

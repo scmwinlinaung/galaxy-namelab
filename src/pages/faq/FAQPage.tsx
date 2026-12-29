@@ -123,7 +123,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
             <Header isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />
 
             {/* Hero Section */}
-            <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-primary-950 text-primary-50 overflow-hidden px-4 pt-[88px] sm:pt-24 xl:pt-32 pb-32">
+            <section className="relative w-full min-h-screen flex flex-col items-center justify-start text-center bg-primary-950 text-primary-50 overflow-hidden px-4 pt-[88px] sm:pt-24 xl:pt-32 pb-16 md:pb-24">
                 {/* Background Blobs */}
                 <motion.div
                     className="absolute top-1/4 left-1/4 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply blur-3xl opacity-20"
@@ -242,7 +242,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                     initial="hidden"
                     animate="visible"
                     custom={1.0}
-                    className="w-full max-w-4xl mx-auto mt-16 mb-8"
+                    className="w-full max-w-4xl mx-auto mt-16"
                 >
                     <div className="bg-gradient-to-r from-purple-900/50 to-amber-900/50 backdrop-blur-md rounded-3xl p-8 border border-purple-700/50 shadow-xl text-center">
                         <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
