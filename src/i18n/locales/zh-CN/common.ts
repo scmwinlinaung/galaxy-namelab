@@ -34,6 +34,11 @@ const common: Messages['common'] = {
     tagline: '以宇宙能量精心打造，由星辰指引',
   },
   scrollToTop: '返回顶部',
+  notFound: {
+    title: '找不到此页面',
+    body: '这个链接可能已失效，或地址输入有误。',
+    home: '返回首页',
+  },
 };
 
 export default common;

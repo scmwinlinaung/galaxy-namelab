@@ -16,7 +16,7 @@ const account: Messages['account'] = {
     forgotPassword: '비밀번호를 잊으셨나요?',
     signingIn: '로그인 중...',
     creatingAccount: '계정 생성 중...',
-    submitLogin: '계정에 로그인',
+    submitLogin: '로그인',
     submitRegister: '계정 만들기',
     toggleLogin: '계정이 없으신가요?',
     toggleRegister: '이미 계정이 있으신가요?',

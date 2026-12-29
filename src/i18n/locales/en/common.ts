@@ -32,6 +32,11 @@ const common = {
     tagline: 'Crafted with cosmic energy and guided by the stars',
   },
   scrollToTop: 'Scroll to top',
+  notFound: {
+    title: 'Page not found',
+    body: 'This link may be old or mistyped. Let us help you find your way.',
+    home: 'Back to Home',
+  },
 };
 
 export default common;

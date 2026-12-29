@@ -230,7 +230,7 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                 >
                   <FiPackage className="text-purple-400 text-5xl drop-shadow-lg" />
                 </motion.div>
-                <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 drop-shadow-2xl font-display">
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 drop-shadow-2xl font-display">
                   {t.title}
                 </h1>
               </div>
@@ -265,13 +265,13 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                     <FiLock className="text-6xl text-purple-400" />
                   </div>
                 </motion.div>
-                <h3 className="text-3xl font-bold text-white mb-4">{t.loginRequired}</h3>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{t.loginRequired}</h3>
                 <p className="text-lg text-primary-200 mb-8 max-w-md mx-auto">
                   {t.loginPrompt}
                 </p>
                 <button
                   onClick={() => setIsLoginModalOpen(true)}
-                  className="group px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-amber-600 hover:from-purple-500 hover:via-purple-400 hover:to-amber-500 text-white rounded-full font-bold shadow-lg shadow-purple-900/50 hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 active:scale-95"
+                  className="group px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-600 to-amber-600 hover:from-purple-700 hover:via-purple-700 hover:to-amber-700 text-white rounded-full font-bold shadow-lg shadow-purple-900/50 hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 active:scale-95"
                 >
                   <span className="flex items-center gap-2">
                     {t.loginToContinue}
@@ -339,13 +339,13 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                     <FiPackage className="text-6xl text-purple-400" />
                   </div>
                 </motion.div>
-                <h3 className="text-3xl font-bold text-white mb-4">{t.noOrders}</h3>
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">{t.noOrders}</h3>
                 <p className="text-lg text-primary-200 mb-8 max-w-md mx-auto">
                   {t.noOrdersBody}
                 </p>
                 <button
                   onClick={() => window.location.href = '/pricing'}
-                  className="group px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-500 to-amber-600 hover:from-purple-500 hover:via-purple-400 hover:to-amber-500 text-white rounded-full font-bold shadow-lg shadow-purple-900/50 hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 active:scale-95"
+                  className="group px-8 py-4 bg-gradient-to-r from-purple-600 via-purple-600 to-amber-600 hover:from-purple-700 hover:via-purple-700 hover:to-amber-700 text-white rounded-full font-bold shadow-lg shadow-purple-900/50 hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 active:scale-95"
                 >
                   <span className="flex items-center gap-2">
                     {t.browsePackages}
@@ -383,12 +383,12 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                       {/* Order Header */}
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-6 border-b border-primary-700/50">
                         <div className="flex items-center gap-3">
-                          <div className="p-3 bg-gradient-to-br from-purple-600/20 to-amber-600/20 rounded-xl border border-purple-500/30">
+                          <div className="shrink-0 p-3 bg-gradient-to-br from-purple-600/20 to-amber-600/20 rounded-xl border border-purple-500/30">
                             <FiPackage className="text-2xl text-purple-400" />
                           </div>
                           <div className="text-left">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">{t.orderId}</p>
-                            <p className="text-lg font-bold text-white tracking-wide">{order._id}</p>
+                            <p className="text-xs text-primary-300 uppercase tracking-wider font-semibold mb-1">{t.orderId}</p>
+                            <p className="text-base sm:text-lg font-bold text-white sm:tracking-wide break-all">{order._id}</p>
                           </div>
                         </div>
                         <div className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border shadow-lg ${statusBadge.color}`}>
@@ -406,14 +406,14 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                         {/* Package & Business Info */}
                         <div className="space-y-4">
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-2">{t.package}</p>
-                            <p className="text-white font-bold text-lg mb-1">{order.package.translations?.[lang]?.plan?.name || order.package.plan.name}</p>
+                            <p className="text-xs text-primary-300 uppercase tracking-wider font-semibold mb-2">{t.package}</p>
+                            <p className="text-white font-bold text-lg mb-1">{order.package?.translations?.[lang]?.plan?.name || order.package?.plan?.name || '—'}</p>
                             <p className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-amber-400 bg-clip-text text-transparent">
-                              ${order.package.price.amount}
+                              {order.package?.price ? `$${order.package.price.amount}` : ''}
                             </p>
                           </div>
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-1">{t.businessName}</p>
+                            <p className="text-xs text-primary-300 uppercase tracking-wider font-semibold mb-1">{t.businessName}</p>
                             <p className="text-white font-medium">{order.businessInfo.fullName}</p>
                             {order.businessInfo.gender && t.genderValues[order.businessInfo.gender] && (
                               <p className="text-sm text-primary-300 mt-1">{t.genderValues[order.businessInfo.gender]}</p>
@@ -424,14 +424,14 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                         {/* Payment Info */}
                         <div className="space-y-4">
                           <div className="bg-primary-800/30 rounded-xl p-4 border border-primary-700/50 h-full">
-                            <p className="text-xs text-primary-400 uppercase tracking-wider font-semibold mb-3">{t.paymentDetails}</p>
+                            <p className="text-xs text-primary-300 uppercase tracking-wider font-semibold mb-3">{t.paymentDetails}</p>
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
-                                <span className="text-sm text-primary-400">{t.gateway}</span>
+                                <span className="text-sm text-primary-300">{t.gateway}</span>
                                 <span className="text-white font-semibold capitalize">{order.payment.gateway}</span>
                               </div>
                               <div className="flex items-center justify-between">
-                                <span className="text-sm text-primary-400">{t.paymentStatus}</span>
+                                <span className="text-sm text-primary-300">{t.paymentStatus}</span>
                                 <span className={`text-sm font-bold ${order.payment.status === 'completed' ? 'text-green-400' : 'text-amber-400'}`}>
                                   {t.paymentStatusValues[order.payment.status as keyof typeof t.paymentStatusValues] || order.payment.status}
                                 </span>
@@ -444,11 +444,11 @@ const OrdersPage: React.FC<OrdersPageProps> = ({ isLoginModalOpen, setIsLoginMod
                         <div className="space-y-4">
                           <div className="bg-gradient-to-br from-primary-800/50 to-primary-900/50 rounded-xl p-4 border border-primary-700/50 h-full flex flex-col justify-center">
                             <div className="flex items-center justify-center gap-2 mb-3">
-                              <FiFileText className="text-2xl text-primary-400" />
+                              <FiFileText className="text-2xl text-primary-300" />
                               <p className="text-sm font-semibold text-primary-300">{t.reportStatus}</p>
                             </div>
                             <div className="px-4 py-3 bg-primary-900/60 rounded-lg text-center">
-                              <p className="text-sm text-primary-400">{t.reportPending}</p>
+                              <p className="text-sm text-primary-300">{t.reportPending}</p>
                             </div>
                           </div>
                         </div>

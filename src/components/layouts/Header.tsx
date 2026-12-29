@@ -24,6 +24,37 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
 
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
+    // Phones/tablets: the top bar scrolls away with the page, then slides back in
+    // as soon as the visitor scrolls up, so the menu is never far away.
+    // 'top' = in its normal place; 'shown'/'hidden' = fixed to the screen.
+    const [bar, setBar] = useState<'top' | 'shown' | 'hidden'>('top');
+    useEffect(() => {
+        if (isMenuOpen) return;
+        const small = window.matchMedia('(max-width: 1279px)');
+        let lastY = window.scrollY;
+        const onScroll = () => {
+            const y = window.scrollY;
+            if (!small.matches || y <= 4) {
+                lastY = y;
+                setBar('top');
+                return;
+            }
+            if (Math.abs(y - lastY) < 8) return;
+            const goingUp = y < lastY;
+            lastY = y;
+            setBar((b) => {
+                if (goingUp) return b === 'top' && y < 100 ? 'top' : 'shown';
+                return b === 'top' ? 'top' : 'hidden';
+            });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, [isMenuOpen]);
+
     const navLinks = NAVIGATION.ITEMS;
 
     const checkAuthStatus = () => {
@@ -107,7 +138,12 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
     };
 
     return (
-        <header className="absolute top-0 left-0 w-full px-6 py-4 z-50">
+        <header
+            className={`top-0 left-0 w-full px-6 z-50 ${bar === 'top'
+                ? 'absolute py-4'
+                : `fixed py-2 bg-primary-950/95 border-b border-primary-700/50 shadow-lg transition-transform duration-300 ${bar === 'hidden' ? '-translate-y-full has-[:focus-visible]:translate-y-0' : 'animate-[header-in_0.3s_ease-out]'}`
+                }`}
+        >
             <nav className="container mx-auto flex justify-between items-center">
 
                 {/* Logo */}
@@ -153,7 +189,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                         <div className="relative ml-6" ref={userMenuRef}>
                             <button
                                 onClick={toggleUserMenu}
-                                className="flex items-center space-x-2 border border-primary-400 text-primary-400 px-4 py-1.5 rounded-full hover:bg-primary-400 hover:text-white transition-all duration-300 font-semibold"
+                                className="flex items-center space-x-2 border border-primary-300 text-primary-300 px-4 py-1.5 rounded-full hover:bg-primary-400 hover:text-white transition-all duration-300 font-semibold"
                             >
                                 <span>{getUserDisplayName()}</span>
                                 <FiChevronDown className={`w-4 h-4 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
@@ -219,7 +255,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                     ) : (
                         <button
                             onClick={handleLoginClick}
-                            className="ml-6 whitespace-nowrap border border-primary-400 text-primary-400 px-4 py-1.5 rounded-full hover:bg-primary-400 hover:text-white transition-all duration-300 font-semibold"
+                            className="ml-6 whitespace-nowrap border border-primary-300 text-primary-300 px-4 py-1.5 rounded-full hover:bg-primary-400 hover:text-white transition-all duration-300 font-semibold"
                         >
                             {t.common.nav.login}
                         </button>
@@ -233,8 +269,9 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                     {/* Mobile Menu Button */}
                     <button
                         onClick={toggleMenu}
-                        className="text-white hover:text-primary-300 transition-colors duration-300"
+                        className="p-1.5 -m-1.5 text-white hover:text-primary-300 transition-colors duration-300"
                         aria-label={t.common.nav.toggleMenu}
+                        aria-expanded={isMenuOpen}
                     >
                         {isMenuOpen ? (
                             <FiX className="w-8 h-8" />
@@ -252,9 +289,9 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                     animate={ANIMATION.VARIANTS.SLIDE.ANIMATE}
                     exit={ANIMATION.VARIANTS.SLIDE.EXIT}
                     transition={ANIMATION.VARIANTS.SLIDE.TRANSITION}
-                    className="xl:hidden mt-4 bg-primary-900/95 backdrop-blur-md rounded-2xl p-4 border border-primary-600/30"
+                    className="xl:hidden mt-2 max-h-[calc(100dvh-88px)] overflow-y-auto overscroll-contain bg-primary-900/95 backdrop-blur-md rounded-2xl p-3 border border-primary-600/30"
                 >
-                    <nav className="flex flex-col space-y-4 text-lg">
+                    <nav className="flex flex-col text-lg">
                         {navLinks.map((link) => (
                             <NavLink
                                 key={link.to}
@@ -262,7 +299,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                                 onClick={() => setIsMenuOpen(false)}
                                 className={({ isActive }) =>
                                     `transition-colors duration-300 px-4 py-2 rounded-lg ${isActive
-                                        ? 'text-primary-400 bg-primary-800/50'
+                                        ? 'text-primary-300 bg-primary-800/50'
                                         : 'text-white hover:text-primary-300 hover:bg-primary-800/30'
                                     }`
                                 }
@@ -272,7 +309,7 @@ const Header: React.FC<HeaderProps> = ({ isLoginModalOpen, setIsLoginModalOpen }
                         ))}
 
                         {isAuthenticated ? (
-                            <div className="border-t border-primary-600/30 pt-4">
+                            <div className="border-t border-primary-600/30 mt-2 pt-2">
                                 <button
                                     onClick={toggleUserMenu}
                                     className="w-full transition-colors duration-300 px-4 py-2 rounded-lg text-white hover:text-primary-300 hover:bg-primary-800/30 text-left font-semibold flex items-center justify-between"

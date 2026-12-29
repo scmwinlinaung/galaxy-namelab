@@ -27,7 +27,7 @@ const EnglishOnlyNote: React.FC<{ label: string; headline: string; body: string 
             <p className="text-amber-300 font-bold text-lg md:text-xl">
                 {label} – {headline}
             </p>
-            <p className="text-white/90 text-sm md:text-base leading-relaxed mt-2">{body}</p>
+            <p className="text-white/90 text-sm md:text-base leading-relaxed mt-2 max-w-3xl">{body}</p>
         </div>
     </div>
 );
@@ -166,7 +166,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                     custom={0.1}
                     className="w-full max-w-5xl mb-12 xl:mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-800 shadow-2xl"
                 >
-                    <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
                         {tp.title}
                     </h1>
                     <p className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-white font-display">
@@ -227,7 +227,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                 e.preventDefault();
                                                 document.getElementById(`plans-${category.toLowerCase()}`)?.scrollIntoView({ behavior: 'smooth' });
                                             }}
-                                            className="px-4 py-2.5 rounded-full text-sm font-semibold bg-primary-900/90 backdrop-blur border border-primary-600/60 text-primary-100 hover:text-white hover:border-amber-400/70 transition-colors"
+                                            className="[word-break:normal]! [:lang(ko)_&]:[word-break:keep-all]! text-center px-4 py-2.5 rounded-full text-sm font-semibold bg-primary-900/90 backdrop-blur border border-primary-600/60 text-primary-100 hover:text-white hover:border-amber-400/70 transition-colors"
                                         >
                                             {name}
                                         </a>
@@ -244,10 +244,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                     animate="visible"
                                     custom={0.2 + categoryIndex * 0.3}
                                     id={`plans-${category.toLowerCase()}`}
-                                    className="mb-20 scroll-mt-20"
+                                    className="mb-14 md:mb-20 scroll-mt-20"
                                 >
-                                    <div className="text-center mb-12">
-                                        <h2 className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400 mb-6 md:mb-10">
+                                    <div className="text-center mb-8 md:mb-12">
+                                        <h2 className="text-2xl md:text-4xl font-bold text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 to-amber-400 mb-6 md:mb-10">
                                             {categoryName}
                                         </h2>
                                         <p className="text-lg md:text-xl text-white max-w-4xl mx-auto leading-relaxed font-light">
@@ -260,6 +260,33 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         </p>
                                     </div>
 
+                                    {/* Phones show one card at a time: compare the plans here first */}
+                                    <table className="md:hidden w-full mb-8 text-left border-collapse bg-primary-900/50 border border-primary-700/60 rounded-2xl overflow-hidden">
+                                        <thead>
+                                            <tr className="text-xs text-primary-200 align-bottom">
+                                                <th scope="col" className="p-3 max-[359px]:px-2 font-semibold">{tp.packageFallback}</th>
+                                                <th scope="col" className="py-3 px-1 font-semibold">{tp.fromGalaxy}</th>
+                                                <th scope="col" className="py-3 px-1 font-semibold">{tp.fromYou}</th>
+                                                <th scope="col" className="p-3 max-[359px]:px-2 font-semibold text-right">{t.common.nav.pricing}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {categoryPackages.map(({ pkg, original }) => {
+                                                const max = pkg.submissionPolicy?.maxNamesPerSubmission;
+                                                return (
+                                                    <tr key={original._id} className={`border-t border-primary-700/50 text-sm max-[359px]:text-xs text-white ${pkg.plan?.isPopular ? 'bg-amber-400/10' : ''}`}>
+                                                        <th scope="row" className="p-3 max-[359px]:px-2 font-semibold">
+                                                            <a href={`#plan-${original._id}`} className="text-amber-300 underline underline-offset-4 decoration-amber-300/50">{pkg.plan?.name || tp.packageFallback}</a>
+                                                        </th>
+                                                        <td className="py-3 px-1">{fmt(tp.namesCount, { count: pkg.deliverables?.generatedNames ?? 0 })}</td>
+                                                        <td className="py-3 px-1">{typeof max === 'number' && max > 0 ? fmt(tp.namesCount, { count: max }) : tp.unlimitedNames}</td>
+                                                        <td className="p-3 max-[359px]:px-2 text-right text-base max-[359px]:text-sm font-bold">${pkg.price?.amount || 0}</td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+
                                     {/* Package Grid */}
                                     {/* Top padding leaves room for the "Most Popular" badge, which sits
                                         above its card (and the card is enlarged on desktop). */}
@@ -268,12 +295,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             <motion.div
                                                 // @ts-ignore
                                                 key={pkg._id || pkg.id}
+                                                id={`plan-${original._id}`}
                                                 variants={fadeUp}
                                                 initial="hidden"
                                                 animate="visible"
                                                 custom={0.3 + categoryIndex * 0.3 + pkgIndex * 0.1}
                                                 className={`relative ${pkg.plan?.isPopular ? 'lg:scale-105' : ''
-                                                    } transition-all duration-300 hover:-translate-y-1 flex flex-col mb-10`}
+                                                    } transition-all duration-300 hover:-translate-y-1 flex flex-col mb-2 md:mb-10 scroll-mt-24`}
                                             >
                                                 {pkg.plan?.isPopular && (
                                                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
@@ -295,15 +323,15 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     )}
 
                                                     {/* Header with improved styling */}
-                                                    <div className="relative text-center mb-6">
+                                                    <div className="relative text-center mb-4 md:mb-6">
                                                         {pkg.plan?.isPopular && (
-                                                            <div className="flex justify-center mb-4">
+                                                            <div className="hidden md:flex justify-center mb-4">
                                                                 <MdWorkspacePremium className="text-amber-500 text-3xl drop-shadow-lg" aria-hidden="true" />
                                                             </div>
                                                         )}
-                                                        <h3 className="font-bold text-primary-50 mb-3 text-2xl">{pkg.plan?.name || tp.packageFallback}</h3>
+                                                        <h3 className="font-bold text-primary-50 mb-1 md:mb-3 text-2xl">{pkg.plan?.name || tp.packageFallback}</h3>
                                                         {(pkg.path?.description || pkg.path?.name) && (
-                                                            <div className="text-amber-400 font-medium text-sm mb-2">
+                                                            <div className="hidden md:block text-amber-400 font-medium text-sm mb-2">
                                                                 {pkg.path.description || pkg.path.name}
                                                             </div>
                                                         )}
@@ -320,13 +348,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                         <div className="text-3xl font-bold text-white mb-1">
                                                             ${pkg.price?.amount || 0}
                                                         </div>
-                                                        <div className="text-sm text-primary-300 opacity-80">
+                                                        <div className="text-sm text-primary-200">
                                                             {pkg.price?.currency || 'USD'}
                                                         </div>
                                                     </div>
 
                                                     {pkg.description && (
-                                                        <p className="relative text-primary-100 text-sm leading-relaxed text-center mb-6">
+                                                        <p className="relative text-primary-100 text-sm leading-relaxed text-center mb-4 md:mb-6">
                                                             {pkg.description}
                                                         </p>
                                                     )}
@@ -378,7 +406,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     </dl>
 
                                                     {/* Enhanced Button Container - Always at bottom */}
-                                                    <div className="mt-8 relative z-10">
+                                                    <div className="mt-5 md:mt-8 relative z-10">
                                                         <Button
                                                             className={`w-full relative overflow-hidden group ${pkg.plan?.isPopular
                                                                 ? 'bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-900 font-bold shadow-lg hover:shadow-amber-400/50 text-lg py-4'

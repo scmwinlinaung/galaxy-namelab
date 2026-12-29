@@ -15,6 +15,7 @@ const inquiry = {
   // Labels only — the values sent to the team stay in English.
   topics: {
     placeholder: 'Select a topic...',
+    freeCheck: 'Free Name Check',
     general: 'General Inquiry',
     business: 'Corporate & Business Naming',
     individual: 'Individual Fortune Naming',
@@ -22,9 +23,10 @@ const inquiry = {
     support: 'Order Issues & Technical Support',
   },
   message: 'Message / Details *',
+  freeCheckHint: 'Please write your current name (or business name), date of birth, birth time and birth place. The check is free, for one current name per person.',
   messagePlaceholder: 'Please write the details of your inquiry...',
-  sending: 'Sending Inquiry...',
-  submit: 'Submit Inquiry Request',
+  sending: 'Sending...',
+  submit: 'Send Inquiry',
   submitFailed: 'Failed to submit inquiry to our servers.',
   unexpected: 'An unexpected error occurred while processing your inquiry.',
   successTitle: 'Inquiry Transmitted!',

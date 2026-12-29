@@ -375,7 +375,7 @@ const CheckoutFormFields: React.FC<{
             <p className="text-primary-100 text-sm md:text-base leading-relaxed font-body">
               {rich(t.success.accountCreatedBody, { email: <span className="font-semibold text-white underline">{localStorage.getItem(STORAGE_KEYS.USER_EMAIL)}</span> })}
             </p>
-            <p className="text-xs text-primary-300 font-body opacity-90 leading-normal border-t border-primary-850 pt-3 mt-3">
+            <p className="text-sm text-primary-300 font-body leading-normal border-t border-primary-850 pt-3 mt-3">
               {t.success.checkInbox}
             </p>
           </div>
@@ -471,7 +471,7 @@ const CheckoutFormFields: React.FC<{
             placeholder={t.fields.fullNamePlaceholder}
             disabled={checkoutState.loading}
             required
-            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all font-body text-sm md:text-base"
+            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all font-body text-base"
           />
         </div>
 
@@ -486,7 +486,7 @@ const CheckoutFormFields: React.FC<{
             onChange={handleBusinessInfoChange}
             disabled={checkoutState.loading}
             required
-            className={`w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-sm md:text-base cursor-pointer ${businessInfo.gender ? 'text-white' : 'text-primary-400'}`}
+            className={`w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-base cursor-pointer ${businessInfo.gender ? 'text-white' : 'text-primary-300'}`}
           >
             <option value="" disabled>{t.fields.genderPlaceholder}</option>
             <option value="male">{t.fields.genderMale}</option>
@@ -506,7 +506,7 @@ const CheckoutFormFields: React.FC<{
             onChange={handleBusinessInfoChange}
             disabled={checkoutState.loading}
             required
-            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-sm md:text-base"
+            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-base"
           />
         </div>
 
@@ -522,7 +522,7 @@ const CheckoutFormFields: React.FC<{
             onChange={handleBusinessInfoChange}
             disabled={checkoutState.loading}
             required
-            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-sm md:text-base"
+            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-base"
           />
         </div>
 
@@ -539,7 +539,7 @@ const CheckoutFormFields: React.FC<{
             placeholder={t.fields.birthPlacePlaceholder}
             disabled={checkoutState.loading}
             required
-            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all font-body text-sm md:text-base"
+            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all font-body text-base"
           />
         </div>
 
@@ -560,7 +560,7 @@ const CheckoutFormFields: React.FC<{
             disabled={checkoutState.loading}
             required
             rows={3}
-            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none font-body text-sm md:text-base"
+            className="w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none font-body text-base"
           />
         </div>
 
@@ -589,7 +589,7 @@ const CheckoutFormFields: React.FC<{
             ))}
           </div>
           {businessInfo.preferredSyllables.length > 0 && (
-            <p className="text-xs text-primary-400 mt-2 font-body">
+            <p className="text-sm text-primary-300 mt-2 font-body">
               {fmt(t.fields.selectedSyllables, { list: [...businessInfo.preferredSyllables].sort((a, b) => a - b).join(', ') })}
             </p>
           )}
@@ -605,14 +605,14 @@ const CheckoutFormFields: React.FC<{
             value={replyLanguage}
             onChange={setReplyLanguage}
             disabled={checkoutState.loading}
-            className={`w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-sm md:text-base cursor-pointer ${replyLanguage ? 'text-white' : 'text-primary-400'}`}
+            className={`w-full px-4 py-3 bg-primary-800/50 border border-primary-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all [color-scheme:dark] font-body text-base cursor-pointer ${replyLanguage ? 'text-white' : 'text-primary-300'}`}
           />
         </div>
 
         {/* Note */}
         <div className="bg-primary-800/30 border border-primary-700 rounded-xl p-4">
           <p className="text-sm font-semibold text-purple-400 mb-2 font-body">{t.noteTitle}</p>
-          <ul className="space-y-1.5 text-xs text-primary-300 leading-relaxed font-body list-disc pl-4 marker:text-purple-400">
+          <ul className="space-y-1.5 text-sm text-primary-200 leading-relaxed font-body list-disc pl-4 marker:text-purple-400">
             {t.noteSteps.map((step) => (
               <li key={step.title}>
                 <strong className="text-white">{step.title}</strong>{' '}
@@ -657,7 +657,7 @@ const CheckoutFormFields: React.FC<{
           />
         </div>
 
-        <div className="flex items-center gap-2 text-primary-400 text-xs font-body">
+        <div className="flex items-center gap-2 text-primary-300 text-xs font-body">
           <FiLock className="text-green-400" />
           <span>{t.securedByStripe}</span>
         </div>
@@ -703,7 +703,7 @@ const CheckoutFormFields: React.FC<{
         <button
           type="submit"
           disabled={!stripe || !isElementsReady || checkoutState.loading}
-          className="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-amber-600 hover:from-purple-500 hover:to-amber-500 text-white rounded-full font-bold shadow-lg hover:shadow-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer text-sm md:text-base"
+          className="flex-1 px-6 py-3 bg-gradient-to-r from-purple-600 to-amber-600 hover:from-purple-700 hover:to-amber-700 text-white rounded-full font-bold shadow-lg hover:shadow-purple-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer text-sm md:text-base"
         >
           {checkoutState.loading ? (
             <>
@@ -737,7 +737,7 @@ const CheckoutFormFields: React.FC<{
         </div>
       )}
 
-      <p className="text-primary-300 text-xs font-body leading-normal text-center opacity-85">
+      <p className="text-primary-300 text-sm font-body leading-normal text-center">
         {t.confirmationEmailNote}
       </p>
     </form>
@@ -907,11 +907,11 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: 'spring', duration: 0.3 }}
-              className="relative w-full max-w-2xl bg-gradient-to-br from-primary-900 to-primary-950 rounded-3xl shadow-2xl border border-primary-700 overflow-hidden"
+              className="relative flex flex-col max-h-[calc(100dvh-2rem)] w-full max-w-2xl bg-gradient-to-br from-primary-900 to-primary-950 rounded-3xl shadow-2xl border border-primary-700 overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {isStripeTestMode && (
-                <div className="bg-amber-500/20 border-b border-amber-500/50 px-6 py-3 flex items-center justify-center gap-2">
+                <div className="shrink-0 bg-amber-500/20 border-b border-amber-500/50 px-6 py-3 flex items-center justify-center gap-2">
                   <FiAlertCircle className="text-amber-400" />
                   <span className="text-amber-200 text-sm font-medium font-body">
                     {t.testMode}
@@ -919,7 +919,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
               )}
 
-              <div className="sticky top-0 bg-primary-900/90 backdrop-blur-md border-b border-primary-700 px-6 py-5 flex items-center justify-between z-10">
+              <div className="shrink-0 sticky top-0 bg-primary-900/90 backdrop-blur-md border-b border-primary-700 px-6 py-3 sm:py-5 flex items-center justify-between z-10">
                 <div>
                   <h2 className="text-xl md:text-2xl font-bold text-white font-display">{t.secureCheckout}</h2>
                   <p className="text-xs md:text-sm text-primary-300 mt-1 font-body">
@@ -935,7 +935,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </button>
               </div>
 
-              <div className="px-6 py-8 max-h-[70vh] overflow-y-auto">
+              <div className="flex-1 min-h-0 px-6 py-6 sm:py-8 max-h-[70vh] overflow-y-auto">
                 <CheckoutForm
                   selectedPackage={selectedPackage}
                   onComplete={handleComplete}
@@ -944,8 +944,8 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 />
               </div>
 
-              <div className="bg-primary-900/50 border-t border-primary-700 px-6 py-4">
-                <div className="flex items-center justify-center gap-6 text-xs md:text-sm text-primary-400 font-body">
+              <div className="shrink-0 bg-primary-900/50 border-t border-primary-700 px-6 py-3 sm:py-4">
+                <div className="flex items-center justify-center gap-6 text-xs md:text-sm text-primary-300 font-body">
                   <div className="flex items-center gap-2">
                     <FiLock className="text-green-400" />
                     <span>{t.securePayment}</span>

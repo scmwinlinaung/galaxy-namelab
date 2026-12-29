@@ -16,6 +16,7 @@ const inquiry: Messages['inquiry'] = {
   topic: 'お問い合わせ内容 *',
   topics: {
     placeholder: '内容を選択してください...',
+    freeCheck: '無料ネームチェック',
     general: '一般的なお問い合わせ',
     business: '法人・ビジネスネーミング',
     individual: '個人のフォーチュンネーミング',
@@ -23,6 +24,7 @@ const inquiry: Messages['inquiry'] = {
     support: 'ご注文に関する問題・技術サポート',
   },
   message: 'メッセージ / 詳細 *',
+  freeCheckHint: '現在のお名前（またはビジネス名）、生年月日、出生時刻、出生地をご記入ください。無料チェックはお一人様につき現在の名前1つまでです。',
   messagePlaceholder: 'お問い合わせの詳細をご記入ください...',
   sending: '送信中...',
   submit: 'お問い合わせを送信',

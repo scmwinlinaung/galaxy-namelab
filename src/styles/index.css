@@ -65,6 +65,10 @@
     --font-display: "Playfair Display", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif;
     --font-body: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
+:root:lang(zh-HK) {
+    --font-display: "Playfair Display", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", serif;
+    --font-body: "Inter", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
 :root:lang(ja) {
     --font-display: "Playfair Display", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", serif;
     --font-body: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -176,4 +180,31 @@ form .StripeElement {
     background-color: #1f2937;
     border-color: #4b5563;
     color: #ffffff;
+}
+@keyframes header-in {
+  from { transform: translateY(-100%); }
+}
+
+/* Korean: break lines at spaces, not inside words. Japanese: between phrases
+   (browsers without auto-phrase keep their normal breaking). */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
+/* Tables are too narrow on phones for whole Japanese phrases. */
+table:lang(ja),
+table :lang(ja) {
+  word-break: normal;
+}
+
+/* Thai, Chinese, Japanese and Korean fonts have no italic, so browsers slant
+   them artificially; letter spacing also pulls their words apart. */
+:is(:lang(th), :lang(zh), :lang(ja), :lang(ko)) :is(.italic, .tracking-wide, .tracking-wider, .tracking-widest) {
+  font-style: normal;
+  letter-spacing: normal;
 }

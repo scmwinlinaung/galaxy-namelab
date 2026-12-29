@@ -41,18 +41,26 @@ const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
         window.scrollTo(0, 0);
     }, [pathname]);
 
-    // Handle floating scroll-to-top button visibility
+    // Floating scroll-to-top button. On phones it would cover the text, so there
+    // it only shows while the visitor scrolls up, and leaves shortly after.
     useEffect(() => {
+        const phone = window.matchMedia('(max-width: 767px)');
+        let lastY = window.scrollY;
+        let hideTimer = 0;
         const toggleVisibility = () => {
-            if (window.scrollY > 300) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
+            const y = window.scrollY;
+            const goingUp = y < lastY;
+            lastY = y;
+            window.clearTimeout(hideTimer);
+            setIsVisible(y > 300 && (!phone.matches || goingUp));
+            if (phone.matches) hideTimer = window.setTimeout(() => setIsVisible(false), 2000);
         };
 
-        window.addEventListener('scroll', toggleVisibility);
-        return () => window.removeEventListener('scroll', toggleVisibility);
+        window.addEventListener('scroll', toggleVisibility, { passive: true });
+        return () => {
+            window.clearTimeout(hideTimer);
+            window.removeEventListener('scroll', toggleVisibility);
+        };
     }, []);
 
     const scrollToTop = () => {
@@ -78,7 +86,7 @@ const PageWrapper: React.FC<PageWrapperProps> = ({ children }) => {
                         exit={{ opacity: 0, scale: 0.8 }}
                         whileHover={{ scale: 1.1, translateY: -4 }}
                         whileTap={{ scale: 0.9 }}
-                        className="fixed bottom-8 right-8 z-50 p-4 bg-gradient-to-r from-primary-500 to-purple-600 hover:from-primary-400 hover:to-purple-500 text-white rounded-full shadow-2xl border border-primary-400/40 hover:shadow-primary-500/30 transition-all duration-300 cursor-pointer flex items-center justify-center group"
+                        className="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-40 p-3 md:p-4 bg-gradient-to-r from-primary-500 to-purple-600 hover:from-primary-400 hover:to-purple-500 text-white rounded-full shadow-2xl border border-primary-400/40 hover:shadow-primary-500/30 transition-all duration-300 cursor-pointer flex items-center justify-center group"
                         aria-label={t.common.scrollToTop}
                     >
                         <FiArrowUp className="w-5 h-5 group-hover:animate-bounce" />

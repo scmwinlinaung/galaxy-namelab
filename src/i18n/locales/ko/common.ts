@@ -34,6 +34,11 @@ const common: Messages['common'] = {
     tagline: '우주의 에너지로 빚어내고 별의 인도를 받습니다',
   },
   scrollToTop: '맨 위로',
+  notFound: {
+    title: '페이지를 찾을 수 없습니다',
+    body: '오래된 링크이거나 주소가 잘못되었을 수 있습니다.',
+    home: '홈으로 돌아가기',
+  },
 };
 
 export default common;

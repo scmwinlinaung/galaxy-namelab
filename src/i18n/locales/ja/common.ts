@@ -34,6 +34,11 @@ const common: Messages['common'] = {
     tagline: '宇宙のエネルギーで創り、星々に導かれて',
   },
   scrollToTop: 'ページの先頭へ',
+  notFound: {
+    title: 'ページが見つかりません',
+    body: 'リンクが古いか、アドレスが間違っている可能性があります。',
+    home: 'ホームに戻る',
+  },
 };
 
 export default common;

@@ -187,7 +187,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                         custom={0.2}
                         className="mb-12 xl:mt-12"
                     >
-                        <h1 className="text-4xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 text-center">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 text-center">
                             {t.title}
                         </h1>
                         <div className="w-24 h-2 bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 mx-auto mb-8 rounded-full"></div>
@@ -208,7 +208,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             whileTap={{ scale: 0.95 }}
                                             onClick={() => setSelectedCategory(category.id)}
                                             className={`flex items-center gap-2 px-5 py-3 sm:px-8 sm:py-4 text-sm sm:text-base rounded-full font-semibold transition-all duration-300 ${selectedCategory === category.id
-                                                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-xl shadow-purple-500/25 scale-105'
+                                                ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xl shadow-purple-500/25 scale-105'
                                                 : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-gray-700/50 backdrop-blur-sm'
                                                 }`}
                                         >
@@ -281,15 +281,15 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     </div>
                                                 </div>
 
-                                                <div className="flex-1 text-center lg:text-left">
+                                                <div className="flex-1 w-full min-w-0 text-center lg:text-left">
                                                     <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-3 sm:mb-4 text-white">{person.name}</h3>
                                                     <p className="text-xl md:text-2xl text-white/90 mb-3 font-medium tracking-wide">{person.title}</p>
                                                     <p className="text-lg md:text-xl text-white/80 mb-6 font-light">{person.entities}</p>
                                                     <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 mb-8">
                                                         <p className="text-xl sm:text-2xl md:text-3xl lg:text-2xl font-black text-yellow-400 leading-tight">{person.netWorth}</p>
-                                                        <div className="flex items-center gap-2 sm:gap-3 bg-white/10 px-3 sm:px-4 py-2 rounded-full backdrop-blur-sm">
+                                                        <div className="flex items-center gap-2 sm:gap-3 bg-white/10 px-3 sm:px-4 py-2 rounded-3xl max-w-full backdrop-blur-sm">
                                                             <FiStar className="w-4 h-4 sm:w-6 sm:h-6 shrink-0 text-yellow-400" />
-                                                            <span className="text-[13px] sm:text-base font-bold text-white text-left whitespace-nowrap">{person.grade}</span>
+                                                            <span className="text-[13px] sm:text-base font-bold text-white text-left">{person.grade}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -299,7 +299,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     whileHover={{ scale: 1.05 }}
                                                     whileTap={{ scale: 0.95 }}
                                                     onClick={() => toggleCardExpansion(person.name)}
-                                                    className="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full hover:bg-white/30 transition-all font-semibold text-white whitespace-nowrap border-2 border-white/30 shadow-lg hover:shadow-xl"
+                                                    className="shrink-0 bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full hover:bg-white/30 transition-all font-semibold text-white whitespace-nowrap border-2 border-white/30 shadow-lg hover:shadow-xl"
                                                 >
                                                     {expandedCard === person.name ? (
                                                         <span className="flex items-center gap-2">
@@ -454,7 +454,7 @@ const InsightPage: React.FC<InsightPageProps> = ({ isLoginModalOpen, setIsLoginM
                     custom={0.1}
                     className="bg-gradient-to-br from-indigo-900/60 to-blue-900/60 backdrop-blur-xl rounded-3xl p-6 sm:p-12 md:p-16 border border-indigo-600/30 shadow-2xl"
                 >
-                    <h2 className="text-3xl sm:text-4xl md:text-6xl font-black mb-8 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 text-center">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-8 text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 text-center">
                         {t.law.title}
                     </h2>
                     <div className="w-24 h-2 bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 mx-auto mb-12 rounded-full"></div>

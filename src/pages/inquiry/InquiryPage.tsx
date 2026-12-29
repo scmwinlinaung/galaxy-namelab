@@ -1,11 +1,13 @@
 // src/pages/inquiry/InquiryPage.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     FiMail, 
     FiUser, 
     FiPhone,
     FiSend, 
+    FiTag,
     FiMessageSquare, 
     FiCompass, 
     FiGlobe,
@@ -19,8 +21,10 @@ import { EmailService } from '@api/services/emailService';
 import { useI18n } from '../../i18n/I18nProvider';
 import { rich } from '../../i18n/format';
 import { useReplyLanguage } from '../../i18n/useReplyLanguage';
+import SelectMenu from '@components/ui/SelectMenu';
 import ReplyLanguageSelect from '@components/ui/ReplyLanguageSelect';
 import { trackInquirySent } from '../../utils/analytics';
+import { FREE_NAME_CHECK_TOPIC } from '../../constants';
 
 interface InquiryPageProps {
     isLoginModalOpen: boolean;
@@ -53,15 +57,48 @@ const fadeUp = {
 };
 
 const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen }) => {
-    const [formData, setFormData] = useState<InquiryFormData>(initialFormData);
+    const [searchParams] = useSearchParams();
+    const [formData, setFormData] = useState<InquiryFormData>(() => ({
+        ...initialFormData,
+        topic: searchParams.get('topic') === 'free-name-check' ? FREE_NAME_CHECK_TOPIC : '',
+    }));
+    const isFreeCheck = formData.topic === FREE_NAME_CHECK_TOPIC;
     const { lang, t: allT } = useI18n();
     const t = allT.inquiry;
     const [replyLanguage, setReplyLanguage] = useReplyLanguage();
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);
+    const formCardRef = useRef<HTMLDivElement>(null);
+    const arrivedForFreeCheck = useRef(isFreeCheck);
+
+    // "Check Your Name Free" goes straight to the form, which is far down the
+    // page on phones (after the router has scrolled the new page to the top).
+    useEffect(() => {
+        if (!arrivedForFreeCheck.current) return;
+        const timer = setTimeout(() => formCardRef.current?.scrollIntoView(), 50);
+        return () => clearTimeout(timer);
+    }, []);
     const [error, setError] = useState<string | null>(null);
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    // The Send button is at the bottom of a long form: bring the thank-you or
+    // error message, which shows at the top of the card, into view.
+    useEffect(() => {
+        if (!success && !error) return;
+        const timer = setTimeout(() => formCardRef.current?.scrollIntoView({ behavior: 'smooth' }), success ? 400 : 50);
+        return () => clearTimeout(timer);
+    }, [success, error]);
+
+    // The values go to the team, so they stay in English.
+    const topicOptions = [
+        { value: FREE_NAME_CHECK_TOPIC, label: t.topics.freeCheck },
+        { value: 'General Question', label: t.topics.general },
+        { value: 'Business Naming Consultation', label: t.topics.business },
+        { value: 'Individual Fortune Naming', label: t.topics.individual },
+        { value: 'Astrological Audit Service', label: t.topics.audit },
+        { value: 'Billing & Support', label: t.topics.support },
+    ];
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData(prev => ({ ...prev, [name]: value }));
     };
@@ -126,7 +163,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                         className="text-center bg-primary-900/40 backdrop-blur-md rounded-3xl p-8 border border-primary-800 shadow-2xl max-w-4xl mx-auto"
                     >
                         <span className="text-amber-400 font-semibold tracking-wider uppercase text-sm mb-2 block font-display">{t.eyebrow}</span>
-                        <h1 className="text-4xl md:text-6xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
                             {t.title}
                         </h1>
                         <p className="text-base md:text-lg text-primary-200 font-body leading-relaxed max-w-2xl mx-auto">
@@ -171,7 +208,8 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                             initial="hidden"
                             animate="visible"
                             custom={0.4}
-                            className="lg:col-span-8 bg-primary-900/20 backdrop-blur-md border border-primary-800/60 p-8 rounded-3xl shadow-2xl relative"
+                            ref={formCardRef}
+                            className="scroll-mt-24 lg:col-span-8 bg-primary-900/20 backdrop-blur-md border border-primary-800/60 p-8 rounded-3xl shadow-2xl relative"
                         >
                             <AnimatePresence mode="wait">
                                 {!success ? (
@@ -210,7 +248,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     placeholder={t.fullNamePlaceholder}
                                                     required
                                                     disabled={submitting}
-                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base"
+                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-base"
                                                 />
                                             </div>
 
@@ -228,7 +266,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     placeholder={t.emailPlaceholder}
                                                     required
                                                     disabled={submitting}
-                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base"
+                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-base"
                                                 />
                                             </div>
                                         </div>
@@ -248,30 +286,24 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                     onChange={handleInputChange}
                                                     placeholder={t.phonePlaceholder}
                                                     disabled={submitting}
-                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base"
+                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-base"
                                                 />
                                             </div>
 
                                             <div>
-                                                <label htmlFor="inquiry-topic" className="block text-sm font-medium text-primary-300 mb-2 font-body">
-                                                    {t.topic}
+                                                <label id="inquiry-topic-label" htmlFor="inquiry-topic" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
+                                                    <FiTag className="text-purple-400" /> {t.topic}
                                                 </label>
-                                                <select
+                                                <SelectMenu
                                                     id="inquiry-topic"
                                                     name="topic"
                                                     value={formData.topic}
-                                                    onChange={handleInputChange}
-                                                    required
+                                                    options={topicOptions}
+                                                    placeholder={t.topics.placeholder}
+                                                    onChange={(topic) => setFormData(prev => ({ ...prev, topic }))}
                                                     disabled={submitting}
-                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base cursor-pointer"
-                                                >
-                                                    <option value="" className="bg-primary-950 text-white">{t.topics.placeholder}</option>
-                                                    <option value="General Question" className="bg-primary-950 text-white">{t.topics.general}</option>
-                                                    <option value="Business Naming Consultation" className="bg-primary-950 text-white">{t.topics.business}</option>
-                                                    <option value="Individual Fortune Naming" className="bg-primary-950 text-white">{t.topics.individual}</option>
-                                                    <option value="Astrological Audit Service" className="bg-primary-950 text-white">{t.topics.audit}</option>
-                                                    <option value="Billing & Support" className="bg-primary-950 text-white">{t.topics.support}</option>
-                                                </select>
+                                                    className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-base cursor-pointer"
+                                                />
                                             </div>
                                         </div>
 
@@ -285,7 +317,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                 value={replyLanguage}
                                                 onChange={setReplyLanguage}
                                                 disabled={submitting}
-                                                className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base cursor-pointer"
+                                                className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-base cursor-pointer"
                                             />
                                         </div>
 
@@ -294,7 +326,13 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                             <label htmlFor="inquiry-message" className="block text-sm font-medium text-primary-300 mb-2 font-body flex items-center gap-1.5">
                                                 <FiMessageSquare className="text-purple-400" /> {t.message}
                                             </label>
+                                            {isFreeCheck && (
+                                                <p id="inquiry-freeCheckHint" className="mb-3 p-4 bg-amber-400/10 border border-amber-400/50 rounded-xl text-white text-sm md:text-base leading-relaxed font-body">
+                                                    {t.freeCheckHint}
+                                                </p>
+                                            )}
                                             <textarea
+                                                aria-describedby={isFreeCheck ? 'inquiry-freeCheckHint' : undefined}
                                                 id="inquiry-message"
                                                 name="message"
                                                 value={formData.message}
@@ -303,7 +341,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                                 placeholder={t.messagePlaceholder}
                                                 required
                                                 disabled={submitting}
-                                                className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-sm md:text-base resize-y"
+                                                className="w-full px-4 py-3 bg-primary-800/40 border border-primary-700/60 rounded-xl text-white placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all font-body text-base resize-y"
                                             />
                                         </div>
 
@@ -311,7 +349,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         <button
                                             type="submit"
                                             disabled={submitting}
-                                            className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-amber-500 hover:from-purple-500 hover:to-amber-400 text-white font-bold rounded-xl shadow-lg hover:shadow-purple-500/20 disabled:from-primary-800 disabled:to-primary-800 disabled:text-primary-400 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2 font-body text-sm md:text-base cursor-pointer"
+                                            className="w-full py-4 px-6 bg-gradient-to-r from-purple-600 to-amber-600 hover:from-purple-700 hover:to-amber-700 text-white font-bold rounded-xl shadow-lg hover:shadow-purple-500/20 disabled:from-primary-800 disabled:to-primary-800 disabled:text-primary-300 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2 font-body text-sm md:text-base cursor-pointer"
                                         >
                                             {submitting ? (
                                                 <>
@@ -333,7 +371,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         animate={{ scale: 1, opacity: 1 }}
                                         exit={{ opacity: 0 }}
                                         transition={{ type: 'spring', damping: 25, stiffness: 120 }}
-                                        className="text-center py-12 px-4 space-y-6"
+                                        className="text-center py-6 sm:py-12 sm:px-4 space-y-6"
                                     >
                                         <motion.div
                                             initial={{ scale: 0 }}
@@ -349,7 +387,7 @@ const InquiryPage: React.FC<InquiryPageProps> = ({ isLoginModalOpen, setIsLoginM
                                         </h3>
                                         
                                         <p className="text-primary-100 font-body text-base max-w-lg mx-auto leading-relaxed">
-                                            {rich(t.successBody, { email: <span className="text-amber-400 font-semibold">consult@galaxynamelab.com</span> })}
+                                            {rich(t.successBody, { email: <span className="text-amber-400 font-semibold">consult@<wbr />galaxynamelab.com</span> })}
                                         </p>
 
                                         <div className="p-5 bg-primary-950/60 border border-primary-800 rounded-2xl max-w-md mx-auto text-sm text-left font-body space-y-2 text-primary-200">

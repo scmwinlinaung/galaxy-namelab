@@ -16,6 +16,7 @@ const inquiry: Messages['inquiry'] = {
   topic: '咨询主题 *',
   topics: {
     placeholder: '请选择主题……',
+    freeCheck: '免费名字检测',
     general: '一般咨询',
     business: '企业与商业命名',
     individual: '个人财运命名',
@@ -23,6 +24,7 @@ const inquiry: Messages['inquiry'] = {
     support: '订单问题与技术支持',
   },
   message: '留言 / 详情 *',
+  freeCheckHint: '请填写您现在的名字（或企业名称）、出生日期、出生时间和出生地。免费检测每人仅限一个现用名字。',
   messagePlaceholder: '请填写您的咨询详情……',
   sending: '正在发送……',
   submit: '提交咨询',

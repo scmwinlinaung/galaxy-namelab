@@ -117,10 +117,10 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ item, cardVariants }) => 
                 )}
             </div>
             <div className="w-full">
-                <p className="text-xs font-semibold text-primary-300 mb-1.5 line-clamp-1 font-body">
+                <p className="text-xs font-semibold text-primary-300 mb-1.5 md:line-clamp-1 font-body">
                     {categoryLabel}
                 </p>
-                <h3 className="text-sm md:text-base font-extrabold text-white group-hover:text-primary-300 transition-colors line-clamp-1 font-display">
+                <h3 className="text-sm md:text-base font-extrabold text-white group-hover:text-primary-300 transition-colors break-words font-display">
                     {item.title}
                 </h3>
             </div>
@@ -177,7 +177,7 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary-50 mb-4 drop-shadow-lg font-display">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl leading-tight font-extrabold text-primary-50 mb-4 drop-shadow-lg font-display">
                             {emph(t.title, 'text-primary-300')}
                         </h1>
                         <div className="w-24 h-1 bg-primary-400 mx-auto mb-6"></div>
@@ -188,7 +188,7 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
 
                     {/* Disclaimer Panel */}
                     <motion.div 
-                        className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 mb-12 max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-4 shadow-xl backdrop-blur-sm"
+                        className="bg-primary-900/40 border border-primary-800/80 rounded-2xl p-6 mb-12 max-w-3xl mx-auto flex flex-col md:flex-row items-center gap-4 shadow-xl backdrop-blur-sm"
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
@@ -213,21 +213,22 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                                 placeholder={t.searchPlaceholder}
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full bg-primary-900/60 border border-primary-700 rounded-full py-3 pl-12 pr-6 text-primary-50 placeholder-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all shadow-md text-sm md:text-base"
+                                className="w-full bg-primary-900/60 border border-primary-700 rounded-full py-3 pl-12 pr-6 text-primary-50 placeholder-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent transition-all shadow-md text-base"
                             />
-                            <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-primary-400 text-xl" />
+                            <FiSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-primary-300 text-xl" />
                         </div>
 
                         {/* Category Buttons */}
-                        <div className="flex flex-wrap justify-center gap-2 max-w-5xl mx-auto font-body">
+                        {/* Phones: one row that slides sideways, to the edge of the screen */}
+                        <div className="-mx-6 px-6 py-1 flex overflow-x-auto [scrollbar-width:none] md:mx-auto md:px-0 md:flex-wrap md:justify-center md:overflow-visible gap-2 max-w-5xl font-body">
                             {categoryKeys.map((key) => (
                                 <button
                                     type="button"
                                     key={key}
                                     onClick={() => setSelectedCategory(key)}
-                                    className={`px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                                    className={`shrink-0 whitespace-nowrap px-4 py-3 md:py-2 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
                                         selectedCategory === key 
-                                            ? 'bg-primary-400 text-primary-950 font-bold shadow-lg shadow-primary-500/20 scale-105' 
+                                            ? 'bg-primary-400 text-white font-bold shadow-lg shadow-primary-500/20 scale-105' 
                                             : 'bg-primary-900/40 border border-primary-800 text-primary-200 hover:bg-primary-900/80 hover:text-white'
                                     }`}
                                 >
@@ -264,7 +265,7 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                             <button 
                                 type="button"
                                 onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-                                className="mt-4 px-6 py-2 bg-primary-400 text-primary-950 font-bold rounded-full hover:bg-primary-300 transition-colors text-xs md:text-sm"
+                                className="mt-4 px-6 py-2 bg-primary-400 text-white font-bold rounded-full hover:bg-primary-500 transition-colors text-xs md:text-sm"
                             >
                                 {t.resetFilters}
                             </button>
@@ -288,7 +289,7 @@ const PortfoliosPage: React.FC<PortfoliosPageProps> = ({ isLoginModalOpen, setIs
                         </p>
                         <a 
                             href="/pricing"
-                            className="inline-flex items-center justify-center bg-primary-400 text-primary-950 font-bold text-sm md:text-base py-3 px-8 rounded-full hover:bg-primary-300 transition-all shadow-lg hover:shadow-primary-500/20 transform hover:-translate-y-0.5 duration-300 font-body"
+                            className="inline-flex items-center justify-center bg-primary-400 text-white font-bold text-sm md:text-base py-3 px-8 rounded-full hover:bg-primary-500 transition-all shadow-lg hover:shadow-primary-500/20 transform hover:-translate-y-0.5 duration-300 font-body"
                         >
                             {t.ctaButton}
                         </a>

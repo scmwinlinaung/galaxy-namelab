@@ -19,6 +19,11 @@ export const ROUTES = {
   PAYMENT_COMPLETE: '/payment-complete'
 } as const;
 
+// The inquiry topic for a free name check, as sent to the team, and a link to
+// the inquiry form with it already chosen.
+export const FREE_NAME_CHECK_TOPIC = 'Free Name Check';
+export const FREE_NAME_CHECK_LINK = `${ROUTES.INQUIRY}?topic=free-name-check`;
+
 export const NAVIGATION = {
   ITEMS: [
     { to: ROUTES.HOME, label: 'Home', key: 'home' },

@@ -3,7 +3,6 @@ import common from './common';
 import pricing from './pricing';
 import checkout from './checkout';
 import account from './account';
-import home from './home';
 import about from './about';
 import inquiry from './inquiry';
 import faq from './faq';
@@ -12,13 +11,13 @@ import successStories from './successStories';
 import success from './success';
 import insight from './insight';
 import privacy from './privacy';
+import landing from './landing';
 
 const ja: Messages = {
   common,
   pricing,
   checkout,
   account,
-  home,
   about,
   inquiry,
   faq,
@@ -27,6 +26,7 @@ const ja: Messages = {
   success,
   insight,
   privacy,
+  landing,
 };
 
 export default ja;

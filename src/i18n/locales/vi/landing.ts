@@ -1,0 +1,93 @@
+import type { Landing } from '../en/landing';
+
+const landing: Landing = {
+  hero: {
+    badge: 'Galaxy NameLab — Khoa học đặt tên theo các vì sao',
+    titleLine1: 'Tên của bạn phải hợp với',
+    titleLine2: 'các vì sao ngày bạn sinh ra',
+    hook: 'Nếu bạn đã nỗ lực đến kiệt sức gần mười năm mà vẫn giậm chân tại chỗ, chưa thấy lối đi phía trước, thì **rất có khả năng** cái tên bạn đang dùng không hợp với lá số ngày sinh của bạn.',
+    ctaCheck: 'Kiểm tra tên miễn phí',
+    ctaHow: 'Xem cách hoạt động',
+  },
+  system: {
+    title: 'Góc sao ẩn trong mỗi cái tên',
+    body: 'Theo 28 năm nghiên cứu của **Galaxy NameLab**, mỗi âm tiết trong tên bạn đều cộng hưởng với các hành tinh trong lá số ngày sinh. Các góc ấy hòa hợp hay xung khắc, đường đời của bạn cũng thay đổi theo:',
+    goodTitle: 'Góc hòa hợp',
+    goodAngles: ['Lục hợp 60° (Sextile)', 'Tam hợp 120° (Trine)'],
+    goodItems: [
+      'Cuộc sống trôi chảy, nhẹ nhàng hơn.',
+      'Cơ hội mở ra dễ dàng hơn.',
+      'Sáng suốt, tự tin và tiến bước vững vàng.',
+    ],
+    badTitle: 'Góc xung khắc',
+    badAngles: ['Góc vuông 90° (Square)', 'Đối đỉnh 180° (Opposition)'],
+    badItems: [
+      'Đi đâu cũng gặp trở ngại và va chạm.',
+      'Cố gắng nhiều nhưng hay bế tắc hoặc chậm trễ.',
+      'Rối ren, vấp ngã và mất phương hướng.',
+    ],
+  },
+  story: {
+    title: 'Câu chuyện đổi tên có thật: Mariah → Selena',
+    paragraphs: [
+      '**Mariah** (sinh ngày 22/1/1985, lúc 16:20) đã vất vả suốt hơn 15 năm. Dù làm việc không ngừng, thành công thật sự vẫn luôn ngoài tầm với.',
+      'Khi **Galaxy NameLab** xem lá số ngày sinh của cô, nguyên nhân hiện ra rất rõ: các âm tiết trong tên **"Mariah"** (Ma–ri–ah) rơi đúng vào những góc xung khắc **90° (góc vuông) và 180° (đối đỉnh)**.',
+      'Chúng tôi đã đặt cho cô một biệt danh may mắn mới, **"Selena"** (Se–le–na), khớp chính xác với các góc cát lành **60° (lục hợp) và 120° (tam hợp)**.',
+    ],
+    oldLabel: 'Tên cũ',
+    oldAngles: 'Xung khắc 90° / 180°',
+    oldResult: 'Nhiều lực cản, năng lượng bị tắc nghẽn',
+    oldDiagram: 'Sơ đồ: Ma và ah đối nhau 180°, còn ri tạo góc 90° với cả hai.',
+    newLabel: 'Tên mới',
+    newAngles: 'Hòa hợp 60° / 120°',
+    newResult: 'Hanh thông, cơ hội rộng mở',
+    newDiagram: 'Sơ đồ: Se và le tạo góc 60°, le và na tạo góc 60°, Se và na tạo góc 120°.',
+  },
+  power: {
+    title: 'Sức mạnh của tên khác nhau thế nào?',
+    area: 'Lĩnh vực',
+    oldLabel: 'Tên cũ',
+    newLabel: 'Galaxy NameLab',
+    areas: ['Vận may', 'Tài chính', 'Sự nghiệp', 'Tình yêu', 'Quan hệ'],
+    stars: '{count} trên 5 sao',
+    caption: 'Hôm nay, Selena đã tự tin trở lại, liên tục đạt được những bước tiến mới và sống hạnh phúc.',
+  },
+  pricing: {
+    title: 'Khoản đầu tư nhỏ cho thay đổi cả đời',
+    lead: 'Selena đã bỏ ra bao nhiêu để thay đổi con đường của mình? Chỉ **{paid}** (và hôm nay, bạn có thể bắt đầu chỉ từ **{start}**).',
+    body: 'Thay đổi thật sự bắt đầu từ một bước nhỏ nhưng có ý nghĩa. Hãy so sánh khoản chi vừa phải chỉ một lần với những cơ hội có thể mở ra trong hàng chục năm tới.',
+    startingAt: 'Giá từ',
+    personalTitle: 'Biệt danh may mắn',
+    personalBody: 'Biệt danh tiếng Anh dành riêng cho bạn, hợp lá số ngày sinh ở góc 60°/120°, dùng hằng ngày và trên mạng xã hội.',
+    personalCta: 'Bắt đầu từ {start}',
+    businessTitle: 'Tên doanh nghiệp / thương hiệu',
+    businessBody: 'Tên tiếng Anh cát lành, có chiến lược, giúp thương hiệu tạo uy tín và phát triển.',
+    businessCta: 'Xem các gói',
+    checkFirst: 'Bạn muốn biết về tên hiện tại của mình trước?',
+  },
+  rewrite: {
+    titleLine1: 'Viết lại câu chuyện của bạn.',
+    titleLine2: 'Mọi thứ sẽ đổi thay.',
+    body: 'Tên là tần số riêng của bạn. Nó ảnh hưởng đến con đường bạn đi, sự tự tin, những cơ hội và cách mọi người đối xử với bạn.',
+    quote: '"Chúng tôi chỉnh tên cho hợp sao. Bạn làm nên vận mệnh."',
+    note1Label: 'Lưu ý quan trọng:',
+    note1Title: 'Đã có biệt danh? Đổi tên dễ hơn bạn nghĩ',
+    note1Body: 'Bạn **không** cần xóa hay từ bỏ tên gốc. Theo kinh nghiệm thực tế của chúng tôi, bạn chỉ cần đổi tên trên tài khoản mạng xã hội đang dùng, hoặc tạo **tài khoản mới** với biệt danh may mắn mới (nên chọn cách này để có kết quả mạnh hơn). Đăng bài đều đặn thì mọi người xung quanh sẽ tự nhiên nhớ tên mới. Trong vòng **6 đến 12 tháng**, năng lượng của tên mới sẽ thức dậy và mang những thay đổi tích cực, đều đặn vào cuộc sống của bạn.',
+    note1Closing: 'Chỉ đơn giản vậy thôi.',
+    note2Label: 'Lưu ý quan trọng 2:',
+    note2Title: 'Chìa khóa vạn năng, không phải cây đèn thần',
+    note2Body: 'Chúng tôi xin nói thật: tên mới **không phải** là cây đèn thần mang lại thành công mà không cần nỗ lực. Thứ chúng tôi trao cho bạn là một chiếc **chìa khóa vạn năng**. Nó mở những cánh cửa từng đóng kín, để sự chăm chỉ, lòng can đảm và sự bền bỉ cuối cùng đưa bạn đến thành công xứng đáng.',
+  },
+  mission: {
+    title: '28 năm làm nghề bằng cả tấm lòng, không chỉ vì lợi nhuận',
+    paragraphs: [
+      'Trong **28 năm** qua, Galaxy NameLab đã giúp hàng trăm nghìn người và hàng nghìn doanh nghiệp đứng dậy sau thất bại và tìm lại hướng đi.',
+      'Chúng tôi chưa bao giờ làm việc này chỉ vì tiền. Điều chúng tôi mong muốn là khơi lại đà tiến đã mất, và đưa những người, những doanh nghiệp đang nản lòng trở về với hy vọng.',
+      'Chúng tôi chỉ xin bạn một chút tin tưởng, và sẽ đáp lại bằng tất cả sự tận tâm và chính xác.',
+    ],
+    closing: 'Hãy tin chúng tôi từ hôm nay, và để những ngày mai tươi sáng hơn chào đón bạn.',
+    cta: 'Nhận tên hợp với bạn',
+  },
+};
+
+export default landing;

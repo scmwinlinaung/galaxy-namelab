@@ -3,11 +3,11 @@ import type { Messages } from '../en';
 const common: Messages['common'] = {
   nav: {
     home: 'หน้าแรก',
-    insight: 'อินไซต์',
+    insight: 'วิเคราะห์ชื่อ',
     portfolios: 'ผลงาน',
     successStories: 'ความสำเร็จ',
     pricing: 'ราคา',
-    faq: 'คำถาม',
+    faq: 'คำถามพบบ่อย',
     about: 'เกี่ยวกับเรา',
     inquiry: 'ติดต่อสอบถาม',
     myOrders: 'คำสั่งซื้อ',
@@ -16,11 +16,11 @@ const common: Messages['common'] = {
     toggleMenu: 'เปิด/ปิดเมนู',
   },
   header: {
-    signedInAs: 'เข้าสู่ระบบในชื่อ',
+    signedInAs: 'เข้าสู่ระบบโดย',
     user: 'ผู้ใช้',
     name: 'ชื่อ',
     email: 'อีเมล',
-    notSet: 'ยังไม่ได้ตั้งค่า',
+    notSet: 'ยังไม่ระบุ',
   },
   language: {
     label: 'ภาษา',
@@ -31,9 +31,14 @@ const common: Messages['common'] = {
   },
   footer: {
     rights: '© {year} Galaxy NameLab สงวนลิขสิทธิ์',
-    tagline: 'สร้างสรรค์ด้วยพลังแห่งจักรวาลและนำทางโดยดวงดาว',
+    tagline: 'สร้างด้วยพลังจักรวาล โดยมีดวงดาวนำทาง',
   },
-  scrollToTop: 'เลื่อนขึ้นด้านบน',
+  scrollToTop: 'กลับขึ้นด้านบน',
+  notFound: {
+    title: 'ไม่พบหน้านี้',
+    body: 'ลิงก์นี้อาจเก่าแล้วหรือพิมพ์ผิด กลับไปเริ่มที่หน้าแรกได้เลย',
+    home: 'กลับหน้าแรก',
+  },
 };
 
 export default common;

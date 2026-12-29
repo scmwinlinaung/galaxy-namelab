@@ -41,7 +41,7 @@ const faq = {
       items: [
         {
           q: 'What is the success rate of businesses using Stellar Fortune Names?',
-          a: 'Based on 27 years of data, businesses using our system show an 80% success rate for achieving stability and profit. Approximately 30% of those businesses achieve explosive, market-dominating success.',
+          a: 'Based on 28 years of data, businesses using our system show an 80% success rate for achieving stability and profit. Approximately 30% of those businesses achieve explosive, market-dominating success.',
         },
         {
           q: 'Can a good business name overcome a bad personal name?',
@@ -93,7 +93,7 @@ const faq = {
       items: [
         {
           q: 'Can I check if my current name or business name is already a Stellar Fortune Name?',
-          a: 'Yes, we offer this service for FREE! We understand that some individuals are naturally aligned with cosmic success.\n\nHow to Check: Simply Log In to our website and send your current name and birth details through our Chat Box. Our experts will provide a preliminary audit at no cost.\n\n> Limit: This free audit is limited to one current name per person. Discover today if you are already vibrating at a billionaire frequency!',
+          a: 'Yes, we offer this service for FREE! We understand that some individuals are naturally aligned with cosmic success.\n\nHow to Check: Open our Inquiry page, choose "Free Name Check" as the topic, and send your current name with your date, time and place of birth. Our experts will provide a preliminary audit at no cost.\n\n> Limit: This free audit is limited to one current name per person. Discover today if you are already vibrating at a billionaire frequency!',
         },
       ],
     },

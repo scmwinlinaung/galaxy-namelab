@@ -16,6 +16,7 @@ const inquiry: Messages['inquiry'] = {
   topic: 'Chủ đề yêu cầu *',
   topics: {
     placeholder: 'Chọn một chủ đề...',
+    freeCheck: 'Kiểm tra tên miễn phí',
     general: 'Câu hỏi chung',
     business: 'Đặt tên công ty & doanh nghiệp',
     individual: 'Đặt tên may mắn cho cá nhân',
@@ -23,6 +24,7 @@ const inquiry: Messages['inquiry'] = {
     support: 'Vấn đề đơn hàng & Hỗ trợ kỹ thuật',
   },
   message: 'Nội dung / Chi tiết *',
+  freeCheckHint: 'Vui lòng ghi tên hiện tại (hoặc tên doanh nghiệp), ngày sinh, giờ sinh và nơi sinh của bạn. Miễn phí, mỗi người một tên hiện tại.',
   messagePlaceholder: 'Vui lòng ghi rõ chi tiết yêu cầu của bạn...',
   sending: 'Đang gửi yêu cầu...',
   submit: 'Gửi yêu cầu',

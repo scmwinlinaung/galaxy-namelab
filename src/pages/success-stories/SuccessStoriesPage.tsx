@@ -103,7 +103,7 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
             <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-6 md:gap-10 items-center`}>
                 {/* Logo Section */}
                 <div className="w-full lg:w-1/3 flex flex-col items-center justify-center">
-                    <div className="aspect-square w-56 sm:w-64 bg-white rounded-2xl p-4 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
+                    <div className="aspect-square w-36 sm:w-64 bg-white rounded-2xl p-2 sm:p-4 shadow-xl border border-primary-800 flex items-center justify-center relative overflow-hidden group-hover:scale-105 transition-transform duration-500">
                         {!hasError ? (
                             <img 
                                 src={portfolioImage(story.logo)}
@@ -124,7 +124,7 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
                 </div>
 
                 {/* Content Section */}
-                <div className="w-full lg:w-2/3 space-y-6">
+                <div className="w-full lg:w-2/3 space-y-4 md:space-y-6">
                     <div>
                         <div className="flex flex-wrap gap-2 items-center mb-2">
                             <span className="bg-primary-500/10 border border-primary-400/30 text-primary-300 text-xs font-semibold px-3 py-1 rounded-full font-body">
@@ -142,23 +142,23 @@ const SuccessStoryCard: React.FC<SuccessStoryCardProps> = ({ story, index, isEve
                     </div>
 
                     {/* Challenge Block */}
-                    <div className="bg-red-950/10 border border-red-900/30 rounded-2xl p-5 space-y-2">
-                        <h4 className="text-red-400 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-2 font-body">
+                    <div className="bg-red-950/10 border border-red-900/30 rounded-2xl p-4 md:p-5 space-y-2">
+                        <h4 className="text-red-400 font-bold text-sm uppercase tracking-wider flex items-center gap-2 font-body">
                             <FiAlertCircle className="text-red-400 flex-shrink-0" />
                             <span>{t.challenge}</span>
                         </h4>
-                        <p className="text-primary-100/90 text-sm md:text-base leading-relaxed font-body">
+                        <p className="text-primary-100/90 text-base leading-relaxed font-body">
                             {text?.challenge}
                         </p>
                     </div>
 
                     {/* Blueprint & Result Block */}
-                    <div className="bg-green-950/10 border border-green-900/30 rounded-2xl p-5 space-y-2">
-                        <h4 className="text-green-400 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-2 font-body">
+                    <div className="bg-green-950/10 border border-green-900/30 rounded-2xl p-4 md:p-5 space-y-2">
+                        <h4 className="text-green-400 font-bold text-sm uppercase tracking-wider flex items-center gap-2 font-body">
                             <FiTrendingUp className="text-green-400 flex-shrink-0" />
                             <span>{t.blueprint}</span>
                         </h4>
-                        <p className="text-primary-100/90 text-sm md:text-base leading-relaxed font-body">
+                        <p className="text-primary-100/90 text-base leading-relaxed font-body">
                             {text?.result}
                         </p>
                     </div>
@@ -211,7 +211,7 @@ const PersonalStoryCard: React.FC<{ story: PersonalStory; index: number }> = ({ 
                     <Icon className="text-white text-2xl md:text-3xl" aria-hidden="true" />
                 </div>
                 <div className="min-w-0 flex-1">
-                    <p className="text-primary-400 font-bold text-xs md:text-sm tracking-widest font-body mb-1">
+                    <p className="text-primary-300 font-bold text-xs md:text-sm tracking-widest font-body mb-1">
                         {String(index + 1).padStart(2, '0')}
                     </p>
                     <h3 className="text-xl md:text-2xl lg:text-[1.7rem] font-extrabold text-white leading-snug group-hover:text-primary-300 transition-colors font-display mb-3">
@@ -234,18 +234,18 @@ const PersonalStoryCard: React.FC<{ story: PersonalStory; index: number }> = ({ 
             {/* Challenge and transformation side by side on wide screens */}
             <div className="grid md:grid-cols-2 gap-4 md:gap-5">
                 <div className="bg-red-950/10 border border-red-900/30 rounded-2xl p-5 space-y-2">
-                    <h4 className="text-red-400 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-2 font-body">
+                    <h4 className="text-red-400 font-bold text-sm uppercase tracking-wider flex items-center gap-2 font-body">
                         <FiAlertCircle className="flex-shrink-0" aria-hidden="true" />
                         <span>{t.challenge}</span>
                     </h4>
-                    <p className="text-primary-100/90 text-sm md:text-base leading-relaxed font-body">{text?.challenge}</p>
+                    <p className="text-primary-100/90 text-base leading-relaxed font-body">{text?.challenge}</p>
                 </div>
                 <div className="bg-green-950/10 border border-green-900/30 rounded-2xl p-5 space-y-2">
-                    <h4 className="text-green-400 font-bold text-xs md:text-sm uppercase tracking-wider flex items-center gap-2 font-body">
+                    <h4 className="text-green-400 font-bold text-sm uppercase tracking-wider flex items-center gap-2 font-body">
                         <FiTrendingUp className="flex-shrink-0" aria-hidden="true" />
                         <span>{t.personal.transformation}</span>
                     </h4>
-                    <p className="text-primary-100/90 text-sm md:text-base leading-relaxed font-body">{text?.result}</p>
+                    <p className="text-primary-100/90 text-base leading-relaxed font-body">{text?.result}</p>
                 </div>
             </div>
         </motion.article>
@@ -293,7 +293,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
                         <div className="inline-flex items-center justify-center p-3 bg-primary-500/10 border border-primary-500/20 rounded-2xl mb-4 text-primary-300">
                             <FiAward className="text-3xl" />
                         </div>
-                        <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary-50 drop-shadow-lg font-display">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl leading-tight font-extrabold text-primary-50 drop-shadow-lg font-display">
                             {emph(t.title, 'text-primary-300')}
                         </h1>
                     </motion.div>
@@ -318,7 +318,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
                                         tabIndex={active ? 0 : -1}
                                         onClick={() => selectTab(id)}
                                         onKeyDown={onTabKey}
-                                        className={`relative flex items-center justify-center gap-2 rounded-xl px-3 sm:px-5 py-3 text-sm md:text-base font-bold font-body transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 ${active ? 'text-primary-950' : 'text-primary-200 hover:text-white'}`}
+                                        className={`relative flex items-center justify-center gap-2 rounded-xl px-3 sm:px-5 py-3 text-sm md:text-base font-bold font-body transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-300 ${active ? 'text-white' : 'text-primary-200 hover:text-white'}`}
                                     >
                                         {active && (
                                             <motion.span
@@ -347,7 +347,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
                                     {emph(t.intro, 'font-semibold text-primary-300')}
                                 </p>
                             </div>
-                            <div className="space-y-16">
+                            <div className="space-y-8 md:space-y-16">
                                 {successStories.map((story, index) => (
                                     <SuccessStoryCard
                                         key={story.id}
@@ -393,7 +393,7 @@ const SuccessStoriesPage: React.FC<SuccessStoriesPageProps> = ({ isLoginModalOpe
                             </p>
                             <a 
                                 href="/pricing"
-                                className="inline-flex items-center justify-center bg-primary-400 text-primary-950 font-bold text-sm md:text-base py-3 px-10 rounded-full hover:bg-primary-300 transition-all shadow-lg hover:shadow-primary-500/20 transform hover:-translate-y-0.5 duration-300 font-body"
+                                className="inline-flex items-center justify-center bg-primary-400 text-white font-bold text-sm md:text-base py-3 px-10 rounded-full hover:bg-primary-500 transition-all shadow-lg hover:shadow-primary-500/20 transform hover:-translate-y-0.5 duration-300 font-body"
                             >
                                 {t.ctaButton}
                             </a>

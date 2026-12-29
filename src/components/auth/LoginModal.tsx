@@ -17,6 +17,8 @@ interface LoginModalProps {
     onClose: () => void;
 }
 
+const CONTACT_EMAIL = 'consult@galaxynamelab.com';
+
 const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
     const [isLogin, setIsLogin] = useState(true);
     const t = useT().account.login;
@@ -242,38 +244,40 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ duration: 0.3 }}
-                            className="w-full max-w-md bg-primary-900/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-600/30 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+                            className="w-full max-w-md bg-primary-900/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-primary-600/30 shadow-2xl relative max-h-[90vh] overflow-y-auto flex flex-col"
                             onClick={(e) => e.stopPropagation()}
                         >
                             {/* Close Button */}
                             <button
                                 onClick={onClose}
-                                className="absolute top-4 right-4 text-primary-300 hover:text-white transition-colors duration-300"
+                                className="absolute top-2.5 right-2.5 p-1.5 text-primary-300 hover:text-white transition-colors duration-300"
                                 aria-label={t.closeModal}
                             >
                                 <FiX className="w-8 h-8" />
                             </button>
 
                             {/* Cosmic Icons */}
-                            <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6">
+                            <div className="flex items-center justify-center gap-4 mb-2 sm:mb-6 px-8 sm:px-0 text-center sm:text-left">
                                 <motion.div
+                                    className="hidden sm:block"
                                     animate={{ rotate: 360 }}
                                     transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
                                 >
-                                    <FiSun className="text-3xl sm:text-5xl text-yellow-400" />
+                                    <FiSun className="text-5xl text-yellow-400" />
                                 </motion.div>
-                                <h2 className="text-2xl sm:text-3xl font-bold text-primary-100 leading-tight">
+                                <h2 className="text-xl min-[360px]:text-2xl sm:text-3xl font-bold text-primary-100 leading-tight">
                                     {isLogin ? t.welcomeLogin : t.welcomeRegister}
                                 </h2>
                                 <motion.div
+                                    className="hidden sm:block"
                                     animate={{ rotate: -360 }}
                                     transition={{ repeat: Infinity, duration: ANIMATION.DURATIONS.SLOW, ease: "linear" }}
                                 >
-                                    <FiMoon className="text-3xl sm:text-5xl text-blue-300" />
+                                    <FiMoon className="text-5xl text-blue-300" />
                                 </motion.div>
                             </div>
 
-                            <p className="text-primary-200 mb-8">
+                            <p className="text-primary-200 mb-5 sm:mb-8 text-center sm:text-left">
                                 {isLogin
                                     ? t.subtitleLogin
                                     : t.subtitleRegister
@@ -287,7 +291,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                 </div>
                             )}
 
-                            <form onSubmit={handleSubmit} className="space-y-6">
+                            {/* On phones Google and Facebook come first (order-1), then this form */}
+                            <form onSubmit={handleSubmit} className="order-2 sm:order-none space-y-4 sm:space-y-6">
                                 {/* Name Field (Registration Only) */}
                                 {!isLogin && (
                                     <div className="relative">
@@ -386,7 +391,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
                                 {/* Remember Me & Forgot Password */}
                                 {isLogin && (
-                                    <div className="flex items-center justify-between">
+                                    <div className="flex items-center justify-between gap-3">
                                         <label className="flex items-center gap-2 py-2 text-primary-300 cursor-pointer">
                                             <input
                                                 type="checkbox"
@@ -397,12 +402,13 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                             />
                                             <span className="text-sm">{t.rememberMe}</span>
                                         </label>
-                                        <button
-                                            type="button"
-                                            className="text-sm text-primary-300 hover:text-primary-200 transition-colors"
+                                        {/* No self-service reset yet: the team resets it by email */}
+                                        <a
+                                            href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.forgotPassword)}`}
+                                            className="inline-flex items-center min-h-11 text-right text-sm text-primary-300 hover:text-primary-200 transition-colors"
                                         >
                                             {t.forgotPassword}
-                                        </button>
+                                        </a>
                                     </div>
                                 )}
 
@@ -420,7 +426,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     ) : (
                                         <>
                                             {isLogin ? t.submitLogin : t.submitRegister}
-                                            <FiStar className="w-5 h-5" />
+                                            <FiStar className="w-5 h-5 shrink-0" />
                                         </>
                                     )}
                                 </Button>
@@ -428,12 +434,12 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             </form>
 
                             {/* Toggle Login/Register */}
-                            <div className="mt-8 text-center">
+                            <div className="order-3 sm:order-none mt-4 sm:mt-8 text-center">
                                 <p className="text-primary-300">
                                     {isLogin ? t.toggleLogin : t.toggleRegister}
                                     <button
                                         onClick={toggleAuthMode}
-                                        className="ml-2 text-primary-100 font-semibold hover:text-primary-200 transition-colors"
+                                        className="ml-1 px-2 py-2.5 sm:ml-2 sm:p-0 text-primary-100 font-semibold hover:text-primary-200 transition-colors"
                                     >
                                         {isLogin ? t.toggleActionLogin : t.toggleActionRegister}
                                     </button>
@@ -441,7 +447,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             </div>
 
                             {/* Social Login Options */}
-                            <div className="mt-8">
+                            <div className="order-1 sm:order-none flex flex-col-reverse sm:flex-col mb-5 sm:mb-0 sm:mt-8">
                                 <div className="relative">
                                     <div className="absolute inset-0 flex items-center">
                                         <div className="w-full border-t border-primary-600/30"></div>
@@ -451,7 +457,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                                     </div>
                                 </div>
 
-                                <div className="mt-6 grid grid-cols-2 gap-3">
+                                <div className="mb-5 sm:mb-0 sm:mt-6 grid grid-cols-2 gap-3">
                                     <Button
                                         className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 border border-primary-600/30"
                                         onClick={handleGoogleLogin}
@@ -470,7 +476,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
                             </div>
 
                             {/* Additional Information */}
-                            <div className="mt-8 text-center">
+                            <div className="order-4 sm:order-none mt-4 sm:mt-8 text-center">
                                 <div className="bg-primary-900/30 backdrop-blur-sm rounded-2xl p-4 border border-primary-600/20">
                                     <p className="text-primary-300 text-sm leading-relaxed">
                                         {isLogin

@@ -49,10 +49,10 @@ const ContactInfoPage: React.FC<ContactInfoPageProps> = ({ isLoginModalOpen, set
                     {/* Page Title */}
                     {/* @ts-ignore */}
                     <motion.div className="text-center mb-16" variants={itemVariants}>
-                        <h1 className="text-4xl md:text-6xl font-extrabold text-primary-50 mb-4 drop-shadow-lg">
+                        <h1 className="text-3xl md:text-5xl lg:text-6xl leading-tight font-extrabold text-primary-50 mb-4 drop-shadow-lg">
                             {emph(t.title, 'text-primary-300')}
                         </h1>
-                        <h2 className="text-3xl md:text-4xl font-bold text-primary-200 mb-4">{t.subtitle}</h2>
+                        <h2 className="text-2xl md:text-4xl font-bold text-primary-200 mb-4">{t.subtitle}</h2>
                     </motion.div>
 
                     {/* The Architect Section */}
@@ -72,7 +72,7 @@ const ContactInfoPage: React.FC<ContactInfoPageProps> = ({ isLoginModalOpen, set
                     {/* Impact Numbers */}
                     {/* @ts-ignore */}
                     <motion.div className="mb-20" variants={itemVariants}>
-                        <h3 className="text-3xl font-bold text-primary-50 text-center mb-12">{t.impact.title}</h3>
+                        <h3 className="text-2xl md:text-3xl font-bold text-primary-50 text-center mb-12">{t.impact.title}</h3>
                         <p className="text-primary-100 text-center mb-12 max-w-3xl mx-auto text-lg">
                             {t.impact.intro}
                         </p>
@@ -101,7 +101,7 @@ const ContactInfoPage: React.FC<ContactInfoPageProps> = ({ isLoginModalOpen, set
                     {/* Success Rate Section */}
                     {/* @ts-ignore */}
                     <motion.div className="mb-20" variants={itemVariants}>
-                        <h3 className="text-3xl font-bold text-primary-50 text-center mb-12">{t.successRate.title}</h3>
+                        <h3 className="text-2xl md:text-3xl font-bold text-primary-50 text-center mb-12">{t.successRate.title}</h3>
                         <div className="max-w-4xl mx-auto bg-primary-900/50 border border-primary-800 p-8 rounded-3xl">
                             <p className="text-primary-100 leading-relaxed mb-6">
                                 {emph(t.successRate.intro, 'text-primary-300 font-bold')}
@@ -154,7 +154,7 @@ const ContactInfoPage: React.FC<ContactInfoPageProps> = ({ isLoginModalOpen, set
                     {/* Methodology Section */}
                     {/* @ts-ignore */}
                     <motion.div className="mb-20" variants={itemVariants}>
-                        <h3 className="text-3xl font-bold text-primary-50 text-center mb-12">{t.method.title}</h3>
+                        <h3 className="text-2xl md:text-3xl font-bold text-primary-50 text-center mb-12">{t.method.title}</h3>
                         <div className="max-w-4xl mx-auto">
                             <div className="bg-primary-900/50 border border-primary-800 p-8 rounded-3xl mb-8">
                                 <h4 className="text-xl font-bold text-primary-300 mb-4">{t.method.systemTitle}</h4>
@@ -210,9 +210,9 @@ const ContactInfoPage: React.FC<ContactInfoPageProps> = ({ isLoginModalOpen, set
                     {/* @ts-ignore */}
                     <motion.div className="text-center" variants={itemVariants}>
                         <div className="inline-flex items-center space-x-2">
-                            <FiStar className="text-3xl text-primary-300" />
-                            <h2 className="text-4xl font-bold text-primary-50">Galaxy NameLab</h2>
-                            <FiStar className="text-3xl text-primary-300" />
+                            <FiStar className="text-2xl md:text-3xl text-primary-300" />
+                            <h2 className="text-2xl md:text-4xl font-bold text-primary-50">Galaxy NameLab</h2>
+                            <FiStar className="text-2xl md:text-3xl text-primary-300" />
                         </div>
                     </motion.div>
 

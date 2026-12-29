@@ -16,6 +16,7 @@ const inquiry: Messages['inquiry'] = {
   topic: '문의 주제 *',
   topics: {
     placeholder: '주제를 선택하세요...',
+    freeCheck: '무료 이름 확인',
     general: '일반 문의',
     business: '기업 및 비즈니스 네이밍',
     individual: '개인 행운 네이밍',
@@ -23,6 +24,7 @@ const inquiry: Messages['inquiry'] = {
     support: '주문 문제 및 기술 지원',
   },
   message: '메시지 / 상세 내용 *',
+  freeCheckHint: '현재 이름(또는 비즈니스 이름), 생년월일, 출생 시각, 출생지를 적어 주세요. 무료 확인은 1인당 현재 이름 1개로 제한됩니다.',
   messagePlaceholder: '문의 내용을 자세히 적어 주세요...',
   sending: '문의를 보내는 중...',
   submit: '문의 보내기',

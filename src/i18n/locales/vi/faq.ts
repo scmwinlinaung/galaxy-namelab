@@ -40,7 +40,7 @@ const faq: Messages['faq'] = {
       items: [
         {
           q: 'Tỷ lệ thành công của các doanh nghiệp dùng Stellar Fortune Name là bao nhiêu?',
-          a: 'Dựa trên dữ liệu 27 năm, các doanh nghiệp sử dụng hệ thống của chúng tôi đạt tỷ lệ thành công 80% trong việc ổn định và có lợi nhuận. Khoảng 30% trong số đó đạt thành công bùng nổ, thống lĩnh thị trường.',
+          a: 'Dựa trên dữ liệu 28 năm, các doanh nghiệp sử dụng hệ thống của chúng tôi đạt tỷ lệ thành công 80% trong việc ổn định và có lợi nhuận. Khoảng 30% trong số đó đạt thành công bùng nổ, thống lĩnh thị trường.',
         },
         {
           q: 'Một tên doanh nghiệp tốt có bù đắp được tên cá nhân không tốt không?',
@@ -92,7 +92,7 @@ const faq: Messages['faq'] = {
       items: [
         {
           q: 'Tôi có thể kiểm tra xem tên hiện tại hoặc tên doanh nghiệp của mình đã là Stellar Fortune Name chưa?',
-          a: 'Có, chúng tôi cung cấp dịch vụ này MIỄN PHÍ! Chúng tôi hiểu rằng có những người vốn đã hòa hợp tự nhiên với thành công vũ trụ.\n\nCách kiểm tra: Chỉ cần đăng nhập trang web của chúng tôi và gửi tên hiện tại cùng thông tin ngày sinh qua Hộp chat. Chuyên gia của chúng tôi sẽ thẩm định sơ bộ miễn phí.\n\n> Giới hạn: Mỗi người chỉ được thẩm định miễn phí một tên hiện tại. Hãy khám phá ngay hôm nay xem bạn đã rung động ở tần số tỷ phú hay chưa!',
+          a: 'Có, chúng tôi cung cấp dịch vụ này MIỄN PHÍ! Chúng tôi hiểu rằng có những người vốn đã hòa hợp tự nhiên với thành công vũ trụ.\n\nCách kiểm tra: Mở trang Liên hệ, chọn chủ đề "Kiểm tra tên miễn phí" rồi gửi tên hiện tại cùng ngày, giờ và nơi sinh của bạn. Chuyên gia của chúng tôi sẽ thẩm định sơ bộ miễn phí.\n\n> Giới hạn: Mỗi người chỉ được thẩm định miễn phí một tên hiện tại. Hãy khám phá ngay hôm nay xem bạn đã rung động ở tần số tỷ phú hay chưa!',
         },
       ],
     },

@@ -19,6 +19,7 @@ import PrivacyPage from '../pages/privacy/PrivacyPage';
 import GoogleCallbackPage from '../pages/auth/GoogleCallbackPage';
 import FacebookCallbackPage from '../pages/auth/FacebookCallbackPage';
 import PaymentCompletePage from '../pages/payment-complete/PaymentCompletePage';
+import NotFoundPage from '../pages/not-found/NotFoundPage';
 
 interface AppRoutesProps {
     isLoginModalOpen: boolean;
@@ -87,6 +88,7 @@ const AppRoutes: React.FC<AppRoutesProps> = ({ isLoginModalOpen, setIsLoginModal
                 <Route path={ROUTES.GOOGLE_CALLBACK} element={<GoogleCallbackPage />} />
                 <Route path={ROUTES.FACEBOOK_CALLBACK} element={<FacebookCallbackPage />} />
                 <Route path={ROUTES.PAYMENT_COMPLETE} element={<PaymentCompletePage />} />
+                <Route path="*" element={<NotFoundPage isLoginModalOpen={isLoginModalOpen} setIsLoginModalOpen={setIsLoginModalOpen} />} />
             </Routes>
         </Router>
     );

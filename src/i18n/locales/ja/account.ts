@@ -16,7 +16,7 @@ const account: Messages['account'] = {
     forgotPassword: 'パスワードをお忘れですか？',
     signingIn: 'ログイン中...',
     creatingAccount: 'アカウント作成中...',
-    submitLogin: 'アカウントにログイン',
+    submitLogin: 'ログイン',
     submitRegister: 'アカウントを作成',
     toggleLogin: 'アカウントをお持ちでないですか？',
     toggleRegister: 'すでにアカウントをお持ちですか？',

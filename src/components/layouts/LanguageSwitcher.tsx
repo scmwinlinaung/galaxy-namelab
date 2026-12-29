@@ -41,7 +41,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
 
     if (variant === 'mobile') {
         return (
-            <div className="border-t border-primary-600/30 pt-4">
+            <div className="border-t border-primary-600/30 mt-2 pt-3">
                 <p className="px-4 pb-2 text-xs text-primary-300 font-medium tracking-wide uppercase flex items-center gap-2">
                     <FiGlobe className="w-4 h-4" /> {t.common.language.label}
                 </p>
@@ -53,7 +53,7 @@ const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ variant = 'desktop'
                             lang={l.code}
                             onClick={() => choose(l.code)}
                             className={`flex items-center gap-1.5 min-[360px]:gap-2 px-1.5 min-[360px]:px-2.5 py-2 rounded-lg text-left text-sm min-[360px]:text-[15px] whitespace-nowrap transition-colors duration-300 ${l.code === choice
-                                ? 'text-primary-400 bg-primary-800/50 font-semibold'
+                                ? 'text-primary-300 bg-primary-800/50 font-semibold'
                                 : 'text-white hover:text-primary-300 hover:bg-primary-800/30'
                                 }`}
                         >

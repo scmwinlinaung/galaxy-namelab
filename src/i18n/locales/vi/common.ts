@@ -34,6 +34,11 @@ const common: Messages['common'] = {
     tagline: 'Được tạo nên từ năng lượng vũ trụ và dẫn lối bởi các vì sao',
   },
   scrollToTop: 'Lên đầu trang',
+  notFound: {
+    title: 'Không tìm thấy trang',
+    body: 'Liên kết này có thể đã cũ hoặc bị gõ sai.',
+    home: 'Về trang chủ',
+  },
 };
 
 export default common;

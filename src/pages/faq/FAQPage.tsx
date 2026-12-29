@@ -144,7 +144,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                     custom={0.1}
                     className="w-full max-w-5xl mb-12 xl:mt-10 bg-primary-900/50 backdrop-blur-md rounded-3xl p-8 border border-primary-800 shadow-2xl"
                 >
-                    <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-amber-600 to-purple-600 font-display">
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold mb-4 text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 via-amber-400 to-purple-400 font-display">
                         {t.title}
                     </h1>
                     <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-white font-display">
@@ -171,7 +171,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                                 <div className="p-3 bg-purple-900/50 rounded-2xl border border-purple-700/50">
                                     {category.icon}
                                 </div>
-                                <h3 className="text-2xl sm:text-3xl font-bold text-left text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-amber-400">
+                                <h3 className="text-2xl sm:text-3xl font-bold text-left text-transparent bg-clip-text leading-tight pb-1 bg-gradient-to-r from-purple-400 to-amber-400">
                                     {category.title}
                                 </h3>
                             </div>
@@ -245,7 +245,7 @@ const FAQPage: React.FC<FAQPageProps> = ({ isLoginModalOpen, setIsLoginModalOpen
                     className="w-full max-w-4xl mx-auto mt-16 mb-8"
                 >
                     <div className="bg-gradient-to-r from-purple-900/50 to-amber-900/50 backdrop-blur-md rounded-3xl p-8 border border-purple-700/50 shadow-xl text-center">
-                        <h3 className="text-3xl font-bold text-white mb-4">
+                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
                             {t.ctaTitle}
                         </h3>
                         <p className="text-xl text-primary-200 mb-6">
