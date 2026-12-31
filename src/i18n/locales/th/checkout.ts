@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { SOCIAL, keepTogether } from './keepTogether';
 
 const checkout: Messages['checkout'] = {
   stripeErrors: {
@@ -85,4 +86,4 @@ const checkout: Messages['checkout'] = {
   closeLabel: 'ปิดหน้าชำระเงิน',
 };
 
-export default checkout;
+export default keepTogether(checkout, [SOCIAL]);

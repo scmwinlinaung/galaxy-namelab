@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { SOCIAL, keepTogether } from './keepTogether';
 
 const insight: Messages['insight'] = {
   title: 'ถอดรหัสชื่อคนระดับโลก',
@@ -476,4 +477,4 @@ const insight: Messages['insight'] = {
   },
 };
 
-export default insight;
+export default keepTogether(insight, [SOCIAL]);

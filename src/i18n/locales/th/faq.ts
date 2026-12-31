@@ -1,4 +1,5 @@
 import type { Messages } from '../en';
+import { SOCIAL, keepTogether } from './keepTogether';
 
 const faq: Messages['faq'] = {
   title: 'คำถามที่พบบ่อย',
@@ -101,4 +102,4 @@ const faq: Messages['faq'] = {
   ctaBody: 'ผู้เชี่ยวชาญของเราพร้อมช่วยนำทางคุณไปสู่ความสำเร็จ',
 };
 
-export default faq;
+export default keepTogether(faq, [SOCIAL]);

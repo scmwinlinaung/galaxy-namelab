@@ -1,4 +1,5 @@
 import type { Landing } from '../en/landing';
+import { SOCIAL, keepTogether } from './keepTogether';
 
 // Written for Thai readers rather than translated line by line. The angles use
 // the names Thai astrology already has: โยค 60°, ตรีโกณ 120°, ฉาก 90°, เล็ง 180°.
@@ -92,15 +93,10 @@ const landing: Landing = {
   },
 };
 
-// Thai has no spaces between words, so browsers guess where a line may break and
-// split some words in two (วันพรุ่ง/นี้). "|" marks those places; an invisible
-// "word joiner" character put there stops the break.
+// Words browsers split in two; see keepTogether.ts.
 const KEEP_TOGETHER = [
-  'พรุ่ง|นี้', 'มาสเตอร์|คีย์', 'เปลี่ยน|ชื่อ', 'สูง|มาก', 'โซ|เชีย|ล', 'ตัดสิน|ใจ', 'เริ่ม|ต้น', 'เส้น|ทาง',
+  'พรุ่ง|นี้', 'มาสเตอร์|คีย์', 'เปลี่ยน|ชื่อ', 'สูง|มาก', SOCIAL, 'ตัดสิน|ใจ', 'เริ่ม|ต้น', 'เส้น|ทาง',
   'ความ|สำเร็จ', 'ความ|มั่นใจ', 'ความ|ขยัน', 'ความ|กล้า', 'ความ|หวัง', 'ความ|สุข', 'ความ|ละเอียด', 'ความ|ใส่|ใจ', 'ขั้น|ตอน', 'วัน|เกิด', 'ที่|เดิม',
 ];
 
-const keepWords = (text: string) =>
-  KEEP_TOGETHER.reduce((result, word) => result.replaceAll(word.replaceAll('|', ''), word.replaceAll('|', '\u2060')), text);
-
-export default JSON.parse(keepWords(JSON.stringify(landing))) as Landing;
+export default keepTogether(landing, KEEP_TOGETHER);
